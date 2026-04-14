@@ -1,0 +1,575 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		10D3D8702F8E4BC0003FB7AB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 10D3D85A2F8E4BBF003FB7AB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 10D3D8612F8E4BBF003FB7AB;
+			remoteInfo = "Museum-Companion-ios";
+		};
+		10D3D87A2F8E4BC0003FB7AB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 10D3D85A2F8E4BBF003FB7AB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 10D3D8612F8E4BBF003FB7AB;
+			remoteInfo = "Museum-Companion-ios";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		10D3D8622F8E4BBF003FB7AB /* Museum-Companion-ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Museum-Companion-ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		10D3D86F2F8E4BC0003FB7AB /* Museum-Companion-iosTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Museum-Companion-iosTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		10D3D8792F8E4BC0003FB7AB /* Museum-Companion-iosUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Museum-Companion-iosUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		10D3D8642F8E4BBF003FB7AB /* Museum-Companion-ios */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Museum-Companion-ios";
+			sourceTree = "<group>";
+		};
+		10D3D8722F8E4BC0003FB7AB /* Museum-Companion-iosTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Museum-Companion-iosTests";
+			sourceTree = "<group>";
+		};
+		10D3D87C2F8E4BC0003FB7AB /* Museum-Companion-iosUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Museum-Companion-iosUITests";
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		10D3D85F2F8E4BBF003FB7AB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10D3D86C2F8E4BC0003FB7AB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10D3D8762F8E4BC0003FB7AB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		10D3D8592F8E4BBF003FB7AB = {
+			isa = PBXGroup;
+			children = (
+				10D3D8642F8E4BBF003FB7AB /* Museum-Companion-ios */,
+				10D3D8722F8E4BC0003FB7AB /* Museum-Companion-iosTests */,
+				10D3D87C2F8E4BC0003FB7AB /* Museum-Companion-iosUITests */,
+				10D3D8632F8E4BBF003FB7AB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		10D3D8632F8E4BBF003FB7AB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				10D3D8622F8E4BBF003FB7AB /* Museum-Companion-ios.app */,
+				10D3D86F2F8E4BC0003FB7AB /* Museum-Companion-iosTests.xctest */,
+				10D3D8792F8E4BC0003FB7AB /* Museum-Companion-iosUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		10D3D8612F8E4BBF003FB7AB /* Museum-Companion-ios */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10D3D8832F8E4BC0003FB7AB /* Build configuration list for PBXNativeTarget "Museum-Companion-ios" */;
+			buildPhases = (
+				10D3D85E2F8E4BBF003FB7AB /* Sources */,
+				10D3D85F2F8E4BBF003FB7AB /* Frameworks */,
+				10D3D8602F8E4BBF003FB7AB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				10D3D8642F8E4BBF003FB7AB /* Museum-Companion-ios */,
+			);
+			name = "Museum-Companion-ios";
+			packageProductDependencies = (
+			);
+			productName = "Museum-Companion-ios";
+			productReference = 10D3D8622F8E4BBF003FB7AB /* Museum-Companion-ios.app */;
+			productType = "com.apple.product-type.application";
+		};
+		10D3D86E2F8E4BC0003FB7AB /* Museum-Companion-iosTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10D3D8862F8E4BC0003FB7AB /* Build configuration list for PBXNativeTarget "Museum-Companion-iosTests" */;
+			buildPhases = (
+				10D3D86B2F8E4BC0003FB7AB /* Sources */,
+				10D3D86C2F8E4BC0003FB7AB /* Frameworks */,
+				10D3D86D2F8E4BC0003FB7AB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				10D3D8712F8E4BC0003FB7AB /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				10D3D8722F8E4BC0003FB7AB /* Museum-Companion-iosTests */,
+			);
+			name = "Museum-Companion-iosTests";
+			packageProductDependencies = (
+			);
+			productName = "Museum-Companion-iosTests";
+			productReference = 10D3D86F2F8E4BC0003FB7AB /* Museum-Companion-iosTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		10D3D8782F8E4BC0003FB7AB /* Museum-Companion-iosUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10D3D8892F8E4BC0003FB7AB /* Build configuration list for PBXNativeTarget "Museum-Companion-iosUITests" */;
+			buildPhases = (
+				10D3D8752F8E4BC0003FB7AB /* Sources */,
+				10D3D8762F8E4BC0003FB7AB /* Frameworks */,
+				10D3D8772F8E4BC0003FB7AB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				10D3D87B2F8E4BC0003FB7AB /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				10D3D87C2F8E4BC0003FB7AB /* Museum-Companion-iosUITests */,
+			);
+			name = "Museum-Companion-iosUITests";
+			packageProductDependencies = (
+			);
+			productName = "Museum-Companion-iosUITests";
+			productReference = 10D3D8792F8E4BC0003FB7AB /* Museum-Companion-iosUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		10D3D85A2F8E4BBF003FB7AB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2640;
+				LastUpgradeCheck = 2640;
+				TargetAttributes = {
+					10D3D8612F8E4BBF003FB7AB = {
+						CreatedOnToolsVersion = 26.4;
+					};
+					10D3D86E2F8E4BC0003FB7AB = {
+						CreatedOnToolsVersion = 26.4;
+						TestTargetID = 10D3D8612F8E4BBF003FB7AB;
+					};
+					10D3D8782F8E4BC0003FB7AB = {
+						CreatedOnToolsVersion = 26.4;
+						TestTargetID = 10D3D8612F8E4BBF003FB7AB;
+					};
+				};
+			};
+			buildConfigurationList = 10D3D85D2F8E4BBF003FB7AB /* Build configuration list for PBXProject "Museum-Companion-ios" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 10D3D8592F8E4BBF003FB7AB;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 10D3D8632F8E4BBF003FB7AB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				10D3D8612F8E4BBF003FB7AB /* Museum-Companion-ios */,
+				10D3D86E2F8E4BC0003FB7AB /* Museum-Companion-iosTests */,
+				10D3D8782F8E4BC0003FB7AB /* Museum-Companion-iosUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		10D3D8602F8E4BBF003FB7AB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10D3D86D2F8E4BC0003FB7AB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10D3D8772F8E4BC0003FB7AB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		10D3D85E2F8E4BBF003FB7AB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10D3D86B2F8E4BC0003FB7AB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10D3D8752F8E4BC0003FB7AB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		10D3D8712F8E4BC0003FB7AB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 10D3D8612F8E4BBF003FB7AB /* Museum-Companion-ios */;
+			targetProxy = 10D3D8702F8E4BC0003FB7AB /* PBXContainerItemProxy */;
+		};
+		10D3D87B2F8E4BC0003FB7AB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 10D3D8612F8E4BBF003FB7AB /* Museum-Companion-ios */;
+			targetProxy = 10D3D87A2F8E4BC0003FB7AB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		10D3D8812F8E4BC0003FB7AB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		10D3D8822F8E4BC0003FB7AB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		10D3D8842F8E4BC0003FB7AB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "karuu.Museum-Companion-ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		10D3D8852F8E4BC0003FB7AB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "karuu.Museum-Companion-ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		10D3D8872F8E4BC0003FB7AB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "karuu.Museum-Companion-iosTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Museum-Companion-ios.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Museum-Companion-ios";
+			};
+			name = Debug;
+		};
+		10D3D8882F8E4BC0003FB7AB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "karuu.Museum-Companion-iosTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Museum-Companion-ios.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Museum-Companion-ios";
+			};
+			name = Release;
+		};
+		10D3D88A2F8E4BC0003FB7AB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "karuu.Museum-Companion-iosUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "Museum-Companion-ios";
+			};
+			name = Debug;
+		};
+		10D3D88B2F8E4BC0003FB7AB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "karuu.Museum-Companion-iosUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "Museum-Companion-ios";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		10D3D85D2F8E4BBF003FB7AB /* Build configuration list for PBXProject "Museum-Companion-ios" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10D3D8812F8E4BC0003FB7AB /* Debug */,
+				10D3D8822F8E4BC0003FB7AB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		10D3D8832F8E4BC0003FB7AB /* Build configuration list for PBXNativeTarget "Museum-Companion-ios" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10D3D8842F8E4BC0003FB7AB /* Debug */,
+				10D3D8852F8E4BC0003FB7AB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		10D3D8862F8E4BC0003FB7AB /* Build configuration list for PBXNativeTarget "Museum-Companion-iosTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10D3D8872F8E4BC0003FB7AB /* Debug */,
+				10D3D8882F8E4BC0003FB7AB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		10D3D8892F8E4BC0003FB7AB /* Build configuration list for PBXNativeTarget "Museum-Companion-iosUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10D3D88A2F8E4BC0003FB7AB /* Debug */,
+				10D3D88B2F8E4BC0003FB7AB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 10D3D85A2F8E4BBF003FB7AB /* Project object */;
+}
