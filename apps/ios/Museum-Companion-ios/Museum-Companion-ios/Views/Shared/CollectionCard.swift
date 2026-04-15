@@ -1,10 +1,3 @@
-//
-//  CollectionCard.swift
-//  Museum-Companion-ios
-//
-//  Created by karlpum on 14/4/26.
-//
-
 import SwiftUI
 
 struct CollectionCard: View {
@@ -15,23 +8,23 @@ struct CollectionCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             ZStack {
-                Image(collection.coverImageName)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(height: 150)
-                    .frame(maxWidth: .infinity)
-                    .clipped()
+                AppAssetImage(
+                    name: collection.coverImageName,
+                    height: 150,
+                    cornerRadius: 0
+                )
                 
                 RoundedRectangle(cornerRadius: 0)
                     .stroke(.clear, lineWidth: 3)
             }
             
             Text(collection.title)
-                .font(.custom("Inter-Medium", size: 19))
+                .font(AppFonts.medium(19))
                 .foregroundStyle(.black.opacity(0.85))
+                .lineLimit(2)
             
             Text("\(collection.artworkIDs.count) pieces")
-                .font(.custom("Inter-Regular", size: 14))
+                .font(AppFonts.body(14))
                 .foregroundStyle(mutedText)
         }
     }

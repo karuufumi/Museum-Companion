@@ -116,4 +116,5 @@ enum MuseumMockData {
             coverImageName: "tour_lacquer"
         )
     ]
+    
 }
