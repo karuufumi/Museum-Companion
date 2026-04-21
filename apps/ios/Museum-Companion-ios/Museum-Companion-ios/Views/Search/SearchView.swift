@@ -65,6 +65,7 @@ struct SearchView: View {
         }
     }
     
+    
     private var historySection: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Based on your past History")
@@ -73,7 +74,10 @@ struct SearchView: View {
             
             LazyVGrid(columns: historyColumns, alignment: .leading, spacing: 18) {
                 ForEach(viewModel.filteredHistoryArtworks) { artwork in
-                    HistoryArtworkCard(artwork: artwork)
+                    NavigationLink(destination: ArtworkDetailView(artwork: artwork)) {
+                        HistoryArtworkCard(artwork: artwork)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }

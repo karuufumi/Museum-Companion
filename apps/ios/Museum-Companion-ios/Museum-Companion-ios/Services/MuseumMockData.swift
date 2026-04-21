@@ -44,7 +44,13 @@ enum MuseumMockData {
             summary: "One of the best-known works in Vietnamese modern art.",
             imageName: "thieu_nu_ben_hoa_hue",
             audioDuration: "02:15",
-            collectionIDs: [collectionHighlightsID, collectionModernArtID]
+            collectionIDs: [collectionHighlightsID, collectionModernArtID],
+            isFavorite: false,
+            tags: ["portrait", "modern", "oil"],
+            room: "Gallery A",
+            period: "Modern Vietnamese Art",
+            estimatedViewingMinutes: 3,
+            relatedArtworkIDs: [artworkEmThuyID.uuidString]
         ),
         Artwork(
             id: artworkEmThuyID,
@@ -56,7 +62,13 @@ enum MuseumMockData {
             summary: "A celebrated portrait known for gentle realism.",
             imageName: "em_thuy",
             audioDuration: "01:48",
-            collectionIDs: [collectionHighlightsID, collectionModernArtID]
+            collectionIDs: [collectionHighlightsID, collectionModernArtID],
+            isFavorite: false,
+            tags: ["portrait", "realism", "oil"],
+            room: "Gallery B",
+            period: "Modern Vietnamese Art",
+            estimatedViewingMinutes: 3,
+            relatedArtworkIDs: [artworkThieuNuID.uuidString]
         ),
         Artwork(
             id: artworkVuonXuanID,
@@ -68,7 +80,13 @@ enum MuseumMockData {
             summary: "A landmark lacquer painting in Vietnamese fine arts.",
             imageName: "vuon_xuan_trung_nam_bac",
             audioDuration: "03:10",
-            collectionIDs: [collectionNguyenGiaTriID, collectionHighlightsID]
+            collectionIDs: [collectionNguyenGiaTriID, collectionHighlightsID],
+            isFavorite: false,
+            tags: ["lacquer", "decorative", "masterpiece"],
+            room: "Gallery C",
+            period: "Modern Vietnamese Art",
+            estimatedViewingMinutes: 5,
+            relatedArtworkIDs: []
         )
     ]
     
@@ -117,4 +135,29 @@ enum MuseumMockData {
         )
     ]
     
+    static func artwork(forManualCode code: String) -> Artwork? {
+        let manualCodeMap: [String: UUID] = [
+            "1919": artworkThieuNuID,
+            "1943": artworkEmThuyID,
+            "1970": artworkVuonXuanID
+        ]
+        
+        guard let artworkID = manualCodeMap[code] else {
+            return nil
+        }
+        
+        return artworks.first { $0.id == artworkID }
+    }
+    
+    static func artwork(forQRCode code: String) -> Artwork? {
+        artworks.first { artwork in
+            artwork.id.uuidString == code || artwork.relatedArtworkIDs.contains(code)
+        }
+    }
+}
+
+extension Array {
+    subscript(safe index: Int) -> Element? {
+        indices.contains(index) ? self[index] : nil
+    }
 }

@@ -1,10 +1,3 @@
-//
-//  ArtworkDetailViewModel.swift
-//  Museum-Companion-ios
-//
-//  Created by karlpum on 15/4/26.
-//
-
 import Foundation
 import Observation
 

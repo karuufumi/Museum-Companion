@@ -7,48 +7,40 @@ struct RecommendedArtworkSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Recommended Next Stops")
-                .font(.title3.bold())
+                .font(AppFonts.semibold(18))
+                .foregroundStyle(.black.opacity(0.9))
             
             if recommendations.isEmpty {
-                Text("No recommendations available yet.")
-                    .foregroundStyle(.secondary)
+                Text("No recommendations yet")
+                    .font(AppFonts.body(14))
+                    .foregroundStyle(AppColors.mutedText)
             } else {
                 ForEach(recommendations) { item in
                     Button {
                         onSelect(item.artwork)
                     } label: {
-                        VStack(alignment: .leading, spacing: 8) {
-                            HStack(alignment: .top) {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(item.artwork.title)
-                                        .font(.headline)
-                                        .foregroundStyle(.primary)
-                                    
-                                    Text("\(item.artwork.artist.name) • \(item.artwork.room)")
-                                        .font(.subheadline)
-                                        .foregroundStyle(.secondary)
-                                }
+                        HStack {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(item.artwork.title)
+                                    .font(AppFonts.semibold(14))
+                                    .foregroundStyle(AppColors.title)
                                 
-                                Spacer()
-                                
-                                Text("\(item.score)")
-                                    .font(.caption.bold())
-                                    .padding(.horizontal, 10)
-                                    .padding(.vertical, 6)
-                                    .background(.thinMaterial)
-                                    .clipShape(Capsule())
+                                Text(item.reasons.joined(separator: " • "))
+                                    .font(AppFonts.body(12))
+                                    .foregroundStyle(AppColors.mutedText)
                             }
                             
-                            if !item.reasons.isEmpty {
-                                Text(item.reasons.joined(separator: " • "))
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
+                            Spacer()
+                            
+                            Text("\(item.score)")
+                                .font(AppFonts.semibold(12))
+                                .padding(6)
+                                .background(Color.white.opacity(0.7))
+                                .clipShape(Capsule())
                         }
-                        .padding()
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color(.secondarySystemBackground))
-                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .padding(12)
+                        .background(Color.white.opacity(0.6))
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
                     .buttonStyle(.plain)
                 }
