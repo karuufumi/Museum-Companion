@@ -1,6 +1,153 @@
 import Foundation
-
+import CoreGraphics
 enum MuseumMockData {
+    static let building1Floor1Rooms: [MuseumRoom] = [
+        
+        MuseumRoom(
+            
+            roomNumber: "1",
+            
+            title: "Main Entrance Gallery",
+            
+            building: "Building 1",
+            
+            floor: "Floor 1",
+            
+            description: "Introductory gallery near the main entrance. Ideal as the first stop for visitors.",
+            
+            frame: CGRect(x: 20, y: 250, width: 70, height: 60),
+            
+            artworks: ["Thiếu nữ bên hoa huệ"]
+            
+        ),
+        
+        MuseumRoom(
+            
+            roomNumber: "2",
+            
+            title: "Reception Hall",
+            
+            building: "Building 1",
+            
+            floor: "Floor 1",
+            
+            description: "A transition space connecting the entrance zone to the central exhibition route.",
+            
+            frame: CGRect(x: 100, y: 250, width: 70, height: 60),
+            
+            artworks: []
+            
+        ),
+        
+        MuseumRoom(
+            
+            roomNumber: "3",
+            
+            title: "Side Exhibition Room",
+            
+            building: "Building 1",
+            
+            floor: "Floor 1",
+            
+            description: "A smaller side room used for featured displays and temporary exhibits.",
+            
+            frame: CGRect(x: 260, y: 250, width: 70, height: 60),
+            
+            artworks: ["Em Thúy"]
+            
+        ),
+        
+        MuseumRoom(
+            
+            roomNumber: "4",
+            
+            title: "Central Hall",
+            
+            building: "Building 1",
+            
+            floor: "Floor 1",
+            
+            description: "A central circulation and exhibition hall linking several thematic galleries.",
+            
+            frame: CGRect(x: 120, y: 320, width: 120, height: 90),
+            
+            artworks: []
+            
+        ),
+        
+        MuseumRoom(
+            
+            roomNumber: "5",
+            
+            title: "Left Corridor Room",
+            
+            building: "Building 1",
+            
+            floor: "Floor 1",
+            
+            description: "A room along the left corridor displaying works from early modern collections.",
+            
+            frame: CGRect(x: 20, y: 100, width: 70, height: 130),
+            
+            artworks: []
+            
+        ),
+        
+        MuseumRoom(
+            
+            roomNumber: "6",
+            
+            title: "Upper Left Gallery",
+            
+            building: "Building 1",
+            
+            floor: "Floor 1",
+            
+            description: "A quieter room suited for focused viewing of selected artworks.",
+            
+            frame: CGRect(x: 100, y: 100, width: 70, height: 130),
+            
+            artworks: []
+            
+        ),
+        
+        MuseumRoom(
+            
+            roomNumber: "7",
+            
+            title: "Upper Right Gallery",
+            
+            building: "Building 1",
+            
+            floor: "Floor 1",
+            
+            description: "A larger room for grouped thematic exhibits and curated highlights.",
+            
+            frame: CGRect(x: 180, y: 100, width: 70, height: 130),
+            
+            artworks: ["Vườn Xuân Trung Nam Bắc"]
+            
+        ),
+        
+        MuseumRoom(
+            
+            roomNumber: "8",
+            
+            title: "Right Corridor Room",
+            
+            building: "Building 1",
+            
+            floor: "Floor 1",
+            
+            description: "A side room near the eastern edge of the building, often used for special displays.",
+            
+            frame: CGRect(x: 260, y: 100, width: 70, height: 130),
+            
+            artworks: []
+            
+        )
+        
+    ]
     static let artistNguyenGiaTri = Artist(
         name: "Nguyễn Gia Trí",
         birthYear: "1908",
@@ -118,16 +265,25 @@ enum MuseumMockData {
         Tour(
             title: "Museum Highlights",
             subtitle: "Best for first-time visitors",
-            description: "A short guided route through the museum’s notable works.",
-            durationMinutes: 30,
+            description: "A short guided route through some of the museum’s most iconic works, including portrait, lacquer, and modern Vietnamese painting.",
+            durationMinutes: 35,
             artworkIDs: [artworkThieuNuID, artworkEmThuyID, artworkVuonXuanID],
             theme: "Highlights",
             coverImageName: "tour_highlights"
         ),
         Tour(
+            title: "Portraits and Presence",
+            subtitle: "Faces of modern Vietnamese art",
+            description: "A focused tour exploring portraiture, expression, and emotional atmosphere in Vietnamese modern painting.",
+            durationMinutes: 22,
+            artworkIDs: [artworkThieuNuID, artworkEmThuyID],
+            theme: "Portrait",
+            coverImageName: "tour_portraits"
+        ),
+        Tour(
             title: "Lacquer Art Journey",
             subtitle: "Discover Vietnamese lacquer",
-            description: "A themed tour focusing on lacquer works.",
+            description: "A themed route centered on lacquer as a defining medium in Vietnamese fine arts.",
             durationMinutes: 20,
             artworkIDs: [artworkVuonXuanID],
             theme: "Lacquer",

@@ -57,11 +57,30 @@ struct SearchView: View {
     private var categoriesSection: some View {
         LazyVGrid(columns: columns, spacing: 14) {
             ForEach(viewModel.categories) { category in
-                CategoryPill(
-                    title: category.title,
-                    imageName: category.imageName
-                )
+                if category.title == "Tours" {
+                    NavigationLink(destination: destinationView(for: category)) {
+                        CategoryPill(
+                            title: category.title,
+                            imageName: category.imageName
+                        )
+                    }
+                    .buttonStyle(.plain)
+                } else {
+                    CategoryPill(
+                        title: category.title,
+                        imageName: category.imageName
+                    )
+                }
             }
+        }
+    }
+    @ViewBuilder
+    private func destinationView(for category: SearchCategory) -> some View {
+        switch category.title {
+        case "Tours":
+            TourView()
+        default:
+            EmptyView()
         }
     }
     

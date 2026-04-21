@@ -10,8 +10,7 @@ struct HighlightedTranscriptView: View {
                 VStack(alignment: .leading, spacing: 26) {
                     ForEach(Array(segments.enumerated()), id: \.element.id) { index, segment in
                         Text(segment.text)
-                            .font(AppFonts.body(21))
-                            .fontWeight(index == activeIndex ? .semibold : .regular)
+                            .font(index == activeIndex ? AppFonts.semibold(21) : AppFonts.body(21))
                             .foregroundStyle(index == activeIndex ? AppColors.title : .gray.opacity(0.42))
                             .opacity(index == activeIndex ? 1.0 : 0.72)
                             .lineSpacing(6)

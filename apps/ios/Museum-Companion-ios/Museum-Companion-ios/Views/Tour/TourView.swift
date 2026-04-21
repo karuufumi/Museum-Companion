@@ -1,109 +1,56 @@
 import SwiftUI
 
-struct TourDetailView: View {
+struct TourView: View {
     @Environment(\.dismiss) private var dismiss
-    let tour: Tour
+    @State private var viewModel = TourViewModel()
     
-    private var artworks: [Artwork] {
-        MuseumMockData.artworks.filter { tour.artworkIDs.contains($0.id) }
-    }
+    private let columns = [
+        GridItem(.flexible(), spacing: 18),
+        GridItem(.flexible(), spacing: 18)
+    ]
     
     var body: some View {
-        ZStack {
-            AppColors.background
-                .ignoresSafeArea()
-            
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 18) {
-                    BackButtonView {
-                        dismiss()
-                    }
-                    
-                    AppAssetImage(
-                        name: tour.coverImageName,
-                        height: 250,
-                        cornerRadius: 18
-                    )
-                    
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Tour")
-                            .font(AppFonts.body(12))
-                            .foregroundStyle(AppColors.mutedText)
+        NavigationStack {
+            ZStack {
+                AppColors.background
+                    .ignoresSafeArea()
+                
+                ScrollView(showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 20) {
+                        BackButtonView {
+                            dismiss()
+                        }
                         
-                        Text(tour.title)
-                            .font(AppFonts.heading(30))
+                        Text("Tour")
+                            .font(AppFonts.heading(28))
                             .foregroundStyle(AppColors.title)
                         
-                        Text(tour.subtitle)
-                            .font(AppFonts.medium(15))
-                            .foregroundStyle(.black.opacity(0.82))
+                        SearchBar(text: $viewModel.searchText, placeholder: "Search")
                         
-                        Text("\(tour.durationMinutes) min")
-                            .font(AppFonts.body(14))
-                            .foregroundStyle(AppColors.mutedText)
-                    }
-                    
-                    Text(tour.description)
-                        .font(AppFonts.body(15))
-                        .foregroundStyle(AppColors.mutedText)
-                        .lineSpacing(4)
-                    
-                    Button(action: {}) {
-                        Text("Start")
-                            .font(AppFonts.semibold(15))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 46)
-                            .background(AppColors.title)
-                            .clipShape(RoundedRectangle(cornerRadius: 10))
-                    }
-                    .padding(.top, 4)
-                    
-                    VStack(alignment: .leading, spacing: 14) {
-                        Text("Stops")
-                            .font(AppFonts.semibold(18))
-                            .foregroundStyle(.black.opacity(0.9))
-                        
-                        ForEach(artworks) { artwork in
-                            NavigationLink(destination: ArtworkDetailView(artwork: artwork)) {
-                                HStack(spacing: 12) {
-                                   
-                                    
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        Text(artwork.title)
-                                            .font(AppFonts.semibold(15))
-                                            .foregroundStyle(AppColors.title)
-                                        
-                                        Text(artwork.artist.name)
-                                            .font(AppFonts.body(13))
-                                            .foregroundStyle(AppColors.mutedText)
-                                        
-                                        Text(artwork.location)
-                                            .font(AppFonts.body(12))
-                                            .foregroundStyle(AppColors.mutedText)
-                                    }
-                                    
-                                    Spacer()
+                        LazyVGrid(columns: columns, alignment: .leading, spacing: 22) {
+                            ForEach(viewModel.filteredTours) { tour in
+                                NavigationLink(destination: TourDetailView(tour: tour)) {
+                                    TourCard(
+                                        imageName: tour.coverImageName,
+                                        title: tour.title,
+                                        durationText: viewModel.durationText(for: tour)
+                                    )
                                 }
-                                .padding(10)
-                                .background(Color.white.opacity(0.65))
-                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
                         }
+                        
+                        Spacer(minLength: 120)
                     }
-                    .padding(.top, 10)
-                    
-                    Spacer(minLength: 120)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 22)
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 22)
             }
+            .toolbar(.hidden, for: .navigationBar)
         }
-        .toolbar(.hidden, for: .navigationBar)
     }
 }
 
 #Preview {
-    TourDetailView(tour: MuseumMockData.tours[0])
+    TourView()
 }
