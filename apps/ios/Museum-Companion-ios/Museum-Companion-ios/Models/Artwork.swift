@@ -12,6 +12,11 @@ struct Artwork: Identifiable, Hashable {
     let audioDuration: String?
     let collectionIDs: [UUID]
     var isFavorite: Bool
+    var tags: [String] = []
+    var room: String = ""
+    var period: String = ""
+    var estimatedViewingMinutes: Int32 = 0
+    var relatedArtworkIDs: [String] = []
     
     init(
         id: UUID = UUID(),
@@ -24,7 +29,12 @@ struct Artwork: Identifiable, Hashable {
         imageName: String,
         audioDuration: String? = nil,
         collectionIDs: [UUID] = [],
-        isFavorite: Bool = false
+        isFavorite: Bool = false,
+        tags: [String] = [],
+        room: String = "",
+        period: String = "",
+        estimatedViewingMinutes: Int32 = 0,
+        relatedArtworkIDs: [String] = []
     ) {
         self.id = id
         self.title = title
@@ -37,5 +47,11 @@ struct Artwork: Identifiable, Hashable {
         self.audioDuration = audioDuration
         self.collectionIDs = collectionIDs
         self.isFavorite = isFavorite
+        
+        self.tags = tags
+        self.room = room
+        self.period = period
+        self.estimatedViewingMinutes = estimatedViewingMinutes
+        self.relatedArtworkIDs = relatedArtworkIDs
     }
 }
