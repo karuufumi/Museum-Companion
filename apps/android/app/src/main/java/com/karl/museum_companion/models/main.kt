@@ -5,7 +5,8 @@ enum class AppScreen {
 	Login,
 	Arrival,
 	Direction,
-	Ticket
+	Ticket,
+	Main
 }
 
 data class AppUiState(
