@@ -30,14 +30,17 @@ import com.karl.museum_companion.views.components.MuseumBurgundy
 import com.karl.museum_companion.views.components.MuseumIvory
 import com.karl.museum_companion.views.components.MuseumPrimaryButton
 import com.karl.museum_companion.views.components.MuseumText
+import kotlin.math.min
 
 @Composable
 fun DirectionScreen(onBack: () -> Unit, onStart: () -> Unit) {
+    val scale = rememberScreenScale()
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(MuseumIvory)
-            .padding(horizontal = 10.dp, vertical = 18.dp)
+            .padding(horizontal = scale.space(10.dp), vertical = scale.space(18.dp))
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -46,34 +49,35 @@ fun DirectionScreen(onBack: () -> Unit, onStart: () -> Unit) {
             Text(
                 text = "<",
                 color = MuseumText,
-                fontSize = 28.sp,
+                fontSize = scale.text(28.sp),
                 modifier = Modifier
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(scale.space(8.dp)))
                     .clickable { onBack() }
-                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                    .padding(horizontal = scale.space(6.dp), vertical = scale.space(2.dp))
             )
             Text(
                 text = "Direction",
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(end = 30.dp),
+                    .padding(end = scale.width(30.dp)),
                 textAlign = TextAlign.Center,
                 color = MuseumBurgundy,
                 fontFamily = FontFamily.Serif,
                 fontWeight = FontWeight.Bold,
-                fontSize = 46.sp
+                fontSize = scale.text(46.sp)
             )
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(scale.space(12.dp)))
 
         MapPlaceholderCard(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f)
+                .weight(1f),
+            scale = scale
         )
 
-        Spacer(modifier = Modifier.height(18.dp))
+        Spacer(modifier = Modifier.height(scale.space(18.dp)))
 
         MuseumPrimaryButton(
             label = "Start",
@@ -84,21 +88,28 @@ fun DirectionScreen(onBack: () -> Unit, onStart: () -> Unit) {
 }
 
 @Composable
-private fun MapPlaceholderCard(modifier: Modifier = Modifier) {
+private fun MapPlaceholderCard(
+    modifier: Modifier = Modifier,
+    scale: ScreenScale
+) {
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(scale.space(12.dp)))
             .background(Color(0xFF172947))
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             val width = size.width
             val height = size.height
+            val minDimension = min(width, height)
+            val corner = minDimension * 0.045f
+            val primaryGridStroke = (minDimension * 0.0045f).coerceAtLeast(1f)
+            val secondaryGridStroke = (minDimension * 0.0055f).coerceAtLeast(1.2f)
 
             drawRoundRect(
                 brush = Brush.verticalGradient(
                     colors = listOf(Color(0xFF2C4772), Color(0xFF1A2E4E))
                 ),
-                cornerRadius = CornerRadius(24f, 24f)
+                cornerRadius = CornerRadius(corner, corner)
             )
 
             repeat(9) { index ->
@@ -107,7 +118,7 @@ private fun MapPlaceholderCard(modifier: Modifier = Modifier) {
                     color = Color(0xFF375885),
                     start = Offset(x, 0f),
                     end = Offset(x, height),
-                    strokeWidth = 2f
+                    strokeWidth = primaryGridStroke
                 )
             }
 
@@ -116,14 +127,14 @@ private fun MapPlaceholderCard(modifier: Modifier = Modifier) {
                 drawLine(
                     color = Color(0xFF244068),
                     start = Offset(0f, y),
-                    end = Offset(width, y + 24f),
-                    strokeWidth = 2.5f
+                    end = Offset(width, y + minDimension * 0.05f),
+                    strokeWidth = secondaryGridStroke
                 )
             }
 
             val pinCenter = Offset(width * 0.64f, height * 0.42f)
-            drawCircle(color = Color(0xFFD32F2F), radius = 17f, center = pinCenter)
-            drawCircle(color = Color.White, radius = 7f, center = pinCenter)
+            drawCircle(color = Color(0xFFD32F2F), radius = minDimension * 0.032f, center = pinCenter)
+            drawCircle(color = Color.White, radius = minDimension * 0.013f, center = pinCenter)
         }
 
         Box(
@@ -131,20 +142,20 @@ private fun MapPlaceholderCard(modifier: Modifier = Modifier) {
                 .align(Alignment.BottomStart)
                 .fillMaxWidth()
                 .background(Color(0xB10E1A2B))
-                .padding(horizontal = 12.dp, vertical = 10.dp)
+                .padding(horizontal = scale.space(12.dp), vertical = scale.space(10.dp))
         ) {
             Column {
                 Text(
                     text = "Ho Chi Minh City Fine Arts Museum",
                     color = Color.White,
-                    fontSize = 14.sp,
+                    fontSize = scale.text(14.sp),
                     fontWeight = FontWeight.SemiBold
                 )
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(scale.space(4.dp)))
                 Text(
                     text = "Bao tang My thuat Thanh pho Ho Chi Minh",
                     color = Color(0xFFD1D8E2),
-                    fontSize = 11.sp
+                    fontSize = scale.text(11.sp)
                 )
             }
         }

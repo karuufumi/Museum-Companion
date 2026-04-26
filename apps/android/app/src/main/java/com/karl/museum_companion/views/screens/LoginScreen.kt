@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -37,34 +39,41 @@ fun LoginScreen(
     onLogin: () -> Unit,
     onGuestLogin: () -> Unit
 ) {
+    val scale = rememberScreenScale()
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(MuseumIvory)
-            .padding(horizontal = 18.dp, vertical = 24.dp)
+            .padding(horizontal = scale.space(18.dp), vertical = scale.space(24.dp))
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = scale.space(56.dp))
+        ) {
             MuseumHeader(title = "Welcome Traveler!")
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(scale.height(24.dp)))
 
             Text(
                 text = "Login",
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
-                fontSize = 38.sp,
+                fontSize = scale.text(38.sp),
                 fontFamily = FontFamily.Serif,
                 fontWeight = FontWeight.ExtraBold,
                 color = MuseumText
             )
 
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(scale.space(18.dp)))
 
             UnderlineInput(
                 value = emailOrPhone,
                 onValueChange = onEmailOrPhoneChange,
                 placeholder = "Email/Phone Number"
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(scale.space(16.dp)))
             UnderlineInput(
                 value = password,
                 onValueChange = onPasswordChange,
@@ -72,26 +81,26 @@ fun LoginScreen(
                 isPassword = true
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(scale.space(10.dp)))
             Text(
                 text = "Forgot Password?",
                 color = MuseumText,
-                fontSize = 13.sp,
-                modifier = Modifier.padding(start = 2.dp)
+                fontSize = scale.text(13.sp),
+                modifier = Modifier.padding(start = scale.space(2.dp))
             )
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(scale.space(10.dp)))
             Text(
                 text = "Create Account",
                 color = MuseumText,
-                fontSize = 27.sp,
+                fontSize = scale.text(27.sp),
                 fontFamily = FontFamily.Serif,
                 fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(start = 2.dp)
+                modifier = Modifier.padding(start = scale.space(2.dp))
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(scale.space(16.dp)))
             Row(
-                horizontalArrangement = Arrangement.spacedBy(24.dp),
+                horizontalArrangement = Arrangement.spacedBy(scale.space(24.dp)),
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -100,13 +109,13 @@ fun LoginScreen(
                 SocialCircle(label = "Z")
             }
 
-            Spacer(modifier = Modifier.height(34.dp))
+            Spacer(modifier = Modifier.height(scale.height(34.dp)))
             MuseumPrimaryButton(
                 label = "Login",
                 onClick = onLogin,
                 modifier = Modifier.fillMaxWidth()
             )
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(scale.space(14.dp)))
             MuseumOutlineButton(
                 label = "Login as guest",
                 onClick = onGuestLogin,

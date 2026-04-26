@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -35,15 +37,22 @@ fun TicketScreen(
     onRegister: () -> Unit,
     onSkip: () -> Unit
 ) {
+    val scale = rememberScreenScale()
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(MuseumIvory)
-            .padding(horizontal = 18.dp, vertical = 24.dp)
+            .padding(horizontal = scale.space(18.dp), vertical = scale.space(24.dp))
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = scale.space(56.dp))
+        ) {
             MuseumHeader(title = "Welcome back Nguyen Van A!")
-            Spacer(modifier = Modifier.height(48.dp))
+            Spacer(modifier = Modifier.height(scale.height(48.dp)))
 
             Text(
                 text = "Enter your Ticket Id",
@@ -52,10 +61,10 @@ fun TicketScreen(
                 color = MuseumText,
                 fontFamily = FontFamily.Serif,
                 fontWeight = FontWeight.Bold,
-                fontSize = 41.sp,
-                lineHeight = 44.sp
+                fontSize = scale.text(41.sp),
+                lineHeight = scale.text(44.sp)
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(scale.space(12.dp)))
 
             if (showError) {
                 Text(
@@ -64,7 +73,7 @@ fun TicketScreen(
                     textAlign = TextAlign.Center,
                     color = Color(0xFFD22A2A),
                     fontWeight = FontWeight.Bold,
-                    fontSize = 21.sp
+                    fontSize = scale.text(21.sp)
                 )
                 Text(
                     text = "Id is not available",
@@ -72,11 +81,11 @@ fun TicketScreen(
                     textAlign = TextAlign.Center,
                     color = Color(0xFFD22A2A),
                     fontWeight = FontWeight.Bold,
-                    fontSize = 20.sp
+                    fontSize = scale.text(20.sp)
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(scale.space(8.dp)))
             } else {
-                Spacer(modifier = Modifier.height(44.dp))
+                Spacer(modifier = Modifier.height(scale.height(44.dp)))
             }
 
             UnderlineInput(
@@ -86,13 +95,13 @@ fun TicketScreen(
                 keyboardType = KeyboardType.Number
             )
 
-            Spacer(modifier = Modifier.height(30.dp))
+            Spacer(modifier = Modifier.height(scale.height(30.dp)))
             MuseumPrimaryButton(
                 label = "Register",
                 onClick = onRegister,
                 modifier = Modifier.fillMaxWidth()
             )
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(scale.height(32.dp)))
             MuseumOutlineButton(
                 label = "Skip",
                 onClick = onSkip,

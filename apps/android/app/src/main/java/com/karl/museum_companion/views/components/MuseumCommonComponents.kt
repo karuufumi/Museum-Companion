@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -108,35 +109,43 @@ private fun LogoSideBar() {
 
 @Composable
 fun MuseumHeader(title: String) {
+    val screenWidth = LocalConfiguration.current.screenWidthDp.toFloat()
+    val headerSize = (screenWidth * 0.072f).coerceIn(24f, 32f).sp
+    val headerLineHeight = (headerSize.value * 1.1f).sp
+    val subtitleSize = (screenWidth * 0.056f).coerceIn(19f, 27f).sp
+    val subtitleLineHeight = (subtitleSize.value * 1.14f).sp
+    val dividerWidth = (screenWidth * 0.28f).coerceIn(90f, 120f).dp
+
     Column {
         Text(
             text = "Bao tang My Thuat",
             color = MuseumBurgundy,
-            fontSize = 44.sp,
+            fontSize = headerSize,
             fontFamily = FontFamily.Serif,
             fontWeight = FontWeight.ExtraBold,
-            lineHeight = 48.sp
+            lineHeight = headerLineHeight
         )
         Text(
             text = "Thanh pho Ho Chi Minh",
             color = MuseumBurgundy,
-            fontSize = 44.sp,
+            fontSize = headerSize,
             fontFamily = FontFamily.Serif,
             fontWeight = FontWeight.ExtraBold,
-            lineHeight = 48.sp
+            lineHeight = headerLineHeight
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = title,
             color = MuseumText,
-            fontSize = 34.sp,
+            fontSize = subtitleSize,
             fontFamily = FontFamily.Serif,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
+            lineHeight = subtitleLineHeight
         )
         Spacer(modifier = Modifier.height(10.dp))
         Box(
             modifier = Modifier
-                .size(width = 120.dp, height = 3.dp)
+                .size(width = dividerWidth, height = 3.dp)
                 .background(MuseumBurgundy)
         )
     }

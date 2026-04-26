@@ -20,22 +20,29 @@ import com.karl.museum_companion.views.components.MuseumPrimaryButton
 
 @Composable
 fun ArrivalChoiceScreen(onContinue: () -> Unit) {
+    val scale = rememberScreenScale()
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(MuseumIvory)
-            .padding(horizontal = 18.dp, vertical = 24.dp)
+            .padding(horizontal = scale.space(18.dp), vertical = scale.space(24.dp))
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(bottom = scale.space(56.dp))
+        ) {
             MuseumHeader(title = "Welcome Traveler!")
-            Spacer(modifier = Modifier.height(280.dp))
+            Spacer(modifier = Modifier.height(scale.height(24.dp)))
+            Spacer(modifier = Modifier.weight(1f))
 
             MuseumOutlineButton(
                 label = "I'm on my way/I'm at home  ->",
                 onClick = onContinue,
                 modifier = Modifier.fillMaxWidth()
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(scale.space(12.dp)))
             MuseumPrimaryButton(
                 label = "I'm at the museum  ->",
                 onClick = onContinue,
