@@ -4,6 +4,7 @@ struct MapView: View {
     @State private var selectedBuilding = "Building 1"
     @State private var selectedFloor = "Floor 1"
     @State private var selectedRoom: MuseumRoom?
+    @State private var exploredRoom: MuseumRoom?
     
     private let buildings = ["Building 1", "Building 2", "Building 3", "Yard"]
     private let floors = ["Floor 1"]
@@ -30,7 +31,7 @@ struct MapView: View {
                         
                         if selectedBuilding == "Building 1" && selectedFloor == "Floor 1" {
                             Building1Floor1MapView(
-                                rooms: MuseumMockData.building1Floor1Rooms
+                                rooms: MuseumMapMockData.building1Floor1Rooms
                             ) { room in
                                 selectedRoom = room
                             }
@@ -59,10 +60,22 @@ struct MapView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .sheet(item: $selectedRoom) { room in
-                RoomInfoSheetView(room: room)
-                    .presentationDetents([.fraction(0.38), .medium])
-                    .presentationDragIndicator(.visible)
-                    .presentationCornerRadius(24)
+                RoomInfoSheetView(
+                    room: room,
+                    onExploreMore: {
+                        selectedRoom = nil
+                        
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+                            exploredRoom = room
+                        }
+                    }
+                )
+                .presentationDetents([.fraction(0.52), .large])
+                .presentationDragIndicator(.visible)
+                .presentationCornerRadius(30)
+            }
+            .navigationDestination(item: $exploredRoom) { room in
+                RoomDetailView(room: room)
             }
         }
     }

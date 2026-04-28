@@ -15,10 +15,4 @@ struct SearchCategory: Identifiable, Hashable {
         self.imageName = imageName
     }
 }
-//
-//  SearchCategory.swift
-//  Museum-Companion-ios
-//
-//  Created by karlpum on 15/4/26.
-//
 

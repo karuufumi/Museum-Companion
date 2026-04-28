@@ -2,9 +2,10 @@ import SwiftUI
 
 struct RoomInfoSheetView: View {
     let room: MuseumRoom
+    let onExploreMore: () -> Void
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 18) {
             Capsule()
                 .fill(Color.gray.opacity(0.35))
                 .frame(width: 42, height: 5)
@@ -44,10 +45,22 @@ struct RoomInfoSheetView: View {
                 }
             }
             
+            Button(action: onExploreMore) {
+                Text("Explore more!")
+                    .font(AppFonts.semibold(15))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 50)
+                    .background(AppColors.title)
+                    .clipShape(RoundedRectangle(cornerRadius: 30))
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 4)
+            
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 24)
-        .padding(.bottom, 24)
+        .padding(.bottom, 28)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(AppColors.background)
     }

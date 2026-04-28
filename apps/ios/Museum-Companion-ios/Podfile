@@ -1,0 +1,20 @@
+# Uncomment the next line to define a global platform for your project
+# platform :ios, '9.0'
+
+target 'Museum-Companion-ios' do
+  # Comment the next line if you don't want to use dynamic frameworks
+  use_frameworks!
+	pod 'TensorFlowLiteSwift'
+
+  # Pods for Museum-Companion-ios
+
+  target 'Museum-Companion-iosTests' do
+    inherit! :search_paths
+    # Pods for testing
+  end
+
+  target 'Museum-Companion-iosUITests' do
+    # Pods for testing
+  end
+
+end
