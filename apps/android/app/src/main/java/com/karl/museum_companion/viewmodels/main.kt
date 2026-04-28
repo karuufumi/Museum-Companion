@@ -51,11 +51,20 @@ class MuseumCompanionViewModel : ViewModel() {
 	}
 
 	fun onRegisterTicket() {
-		uiState = uiState.copy(showTicketError = uiState.ticketId.isBlank())
+		if (uiState.ticketId.isNotBlank()) {
+			setScreen(AppScreen.Main)
+		} else {
+			uiState = uiState.copy(showTicketError = true)
+		}
 	}
 
 	fun onSkipTicket() {
 		uiState = uiState.copy(ticketId = "", showTicketError = false)
+		setScreen(AppScreen.Main)
+	}
+
+	fun onTabSelected(index: Int) {
+		uiState = uiState.copy(selectedTab = index)
 	}
 
 	private fun setScreen(screen: AppScreen) {

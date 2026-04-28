@@ -17,8 +17,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Museum_CompanionTheme {
-//                MuseumCompanionApp(viewModel = museumCompanionViewModel)
-                MuseumCompanionApp()
+                MuseumCompanionApp(viewModel = museumCompanionViewModel)
             }
         }
     }

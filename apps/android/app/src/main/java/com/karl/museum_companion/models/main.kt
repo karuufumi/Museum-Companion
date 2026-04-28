@@ -14,6 +14,7 @@ data class AppUiState(
 	val emailOrPhone: String = "",
 	val password: String = "",
 	val ticketId: String = "",
-	val showTicketError: Boolean = false
+	val showTicketError: Boolean = false,
+	val selectedTab: Int = 0
 )
 

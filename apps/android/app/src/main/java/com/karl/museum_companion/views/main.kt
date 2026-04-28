@@ -20,6 +20,16 @@ import com.karl.museum_companion.views.screens.ArtworkDetailScreen
 import androidx.compose.runtime.*
 import org.json.JSONObject
 import com.karl.museum_companion.views.screens.ArtworkPlayerScreen
+import com.karl.museum_companion.views.components.MuseumBottomBar
+import com.karl.museum_companion.views.screens.SearchScreen
+import com.karl.museum_companion.views.screens.QrScreen
+import com.karl.museum_companion.views.screens.MapScreen
+import com.karl.museum_companion.views.screens.ProfileScreen
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.unit.dp
+
 @Composable
 fun MuseumCompanionApp(viewModel: MuseumCompanionViewModel) {
     val uiState = viewModel.uiState
@@ -33,95 +43,114 @@ fun MuseumCompanionApp(viewModel: MuseumCompanionViewModel) {
         modifier = Modifier.fillMaxSize(),
         color = MuseumIvory
     ) {
-        when (uiState.screen) {
-
-            AppScreen.Splash -> {
-                SplashScreen(onFinished = viewModel::onSplashFinished)
-            }
-
-            AppScreen.Login -> {
-                LoginScreen(
-                    emailOrPhone = uiState.emailOrPhone,
-                    password = uiState.password,
-                    onEmailOrPhoneChange = viewModel::onEmailOrPhoneChange,
-                    onPasswordChange = viewModel::onPasswordChange,
-                    onLogin = viewModel::onLogin,
-                    onGuestLogin = viewModel::onGuestLogin
-                )
-            }
-
-            AppScreen.Arrival -> {
-                ArrivalChoiceScreen(onContinue = viewModel::onArrivalContinue)
-            }
-
-            AppScreen.Direction -> {
-                DirectionScreen(
-                    onBack = viewModel::onDirectionBack,
-                    onStart = viewModel::onDirectionStart
-                )
-            }
-
-            AppScreen.Ticket -> {
-                TicketScreen(
-                    ticketId = uiState.ticketId,
-                    showError = uiState.showTicketError,
-                    onTicketChange = viewModel::onTicketChange,
-                    onRegister = viewModel::onRegisterTicket,
-                    onSkip = viewModel::onSkipTicket
-                )
-            }
-
-            // 🎯 NEW: MAIN CONTENT FLOW
-            AppScreen.Main -> {
-                when {
-                    // 🎧 PLAYER
-                    playerStop != null -> {
-                        playerStop?.let { stop ->
-                            ArtworkPlayerScreen(
-                                stop = stop,
-                                onBack = {
-                                    AudioManager.stop()
-                                    playerStop = null
-                                }
-                            )
-                        }
-                    }
-
-                    // 📄 DETAIL
-                    selectedStop != null -> {
-                        selectedStop?.let { stop ->
-                            ArtworkDetailScreen(
-                                stop = stop,
-                                allStops = allStops,
-                                onBack = { selectedStop = null },
-                                onItemClick = { selectedStop = it },
-                                onPlayClick = { playerStop = it }
-                            )
-                        }
-                    }
-
-                    // 🏠 OVERVIEW
-                    else -> {
-                        CollectionOverviewScreen(
-                            onStart = { json ->
-                                val stopsArray = json.optJSONArray("stops")
-
-                                val list = mutableListOf<JSONObject>()
-                                if (stopsArray != null) {
-                                    for (i in 0 until stopsArray.length()) {
-                                        list.add(stopsArray.getJSONObject(i))
+        if (uiState.screen == AppScreen.Main) {
+            Scaffold(
+                bottomBar = {
+                    MuseumBottomBar(
+                        selectedItem = uiState.selectedTab,
+                        onItemSelected = viewModel::onTabSelected
+                    )
+                }
+            ) { padding ->
+                Box(modifier = Modifier.padding(padding)) {
+                    when (uiState.selectedTab) {
+                        0 -> { // Home
+                            when {
+                                // 🎧 PLAYER
+                                playerStop != null -> {
+                                    playerStop?.let { stop ->
+                                        ArtworkPlayerScreen(
+                                            stop = stop,
+                                            onBack = {
+                                                AudioManager.stop()
+                                                playerStop = null
+                                            }
+                                        )
                                     }
                                 }
 
-                                allStops = list
-                                selectedStop = list.firstOrNull()
-                            },
-                            onItemClick = { stop ->
-                                selectedStop = stop
+                                // 📄 DETAIL
+                                selectedStop != null -> {
+                                    selectedStop?.let { stop ->
+                                        ArtworkDetailScreen(
+                                            stop = stop,
+                                            allStops = allStops,
+                                            onBack = { selectedStop = null },
+                                            onItemClick = { selectedStop = it },
+                                            onPlayClick = { playerStop = it }
+                                        )
+                                    }
+                                }
+
+                                // 🏠 OVERVIEW
+                                else -> {
+                                    CollectionOverviewScreen(
+                                        onStart = { json ->
+                                            val stopsArray = json.optJSONArray("stops")
+
+                                            val list = mutableListOf<JSONObject>()
+                                            if (stopsArray != null) {
+                                                for (i in 0 until stopsArray.length()) {
+                                                    list.add(stopsArray.getJSONObject(i))
+                                                }
+                                            }
+
+                                            allStops = list
+                                            selectedStop = list.firstOrNull()
+                                        },
+                                        onItemClick = { stop ->
+                                            selectedStop = stop
+                                        }
+                                    )
+                                }
                             }
-                        )
+                        }
+                        1 -> SearchScreen()
+                        2 -> QrScreen()
+                        3 -> MapScreen()
+                        4 -> ProfileScreen()
                     }
                 }
+            }
+        } else {
+            when (uiState.screen) {
+                AppScreen.Splash -> {
+                    SplashScreen(onFinished = viewModel::onSplashFinished)
+                }
+
+                AppScreen.Login -> {
+                    LoginScreen(
+                        emailOrPhone = uiState.emailOrPhone,
+                        password = uiState.password,
+                        onEmailOrPhoneChange = viewModel::onEmailOrPhoneChange,
+                        onPasswordChange = viewModel::onPasswordChange,
+                        onLogin = viewModel::onLogin,
+                        onGuestLogin = viewModel::onGuestLogin
+                    )
+                }
+
+                AppScreen.Arrival -> {
+                    ArrivalChoiceScreen(onContinue = viewModel::onArrivalContinue)
+                }
+
+                AppScreen.Direction -> {
+                    DirectionScreen(
+                        onBack = viewModel::onDirectionBack,
+                        onStart = viewModel::onDirectionStart
+                    )
+                }
+
+                AppScreen.Ticket -> {
+                    TicketScreen(
+                        ticketId = uiState.ticketId,
+                        showError = uiState.showTicketError,
+                        onTicketChange = viewModel::onTicketChange,
+                        onRegister = viewModel::onRegisterTicket,
+                        onSkip = viewModel::onSkipTicket
+                    )
+                }
+
+                else -> {}
             }
         }
     }
