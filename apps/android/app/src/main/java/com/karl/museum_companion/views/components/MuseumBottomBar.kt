@@ -20,7 +20,7 @@ fun MuseumBottomBar(
     onItemSelected: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val items = listOf("Home", "Search", "QR", "Map", "Personal")
+    val items = listOf("Nhà", "Tìm", "Mã", "Bản Đồ", "Mình")
     val icons = listOf(
         R.drawable.home to R.drawable.home_selected,
         R.drawable.search to R.drawable.search_selected,

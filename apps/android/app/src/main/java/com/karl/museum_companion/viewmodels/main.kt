@@ -67,6 +67,11 @@ class MuseumCompanionViewModel : ViewModel() {
 		uiState = uiState.copy(selectedTab = index)
 	}
 
+	fun onLogout() {
+		uiState = AppUiState() // Reset state
+		setScreen(AppScreen.Login)
+	}
+
 	private fun setScreen(screen: AppScreen) {
 		uiState = uiState.copy(screen = screen)
 	}

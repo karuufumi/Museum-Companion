@@ -2,17 +2,20 @@ package com.karl.museum_companion.views.screens
 
 import android.content.Context
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -51,6 +54,7 @@ fun getImageRes(name: String): Int {
 
 @Composable
 fun CollectionOverviewScreen(
+    onBack: () -> Unit = {},
     onStart: (JSONObject) -> Unit = {},
     onItemClick: (JSONObject) -> Unit = {}
 ) {
@@ -67,14 +71,29 @@ fun CollectionOverviewScreen(
 
         // HEADER
         item {
-            Image(
-                painter = painterResource(getImageRes(cover)),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(16f / 9f)
-            )
+            Box {
+                Image(
+                    painter = painterResource(getImageRes(cover)),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(16f / 9f)
+                )
+
+                IconButton(
+                    onClick = onBack,
+                    modifier = Modifier
+                        .padding(16.dp)
+                        .background(Color.Black.copy(alpha = 0.3f), RoundedCornerShape(50))
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Back",
+                        tint = Color.White
+                    )
+                }
+            }
         }
 
         // TITLE
@@ -161,6 +180,18 @@ fun CollectionOverviewScreen(
                         }
                     }
                 }
+            }
+        }
+
+        // RETURN TO HOME BUTTON
+        item {
+            OutlinedButton(
+                onClick = onBack,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 24.dp)
+            ) {
+                Text("Return to Home")
             }
         }
     }

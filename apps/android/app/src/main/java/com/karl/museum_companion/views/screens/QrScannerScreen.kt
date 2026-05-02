@@ -131,7 +131,7 @@ fun QrScannerScreen(
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
-                            text = "Nhấn để quét mã",
+                            text = "Tap to scan",
                             color = MuseumPrimary,
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold
@@ -157,7 +157,7 @@ fun QrScannerScreen(
 
         // 3. Top Title
         Text(
-            text = "Quét mã QR",
+            text = "Scan QR Code",
             color = MuseumPrimary,
             fontSize = 32.sp,
             fontWeight = FontWeight.Bold,
@@ -192,7 +192,7 @@ fun QrScannerScreen(
                     Icon(Icons.Default.Image, contentDescription = null, tint = Color.White)
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
-                        "Tải từ máy",
+                        "Upload from gallery",
                         color = Color.White,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
@@ -216,7 +216,7 @@ fun QrScannerScreen(
                     Icon(Icons.Default.Grid3x3, contentDescription = null, tint = MuseumOnSurface)
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
-                        "Tự nhập mã",
+                        "Enter code manually",
                         color = MuseumOnSurface,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold

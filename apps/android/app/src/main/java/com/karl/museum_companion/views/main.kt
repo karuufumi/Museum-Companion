@@ -30,6 +30,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.unit.dp
 
+import com.karl.museum_companion.views.screens.HomeScreen
+
 @Composable
 fun MuseumCompanionApp(viewModel: MuseumCompanionViewModel) {
     val uiState = viewModel.uiState
@@ -38,6 +40,7 @@ fun MuseumCompanionApp(viewModel: MuseumCompanionViewModel) {
     var selectedStop: JSONObject? by remember { mutableStateOf(null) }
     var playerStop: JSONObject? by remember { mutableStateOf(null) }
     var allStops: List<JSONObject> by remember { mutableStateOf(emptyList()) }
+    var showOverview by remember { mutableStateOf(false) }
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -82,9 +85,10 @@ fun MuseumCompanionApp(viewModel: MuseumCompanionViewModel) {
                                     }
                                 }
 
-                                // 🏠 OVERVIEW
-                                else -> {
+                                // 🏠 OVERVIEW (Tour Details)
+                                showOverview -> {
                                     CollectionOverviewScreen(
+                                        onBack = { showOverview = false },
                                         onStart = { json ->
                                             val stopsArray = json.optJSONArray("stops")
 
@@ -103,12 +107,23 @@ fun MuseumCompanionApp(viewModel: MuseumCompanionViewModel) {
                                         }
                                     )
                                 }
+
+                                // 🏠 PROPER HOME
+                                else -> {
+                                    HomeScreen(
+                                        onFeaturedClick = { showOverview = true },
+                                        onSuggestionClick = { title ->
+                                            // Handle specific suggestion click
+                                            showOverview = true
+                                        }
+                                    )
+                                }
                             }
                         }
-                        1 -> SearchScreen()
+                        1 -> SearchScreen(onBack = { viewModel.onTabSelected(0) })
                         2 -> QrScreen()
                         3 -> MapScreen()
-                        4 -> ProfileScreen()
+                        4 -> ProfileScreen(onLogout = viewModel::onLogout)
                     }
                 }
             }
