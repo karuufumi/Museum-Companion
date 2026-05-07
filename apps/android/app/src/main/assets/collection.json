@@ -1,0 +1,98 @@
+{
+  "id": "collection_001",
+  "type": "tour",
+  "title": "Sac Dep Cua Nghe thuat",
+  "description": "Explore the beauty of Vietnamese art through iconic works from traditional to modern painting.",
+  "duration": "18 mins",
+  "coverImage": "header_art",
+  "audio": {
+    "file": "audio/collection_intro.mp3",
+    "duration": "0:50"
+  },
+  "stops": [
+    {
+      "id": "stop_001",
+      "type": "artwork",
+      "title": "Thieu nu ao dai",
+      "artist": "Nguyen Gia Tri",
+      "duration": "1:43",
+      "location": "Room 102-GA",
+      "image": "art1",
+      "wiki": "https://en.wikipedia.org/wiki/Nguyen_Gia_Tri",
+      "audio": {
+        "file": "audio/ao_dai.mp3",
+        "duration": "1:43"
+      },
+      "transcript": {
+        "text": [
+          "This artwork portrays the elegance and grace of Vietnamese women in the traditional Ao Dai.",
+          "The composition highlights softness, femininity, and cultural identity through flowing lines and delicate posture.",
+          "Nguyen Gia Tri was known for elevating Vietnamese aesthetics into a modern artistic language."
+        ]
+      }
+    },
+    {
+      "id": "stop_002",
+      "type": "artwork",
+      "title": "Son mai truyen thong",
+      "artist": "Nguyen Tuong Lan",
+      "duration": "6:23",
+      "location": "Room 108-GA",
+      "image": "art2",
+      "wiki": "https://en.wikipedia.org/wiki/Nguyen_Tuong_Lan",
+      "audio": {
+        "file": "audio/lacquer.mp3",
+        "duration": "6:23"
+      },
+      "transcript": {
+        "text": [
+          "Lacquer is one of the most distinctive materials in Vietnamese fine arts.",
+          "This artwork showcases the depth, layering, and richness achieved through traditional lacquer techniques.",
+          "Nguyen Tuong Lan contributed significantly to modernizing lacquer art in Vietnam."
+        ]
+      }
+    },
+    {
+      "id": "stop_003",
+      "type": "artwork",
+      "title": "Chan dung thieu nu",
+      "artist": "To Ngoc Van",
+      "duration": "3:10",
+      "location": "Room 201-GA",
+      "image": "art3",
+      "wiki": "https://en.wikipedia.org/wiki/To_Ngoc_Van",
+      "audio": {
+        "file": "audio/portrait.mp3",
+        "duration": "3:10"
+      },
+      "transcript": {
+        "text": [
+          "This portrait captures the gentle and refined beauty of a young Vietnamese woman.",
+          "Soft color tones and subtle lighting create an intimate and emotional atmosphere.",
+          "To Ngoc Van is considered one of the pioneers of modern Vietnamese painting."
+        ]
+      }
+    },
+    {
+      "id": "stop_004",
+      "type": "artwork",
+      "title": "Phong canh lang que",
+      "artist": "Tran Van Can",
+      "duration": "4:05",
+      "location": "Room 205-GA",
+      "image": "art4",
+      "wiki": "https://en.wikipedia.org/wiki/Tran_Van_Can",
+      "audio": {
+        "file": "audio/village.mp3",
+        "duration": "4:05"
+      },
+      "transcript": {
+        "text": [
+          "A peaceful depiction of rural Vietnam with warm tones and a serene atmosphere.",
+          "The artwork reflects harmony between people and nature in traditional village life.",
+          "Tran Van Can played an important role in shaping modern Vietnamese visual arts."
+        ]
+      }
+    }
+  ]
+}
