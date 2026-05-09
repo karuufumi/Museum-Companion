@@ -6,12 +6,6 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		7D0D7332E81DC7E9A4AD4537 /* Pods_Museum_Companion_iosTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6BCB15B0A4C0E99C70819D45 /* Pods_Museum_Companion_iosTests.framework */; };
-		D2A350FB375C2053879E23B3 /* Pods_Museum_Companion_ios_Museum_Companion_iosUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4B0134C1D0ACCC214858DD5F /* Pods_Museum_Companion_ios_Museum_Companion_iosUITests.framework */; };
-		E4D314443D1C49CE55E7EDE2 /* Pods_Museum_Companion_ios.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D9322B340813885A8BADC6E1 /* Pods_Museum_Companion_ios.framework */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXContainerItemProxy section */
 		10D3D8702F8E4BC0003FB7AB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -30,35 +24,40 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		0F551CD37375543DD3CF008F /* Pods-Museum-Companion-iosTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Museum-Companion-iosTests.release.xcconfig"; path = "Target Support Files/Pods-Museum-Companion-iosTests/Pods-Museum-Companion-iosTests.release.xcconfig"; sourceTree = "<group>"; };
 		10D3D8622F8E4BBF003FB7AB /* Museum-Companion-ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Museum-Companion-ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		10D3D86F2F8E4BC0003FB7AB /* Museum-Companion-iosTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Museum-Companion-iosTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		10D3D8792F8E4BC0003FB7AB /* Museum-Companion-iosUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Museum-Companion-iosUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		4B0134C1D0ACCC214858DD5F /* Pods_Museum_Companion_ios_Museum_Companion_iosUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Museum_Companion_ios_Museum_Companion_iosUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		4D991AC8C3A40C014FF5933B /* Pods-Museum-Companion-ios.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Museum-Companion-ios.debug.xcconfig"; path = "Target Support Files/Pods-Museum-Companion-ios/Pods-Museum-Companion-ios.debug.xcconfig"; sourceTree = "<group>"; };
-		515594E5C713F3AFD46A27DD /* Pods-Museum-Companion-iosTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Museum-Companion-iosTests.debug.xcconfig"; path = "Target Support Files/Pods-Museum-Companion-iosTests/Pods-Museum-Companion-iosTests.debug.xcconfig"; sourceTree = "<group>"; };
-		62E29621B5E3CFAF3342D6D0 /* Pods-Museum-Companion-ios-Museum-Companion-iosUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Museum-Companion-ios-Museum-Companion-iosUITests.debug.xcconfig"; path = "Target Support Files/Pods-Museum-Companion-ios-Museum-Companion-iosUITests/Pods-Museum-Companion-ios-Museum-Companion-iosUITests.debug.xcconfig"; sourceTree = "<group>"; };
-		6B41A58A08E1636F81CD3BFB /* Pods-Museum-Companion-ios.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Museum-Companion-ios.release.xcconfig"; path = "Target Support Files/Pods-Museum-Companion-ios/Pods-Museum-Companion-ios.release.xcconfig"; sourceTree = "<group>"; };
-		6BCB15B0A4C0E99C70819D45 /* Pods_Museum_Companion_iosTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Museum_Companion_iosTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		6E1B5430573FEA4495A7A982 /* Pods-Museum-Companion-ios-Museum-Companion-iosUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Museum-Companion-ios-Museum-Companion-iosUITests.release.xcconfig"; path = "Target Support Files/Pods-Museum-Companion-ios-Museum-Companion-iosUITests/Pods-Museum-Companion-ios-Museum-Companion-iosUITests.release.xcconfig"; sourceTree = "<group>"; };
-		D9322B340813885A8BADC6E1 /* Pods_Museum_Companion_ios.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Museum_Companion_ios.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
 		10D3D93C2F8EAFCB003FB7AB /* Exceptions for "Museum-Companion-ios" folder in "Museum-Companion-ios" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				Models/DTOs/ArtworkDTO.swift,
+				Models/DTOs/AssistantConversationDTO.swift,
+				Models/DTOs/Untitled.swift,
 				Services/Info.plist,
 			);
 			target = 10D3D8612F8E4BBF003FB7AB /* Museum-Companion-ios */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		10356C352FAFCBC20080FEBD /* Exceptions for "Museum-Companion-ios" folder in "Copy Bundle Resources" phase from "Museum-Companion-ios" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = 10D3D8602F8E4BBF003FB7AB /* Resources */;
+			membershipExceptions = (
+				Models/DTOs/ArtworkDTO.swift,
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		10D3D8642F8E4BBF003FB7AB /* Museum-Companion-ios */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				10D3D93C2F8EAFCB003FB7AB /* Exceptions for "Museum-Companion-ios" folder in "Museum-Companion-ios" target */,
+				10356C352FAFCBC20080FEBD /* Exceptions for "Museum-Companion-ios" folder in "Copy Bundle Resources" phase from "Museum-Companion-ios" target */,
 			);
 			path = "Museum-Companion-ios";
 			sourceTree = "<group>";
@@ -80,7 +79,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E4D314443D1C49CE55E7EDE2 /* Pods_Museum_Companion_ios.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -88,7 +86,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7D0D7332E81DC7E9A4AD4537 /* Pods_Museum_Companion_iosTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -96,7 +93,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D2A350FB375C2053879E23B3 /* Pods_Museum_Companion_ios_Museum_Companion_iosUITests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -110,8 +106,6 @@
 				10D3D8722F8E4BC0003FB7AB /* Museum-Companion-iosTests */,
 				10D3D87C2F8E4BC0003FB7AB /* Museum-Companion-iosUITests */,
 				10D3D8632F8E4BBF003FB7AB /* Products */,
-				B99437762829814E7066962E /* Pods */,
-				3E053B024B3B0C5C43D5FEE6 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -125,29 +119,6 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		3E053B024B3B0C5C43D5FEE6 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				D9322B340813885A8BADC6E1 /* Pods_Museum_Companion_ios.framework */,
-				4B0134C1D0ACCC214858DD5F /* Pods_Museum_Companion_ios_Museum_Companion_iosUITests.framework */,
-				6BCB15B0A4C0E99C70819D45 /* Pods_Museum_Companion_iosTests.framework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		B99437762829814E7066962E /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				4D991AC8C3A40C014FF5933B /* Pods-Museum-Companion-ios.debug.xcconfig */,
-				6B41A58A08E1636F81CD3BFB /* Pods-Museum-Companion-ios.release.xcconfig */,
-				62E29621B5E3CFAF3342D6D0 /* Pods-Museum-Companion-ios-Museum-Companion-iosUITests.debug.xcconfig */,
-				6E1B5430573FEA4495A7A982 /* Pods-Museum-Companion-ios-Museum-Companion-iosUITests.release.xcconfig */,
-				515594E5C713F3AFD46A27DD /* Pods-Museum-Companion-iosTests.debug.xcconfig */,
-				0F551CD37375543DD3CF008F /* Pods-Museum-Companion-iosTests.release.xcconfig */,
-			);
-			path = Pods;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -155,11 +126,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 10D3D8832F8E4BC0003FB7AB /* Build configuration list for PBXNativeTarget "Museum-Companion-ios" */;
 			buildPhases = (
-				1CED8C961B8C150C63091C08 /* [CP] Check Pods Manifest.lock */,
 				10D3D85E2F8E4BBF003FB7AB /* Sources */,
 				10D3D85F2F8E4BBF003FB7AB /* Frameworks */,
 				10D3D8602F8E4BBF003FB7AB /* Resources */,
-				5798551C2134C1702B8E16EA /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -177,7 +146,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 10D3D8862F8E4BC0003FB7AB /* Build configuration list for PBXNativeTarget "Museum-Companion-iosTests" */;
 			buildPhases = (
-				D31E789415079115557FF45A /* [CP] Check Pods Manifest.lock */,
 				10D3D86B2F8E4BC0003FB7AB /* Sources */,
 				10D3D86C2F8E4BC0003FB7AB /* Frameworks */,
 				10D3D86D2F8E4BC0003FB7AB /* Resources */,
@@ -199,11 +167,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 10D3D8892F8E4BC0003FB7AB /* Build configuration list for PBXNativeTarget "Museum-Companion-iosUITests" */;
 			buildPhases = (
-				1CDE489FBBB65251AA1EE711 /* [CP] Check Pods Manifest.lock */,
 				10D3D8752F8E4BC0003FB7AB /* Sources */,
 				10D3D8762F8E4BC0003FB7AB /* Frameworks */,
 				10D3D8772F8E4BC0003FB7AB /* Resources */,
-				42FD77FD134979DA6FB1E264 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -285,117 +251,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		1CDE489FBBB65251AA1EE711 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-Museum-Companion-ios-Museum-Companion-iosUITests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		1CED8C961B8C150C63091C08 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-Museum-Companion-ios-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		42FD77FD134979DA6FB1E264 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Museum-Companion-ios-Museum-Companion-iosUITests/Pods-Museum-Companion-ios-Museum-Companion-iosUITests-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			inputPaths = (
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Museum-Companion-ios-Museum-Companion-iosUITests/Pods-Museum-Companion-ios-Museum-Companion-iosUITests-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Museum-Companion-ios-Museum-Companion-iosUITests/Pods-Museum-Companion-ios-Museum-Companion-iosUITests-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		5798551C2134C1702B8E16EA /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Museum-Companion-ios/Pods-Museum-Companion-ios-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			inputPaths = (
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Museum-Companion-ios/Pods-Museum-Companion-ios-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Museum-Companion-ios/Pods-Museum-Companion-ios-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		D31E789415079115557FF45A /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-Museum-Companion-iosTests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		10D3D85E2F8E4BBF003FB7AB /* Sources */ = {
@@ -556,7 +411,6 @@
 		};
 		10D3D8842F8E4BC0003FB7AB /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4D991AC8C3A40C014FF5933B /* Pods-Museum-Companion-ios.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -591,7 +445,6 @@
 		};
 		10D3D8852F8E4BC0003FB7AB /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6B41A58A08E1636F81CD3BFB /* Pods-Museum-Companion-ios.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -626,7 +479,6 @@
 		};
 		10D3D8872F8E4BC0003FB7AB /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 515594E5C713F3AFD46A27DD /* Pods-Museum-Companion-iosTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
@@ -648,7 +500,6 @@
 		};
 		10D3D8882F8E4BC0003FB7AB /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0F551CD37375543DD3CF008F /* Pods-Museum-Companion-iosTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
@@ -670,7 +521,6 @@
 		};
 		10D3D88A2F8E4BC0003FB7AB /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 62E29621B5E3CFAF3342D6D0 /* Pods-Museum-Companion-ios-Museum-Companion-iosUITests.debug.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -690,7 +540,6 @@
 		};
 		10D3D88B2F8E4BC0003FB7AB /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6E1B5430573FEA4495A7A982 /* Pods-Museum-Companion-ios-Museum-Companion-iosUITests.release.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;

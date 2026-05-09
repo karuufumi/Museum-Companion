@@ -5,14 +5,14 @@ struct ArtworkRecommendation: Identifiable, Hashable {
     let score: Int
     let reasons: [String]
     
-    var id: UUID { artwork.id }
+    var id: String { artwork.id }
 }
 
 protocol IJourneyRecommendationService {
     func recommendNext(
         from currentArtwork: Artwork,
         allArtworks: [Artwork],
-        viewedArtworkIDs: Set<UUID>,
+        viewedArtworkIDs: Set<String>,
         preferredTags: Set<String>
     ) -> [ArtworkRecommendation]
 }
@@ -21,7 +21,7 @@ final class JourneyRecommendationService: IJourneyRecommendationService {
     func recommendNext(
         from currentArtwork: Artwork,
         allArtworks: [Artwork],
-        viewedArtworkIDs: Set<UUID>,
+        viewedArtworkIDs: Set<String>,
         preferredTags: Set<String>
     ) -> [ArtworkRecommendation] {
         allArtworks
@@ -31,12 +31,16 @@ final class JourneyRecommendationService: IJourneyRecommendationService {
                 var score = 0
                 var reasons: [String] = []
                 
-                if candidate.artist.name == currentArtwork.artist.name {
+                if let candidateArtist = candidate.artist,
+                   let currentArtist = currentArtwork.artist,
+                   candidateArtist.name == currentArtist.name {
                     score += 4
                     reasons.append("Same artist")
                 }
                 
-                if !candidate.period.isEmpty && candidate.period == currentArtwork.period {
+                if let candidatePeriod = candidate.period,
+                   !candidatePeriod.isEmpty,
+                   candidatePeriod == currentArtwork.period {
                     score += 3
                     reasons.append("Same period")
                 }
@@ -47,20 +51,9 @@ final class JourneyRecommendationService: IJourneyRecommendationService {
                     reasons.append("Shared themes: \(sharedTags.sorted().joined(separator: ", "))")
                 }
                 
-                if !candidate.room.isEmpty && candidate.room == currentArtwork.room {
+                if !candidate.location.isEmpty && candidate.location == currentArtwork.location {
                     score += 2
-                    reasons.append("In the same room")
-                }
-                
-                let sharedCollections = Set(candidate.collectionIDs).intersection(Set(currentArtwork.collectionIDs))
-                if !sharedCollections.isEmpty {
-                    score += 3
-                    reasons.append("Same collection")
-                }
-                
-                if currentArtwork.relatedArtworkIDs.contains(candidate.id.uuidString) {
-                    score += 5
-                    reasons.append("Directly related")
+                    reasons.append("In the same location")
                 }
                 
                 let preferredMatches = Set(candidate.tags).intersection(preferredTags)
@@ -69,7 +62,8 @@ final class JourneyRecommendationService: IJourneyRecommendationService {
                     reasons.append("Matches your interests")
                 }
                 
-                if candidate.medium == currentArtwork.medium {
+                if let candidateMedium = candidate.medium,
+                   candidateMedium == currentArtwork.medium {
                     score += 1
                     reasons.append("Same medium")
                 }

@@ -24,7 +24,7 @@ final class JourneyViewModel {
         recommendationService.recommendNext(
             from: artwork,
             allArtworks: allArtworks,
-            viewedArtworkIDs: viewedArtworkIDs as! Set<UUID>,
+            viewedArtworkIDs: viewedArtworkIDs,
             preferredTags: preferredTags
         )
     }
