@@ -1,6 +1,6 @@
 import Foundation
 
-struct SearchCategory: Identifiable, Hashable {
+struct SearchCategory: Identifiable, Codable, Hashable {
     let id: UUID
     let title: String
     let imageName: String
@@ -15,4 +15,3 @@ struct SearchCategory: Identifiable, Hashable {
         self.imageName = imageName
     }
 }
-

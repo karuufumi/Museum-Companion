@@ -25,8 +25,8 @@ struct Building1Floor1MapView: View {
                         y: geometry.size.height * 0.285
                     )
                 
-                ForEach(rooms) { room in
-                    roomView(room: room)
+                ForEach(rooms, id: \.id) { room in
+                    roomView(room: room, geometry: geometry)
                 }
                 
                 VStack(spacing: 4) {
@@ -52,8 +52,12 @@ struct Building1Floor1MapView: View {
     }
     
     @ViewBuilder
-    private func roomView(room: MuseumRoom) -> some View {
+    private func roomView(room: MuseumRoom, geometry: GeometryProxy) -> some View {
         let color = color(for: room.roomNumber)
+        let width = geometry.size.width * room.mapWidth
+        let height = geometry.size.height * room.mapHeight
+        let x = geometry.size.width * room.mapX
+        let y = geometry.size.height * room.mapY
         
         Button {
             onSelectRoom(room)
@@ -71,7 +75,7 @@ struct Building1Floor1MapView: View {
                         .font(AppFonts.semibold(20))
                         .foregroundStyle(color)
                     
-                    if room.frame.height >= 80 {
+                    if height >= 80 {
                         Text(shortLabel(for: room))
                             .font(AppFonts.body(11))
                             .foregroundStyle(color.opacity(0.82))
@@ -80,8 +84,8 @@ struct Building1Floor1MapView: View {
                     }
                 }
             }
-            .frame(width: room.frame.width, height: room.frame.height)
-            .position(x: room.frame.midX, y: room.frame.midY)
+            .frame(width: width, height: height)
+            .position(x: x, y: y)
         }
         .buttonStyle(.plain)
     }

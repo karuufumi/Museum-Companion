@@ -1,18 +1,10 @@
-//
-//  CollectionViewModel.swift
-//  Museum-Companion-ios
-//
-//  Created by karlpum on 14/4/26.
-//
-
-
 import Foundation
 import Observation
 
 @Observable
 final class CollectionViewModel {
     var searchText: String = ""
-    private(set) var collections: [Collection] = []
+    private(set) var collections: [MuseumCollection] = []
     
     private let museumService: IMuseumService
     
@@ -21,7 +13,7 @@ final class CollectionViewModel {
         loadCollections()
     }
     
-    var filteredCollections: [Collection] {
+    var filteredCollections: [MuseumCollection] {
         let trimmed = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         
         guard !trimmed.isEmpty else {
@@ -30,7 +22,7 @@ final class CollectionViewModel {
         
         return collections.filter {
             $0.title.localizedCaseInsensitiveContains(trimmed) ||
-            $0.description.localizedCaseInsensitiveContains(trimmed)
+            $0.collectionDescription.localizedCaseInsensitiveContains(trimmed)
         }
     }
     

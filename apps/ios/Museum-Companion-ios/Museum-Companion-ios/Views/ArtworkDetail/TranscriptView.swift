@@ -68,7 +68,7 @@ struct TranscriptView: View {
                             .font(AppFonts.heading(26))
                             .foregroundStyle(AppColors.title)
                         
-                        Text(artwork.artist.name)
+                        Text(artwork.artist!.name)
                             .font(AppFonts.medium(15))
                             .foregroundStyle(AppColors.mutedText)
                     }

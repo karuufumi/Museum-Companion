@@ -1,10 +1,3 @@
-//
-//  SearchView.swift
-//  Museum-Companion-ios
-//
-//  Created by karlpum on 15/4/26.
-//
-
 import SwiftUI
 
 struct SearchView: View {
@@ -56,9 +49,11 @@ struct SearchView: View {
     
     private var categoriesSection: some View {
         LazyVGrid(columns: columns, spacing: 14) {
-            ForEach(viewModel.categories) { category in
+            ForEach(viewModel.categories, id: \.id) { category in
                 if category.title == "Tours" {
-                    NavigationLink(destination: destinationView(for: category)) {
+                    NavigationLink {
+                        TourView()
+                    } label: {
                         CategoryPill(
                             title: category.title,
                             imageName: category.imageName
@@ -74,16 +69,6 @@ struct SearchView: View {
             }
         }
     }
-    @ViewBuilder
-    private func destinationView(for category: SearchCategory) -> some View {
-        switch category.title {
-        case "Tours":
-            TourView()
-        default:
-            EmptyView()
-        }
-    }
-    
     
     private var historySection: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -92,8 +77,10 @@ struct SearchView: View {
                 .foregroundStyle(.black.opacity(0.92))
             
             LazyVGrid(columns: historyColumns, alignment: .leading, spacing: 18) {
-                ForEach(viewModel.filteredHistoryArtworks) { artwork in
-                    NavigationLink(destination: ArtworkDetailView(artwork: artwork)) {
+                ForEach(viewModel.filteredHistoryArtworks, id: \.id) { artwork in
+                    NavigationLink {
+                        ArtworkDetailView(artwork: artwork)
+                    } label: {
                         HistoryArtworkCard(artwork: artwork)
                     }
                     .buttonStyle(.plain)

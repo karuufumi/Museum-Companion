@@ -5,9 +5,7 @@ struct RoomDetailView: View {
     let room: MuseumRoom
     
     private var relatedArtworks: [Artwork] {
-        MuseumMockData.artworks.filter { artwork in
-            room.artworks.contains(artwork.title)
-        }
+        room.artworks
     }
     
     var body: some View {
@@ -30,7 +28,7 @@ struct RoomDetailView: View {
                             .font(AppFonts.heading(28))
                             .foregroundStyle(AppColors.title)
                         
-                        Text("\(room.building) • \(room.floor)")
+                        Text("\(room.building) • Floor \(room.floor)")
                             .font(AppFonts.medium(15))
                             .foregroundStyle(.black.opacity(0.82))
                     }
@@ -40,7 +38,7 @@ struct RoomDetailView: View {
                             .font(AppFonts.semibold(18))
                             .foregroundStyle(.black.opacity(0.9))
                         
-                        Text(room.description)
+                        Text(room.roomDescription)
                             .font(AppFonts.body(15))
                             .foregroundStyle(AppColors.mutedText)
                             .lineSpacing(4)
@@ -56,11 +54,13 @@ struct RoomDetailView: View {
                                 .font(AppFonts.body(14))
                                 .foregroundStyle(AppColors.mutedText)
                         } else {
-                            ForEach(relatedArtworks) { artwork in
-                                NavigationLink(destination: ArtworkDetailView(artwork: artwork)) {
+                            ForEach(relatedArtworks, id: \.id) { artwork in
+                                NavigationLink {
+                                    ArtworkDetailView(artwork: artwork)
+                                } label: {
                                     HStack(spacing: 12) {
-                                        AppAssetImage(
-                                            name: artwork.imageName,
+                                        AppRemoteImage(
+                                            urlString: artwork.imageUrl,
                                             height: 72,
                                             cornerRadius: 10
                                         )
@@ -72,7 +72,7 @@ struct RoomDetailView: View {
                                                 .font(AppFonts.semibold(15))
                                                 .foregroundStyle(AppColors.title)
                                             
-                                            Text(artwork.artist.name)
+                                            Text(artwork.artist?.name ?? "Unknown Artist")
                                                 .font(AppFonts.body(13))
                                                 .foregroundStyle(AppColors.mutedText)
                                             
@@ -100,8 +100,4 @@ struct RoomDetailView: View {
         }
         .toolbar(.hidden, for: .navigationBar)
     }
-}
-
-#Preview {
-    RoomDetailView(room: MuseumMapMockData.building1Floor1Rooms[0])
 }

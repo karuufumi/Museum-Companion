@@ -65,15 +65,11 @@
 		};
 		10D3D8722F8E4BC0003FB7AB /* Museum-Companion-iosTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
 			path = "Museum-Companion-iosTests";
 			sourceTree = "<group>";
 		};
 		10D3D87C2F8E4BC0003FB7AB /* Museum-Companion-iosUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
 			path = "Museum-Companion-iosUITests";
 			sourceTree = "<group>";
 		};
@@ -149,7 +145,6 @@
 				515594E5C713F3AFD46A27DD /* Pods-Museum-Companion-iosTests.debug.xcconfig */,
 				0F551CD37375543DD3CF008F /* Pods-Museum-Companion-iosTests.release.xcconfig */,
 			);
-			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
@@ -344,9 +339,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Museum-Companion-ios-Museum-Companion-iosUITests/Pods-Museum-Companion-ios-Museum-Companion-iosUITests-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Museum-Companion-ios-Museum-Companion-iosUITests/Pods-Museum-Companion-ios-Museum-Companion-iosUITests-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -361,9 +360,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Museum-Companion-ios/Pods-Museum-Companion-ios-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Museum-Companion-ios/Pods-Museum-Companion-ios-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;

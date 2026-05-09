@@ -1,32 +1,37 @@
 import Foundation
+import SwiftData
 
-struct Tour: Identifiable, Hashable {
-    let id: UUID
-    let title: String
-    let subtitle: String
-    let description: String
-    let durationMinutes: Int
-    let artworkIDs: [UUID]
-    let theme: String
-    let coverImageName: String
+@Model
+final class Tour {
+    @Attribute(.unique) var id: UUID
+    
+    var title: String
+    var subtitle: String
+    var tourDescription: String
+    var durationMinutes: Int
+    var theme: String
+    var coverImageUrl: String?
+    
+    @Relationship
+    var artworks: [Artwork]
     
     init(
         id: UUID = UUID(),
         title: String,
         subtitle: String,
-        description: String,
+        tourDescription: String,
         durationMinutes: Int,
-        artworkIDs: [UUID],
         theme: String,
-        coverImageName: String
+        coverImageUrl: String? = nil,
+        artworks: [Artwork] = []
     ) {
         self.id = id
         self.title = title
         self.subtitle = subtitle
-        self.description = description
+        self.tourDescription = tourDescription
         self.durationMinutes = durationMinutes
-        self.artworkIDs = artworkIDs
         self.theme = theme
-        self.coverImageName = coverImageName
+        self.coverImageUrl = coverImageUrl
+        self.artworks = artworks
     }
 }

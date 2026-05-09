@@ -26,7 +26,7 @@ struct RoomInfoSheetView: View {
                     .foregroundStyle(AppColors.mutedText)
             }
             
-            Text(room.description)
+            Text(room.roomDescription)
                 .font(AppFonts.body(15))
                 .foregroundStyle(.black.opacity(0.84))
                 .lineSpacing(4)
@@ -38,7 +38,7 @@ struct RoomInfoSheetView: View {
                         .foregroundStyle(.black.opacity(0.9))
                     
                     ForEach(room.artworks, id: \.self) { artwork in
-                        Text("• \(artwork)")
+                        Text(verbatim: "• " + artwork.title)
                             .font(AppFonts.body(14))
                             .foregroundStyle(AppColors.mutedText)
                     }
@@ -65,3 +65,4 @@ struct RoomInfoSheetView: View {
         .background(AppColors.background)
     }
 }
+

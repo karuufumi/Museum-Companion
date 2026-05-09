@@ -5,7 +5,7 @@ struct TourDetailView: View {
     let tour: Tour
     
     private var artworks: [Artwork] {
-        MuseumMockData.artworks.filter { tour.artworkIDs.contains($0.id) }
+        tour.artworks
     }
     
     var body: some View {
@@ -19,8 +19,8 @@ struct TourDetailView: View {
                         dismiss()
                     }
                     
-                    AppAssetImage(
-                        name: tour.coverImageName,
+                    AppRemoteImage(
+                        urlString: tour.coverImageUrl,
                         height: 240,
                         cornerRadius: 18
                     )
@@ -43,7 +43,7 @@ struct TourDetailView: View {
                             .foregroundStyle(AppColors.mutedText)
                     }
                     
-                    Text(tour.description)
+                    Text(tour.tourDescription)
                         .font(AppFonts.body(15))
                         .foregroundStyle(AppColors.mutedText)
                         .lineSpacing(4)
@@ -65,10 +65,12 @@ struct TourDetailView: View {
                             .foregroundStyle(.black.opacity(0.9))
                         
                         ForEach(Array(artworks.enumerated()), id: \.element.id) { index, artwork in
-                            NavigationLink(destination: ArtworkDetailView(artwork: artwork)) {
+                            NavigationLink {
+                                ArtworkDetailView(artwork: artwork)
+                            } label: {
                                 HStack(spacing: 12) {
-                                    AppAssetImage(
-                                        name: artwork.imageName,
+                                    AppRemoteImage(
+                                        urlString: artwork.imageUrl,
                                         height: 74,
                                         cornerRadius: 10
                                     )
@@ -80,7 +82,7 @@ struct TourDetailView: View {
                                             .font(AppFonts.semibold(15))
                                             .foregroundStyle(AppColors.title)
                                         
-                                        Text(artwork.artist.name)
+                                        Text(artwork.artist?.name ?? "Unknown Artist")
                                             .font(AppFonts.body(13))
                                             .foregroundStyle(AppColors.mutedText)
                                         
@@ -108,8 +110,4 @@ struct TourDetailView: View {
         }
         .toolbar(.hidden, for: .navigationBar)
     }
-}
-
-#Preview {
-    TourDetailView(tour: MuseumMockData.tours[0])
 }

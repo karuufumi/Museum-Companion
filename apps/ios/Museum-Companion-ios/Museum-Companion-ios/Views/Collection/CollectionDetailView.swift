@@ -9,7 +9,7 @@ struct CollectionDetailView: View {
         GridItem(.flexible(), spacing: 18)
     ]
     
-    init(collection: Collection) {
+    init(collection: MuseumCollection) {
         _viewModel = State(initialValue: CollectionDetailViewModel(collection: collection))
     }
     
@@ -25,8 +25,8 @@ struct CollectionDetailView: View {
                             dismiss()
                         }
                         
-                        AppAssetImage(
-                            name: viewModel.collection.coverImageName,
+                        AppRemoteImage(
+                            urlString: viewModel.collection.coverImageUrl,
                             height: 220,
                             cornerRadius: 18
                         )
@@ -40,7 +40,7 @@ struct CollectionDetailView: View {
                                 .font(AppFonts.body(14))
                                 .foregroundStyle(AppColors.mutedText)
                             
-                            Text(viewModel.collection.description)
+                            Text(viewModel.collection.collectionDescription)
                                 .font(AppFonts.body(15))
                                 .foregroundStyle(.black.opacity(0.82))
                                 .lineSpacing(4)
@@ -52,13 +52,13 @@ struct CollectionDetailView: View {
                                 .foregroundStyle(.black.opacity(0.9))
                             
                             LazyVGrid(columns: columns, alignment: .leading, spacing: 20) {
-                                ForEach(viewModel.artworks) { artwork in
+                                ForEach(viewModel.artworks, id: \.id) { artwork in
                                     NavigationLink {
                                         ArtworkDetailView(artwork: artwork)
                                     } label: {
                                         VStack(alignment: .leading, spacing: 8) {
-                                            AppAssetImage(
-                                                name: artwork.imageName,
+                                            AppRemoteImage(
+                                                urlString: artwork.imageUrl,
                                                 height: 120,
                                                 cornerRadius: 8
                                             )
@@ -68,7 +68,7 @@ struct CollectionDetailView: View {
                                                 .foregroundStyle(.black.opacity(0.92))
                                                 .lineLimit(2)
                                             
-                                            Text(artwork.artist.name)
+                                            Text(artwork.artist?.name ?? "Unknown Artist")
                                                 .font(AppFonts.body(11))
                                                 .foregroundStyle(AppColors.mutedText)
                                                 .lineLimit(1)
@@ -88,8 +88,4 @@ struct CollectionDetailView: View {
             .toolbar(.hidden, for: .navigationBar)
         }
     }
-}
-
-#Preview {
-    CollectionDetailView(collection: MuseumMockData.collections[0])
 }

@@ -15,15 +15,15 @@ final class ArtworkDetailViewModel {
         self.museumService = museumService
     }
     
-    var artistName: String {
-        artwork.artist.name
+    var artistName: String? {
+        artwork.artist?.name
     }
     
-    var yearText: String {
+    var yearText: String? {
         artwork.year
     }
     
-    var mediumText: String {
+    var mediumText: String? {
         artwork.medium
     }
     
@@ -31,12 +31,9 @@ final class ArtworkDetailViewModel {
         artwork.location
     }
     
-    var audioText: String {
-        artwork.audioDuration ?? "Not available"
-    }
     
     var summaryText: String {
-        artwork.summary
+        artwork.artworkDescription
     }
     
     func updateArtwork(_ artwork: Artwork) {

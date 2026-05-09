@@ -31,7 +31,7 @@ struct TourView: View {
                             ForEach(viewModel.filteredTours) { tour in
                                 NavigationLink(destination: TourDetailView(tour: tour)) {
                                     TourCard(
-                                        imageName: tour.coverImageName,
+                                        imageName: tour.coverImageUrl!,
                                         title: tour.title,
                                         durationText: viewModel.durationText(for: tour)
                                     )

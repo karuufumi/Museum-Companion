@@ -41,7 +41,7 @@ final class SearchViewModel {
         
         return historyArtworks.filter {
             $0.title.localizedCaseInsensitiveContains(trimmed) ||
-            $0.artist.name.localizedCaseInsensitiveContains(trimmed)
+            $0.artist!.name.localizedCaseInsensitiveContains(trimmed)
         }
     }
 }

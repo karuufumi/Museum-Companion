@@ -1,57 +1,50 @@
 import Foundation
+import SwiftData
 
-struct Artwork: Identifiable, Hashable {
-    let id: UUID
-    let title: String
-    let artist: Artist
-    let year: String
-    let medium: String
-    let location: String
-    let summary: String
-    let imageName: String
-    let audioDuration: String?
-    let collectionIDs: [UUID]
-    var isFavorite: Bool
-    var tags: [String] = []
-    var room: String = ""
-    var period: String = ""
-    var estimatedViewingMinutes: Int32 = 0
-    var relatedArtworkIDs: [String] = []
+@Model
+final class Artwork {
+    @Attribute(.unique) var id: String
+    
+    var title: String
+    var year: String?
+    var period: String?
+    var material: String?
+    var medium: String?
+    var artworkDescription: String
+    
+    var imageUrl: String?
+    var audioUrl: String?
+    
+    var location: String
+    var tags: [String]
+    
+    var artist: Artist?
     
     init(
-        id: UUID = UUID(),
+        id: String,
         title: String,
-        artist: Artist,
-        year: String,
-        medium: String,
+        artist: Artist? = nil,
+        year: String? = nil,
+        period: String? = nil,
+        material: String? = nil,
+        medium: String? = nil,
+        artworkDescription: String,
         location: String,
-        summary: String,
-        imageName: String,
-        audioDuration: String? = nil,
-        collectionIDs: [UUID] = [],
-        isFavorite: Bool = false,
-        tags: [String] = [],
-        room: String = "",
-        period: String = "",
-        estimatedViewingMinutes: Int32 = 0,
-        relatedArtworkIDs: [String] = []
+        imageUrl: String? = nil,
+        audioUrl: String? = nil,
+        tags: [String] = []
     ) {
         self.id = id
         self.title = title
         self.artist = artist
         self.year = year
-        self.medium = medium
-        self.location = location
-        self.summary = summary
-        self.imageName = imageName
-        self.audioDuration = audioDuration
-        self.collectionIDs = collectionIDs
-        self.isFavorite = isFavorite
-        
-        self.tags = tags
-        self.room = room
         self.period = period
-        self.estimatedViewingMinutes = estimatedViewingMinutes
-        self.relatedArtworkIDs = relatedArtworkIDs
+        self.material = material
+        self.medium = medium
+        self.artworkDescription = artworkDescription
+        self.location = location
+        self.imageUrl = imageUrl
+        self.audioUrl = audioUrl
+        self.tags = tags
     }
 }

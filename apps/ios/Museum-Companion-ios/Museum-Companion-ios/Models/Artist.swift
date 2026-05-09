@@ -1,20 +1,25 @@
 import Foundation
+import SwiftData
 
-struct Artist: Identifiable, Hashable {
-    let id: UUID
-    let name: String
-    let birthYear: String?
-    let deathYear: String?
-    let nationality: String?
-    let biography: String
+@Model
+final class Artist {
+    @Attribute(.unique) var id: UUID
+    
+    var name: String
+    var birthYear: Int?
+    var deathYear: Int?
+    var nationality: String?
+    var biography: String
+    var imageUrl: String?
     
     init(
         id: UUID = UUID(),
         name: String,
-        birthYear: String? = nil,
-        deathYear: String? = nil,
+        birthYear: Int? = nil,
+        deathYear: Int? = nil,
         nationality: String? = nil,
-        biography: String
+        biography: String,
+        imageUrl: String? = nil
     ) {
         self.id = id
         self.name = name
@@ -22,5 +27,6 @@ struct Artist: Identifiable, Hashable {
         self.deathYear = deathYear
         self.nationality = nationality
         self.biography = biography
+        self.imageUrl = imageUrl
     }
 }

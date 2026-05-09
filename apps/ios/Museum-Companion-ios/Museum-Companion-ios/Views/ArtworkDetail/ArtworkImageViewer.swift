@@ -21,8 +21,8 @@ struct ArtworkImageViewer: View {
                 
                 Spacer()
                 
-                AppAssetImage(
-                    name: artwork.imageName,
+                AppRemoteImage(
+                    urlString: artwork.imageUrl,
                     height: 420,
                     cornerRadius: 18
                 )
@@ -33,7 +33,7 @@ struct ArtworkImageViewer: View {
                         .font(AppFonts.headingMedium(22))
                         .foregroundStyle(AppColors.title)
                     
-                    Text(artwork.artist.name)
+                    Text(artwork.artist?.name ?? "Unknown Artist")
                         .font(AppFonts.body(14))
                         .foregroundStyle(AppColors.mutedText)
                 }

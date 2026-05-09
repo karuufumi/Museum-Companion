@@ -1,15 +1,15 @@
 import SwiftUI
 
 struct CollectionCard: View {
-    let collection: Collection
+    let collection: MuseumCollection
     let accentColor: Color
     let mutedText: Color
     
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             ZStack {
-                AppAssetImage(
-                    name: collection.coverImageName,
+                AppRemoteImage(
+                    urlString: collection.coverImageUrl,
                     height: 150,
                     cornerRadius: 0
                 )
@@ -23,7 +23,7 @@ struct CollectionCard: View {
                 .foregroundStyle(.black.opacity(0.85))
                 .lineLimit(2)
             
-            Text("\(collection.artworkIDs.count) pieces")
+            Text("\(collection.artworks.count) pieces")
                 .font(AppFonts.body(14))
                 .foregroundStyle(mutedText)
         }

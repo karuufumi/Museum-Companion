@@ -6,7 +6,7 @@ struct ArtworkHeroHeader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             AppAssetImage(
-                name: artwork.imageName,
+                name: artwork.title,
                 height: 280,
                 cornerRadius: 18
             )
@@ -20,7 +20,7 @@ struct ArtworkHeroHeader: View {
                     .font(AppFonts.heading(30))
                     .foregroundStyle(AppColors.title)
                 
-                Text(artwork.artist.name)
+                Text(artwork.artist!.name)
                     .font(AppFonts.medium(16))
                     .foregroundStyle(.black.opacity(0.82))
                 

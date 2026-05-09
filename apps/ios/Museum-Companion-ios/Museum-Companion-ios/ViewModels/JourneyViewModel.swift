@@ -4,7 +4,7 @@ import Observation
 @Observable
 final class JourneyViewModel {
     private let recommendationService: IJourneyRecommendationService
-    private(set) var viewedArtworkIDs: Set<UUID> = []
+    private(set) var viewedArtworkIDs: Set<String> = []
     var preferredTags: Set<String> = []
     
     init(
@@ -13,7 +13,7 @@ final class JourneyViewModel {
         self.recommendationService = recommendationService
     }
     
-    func markViewed(_ artworkID: UUID) {
+    func markViewed(_ artworkID: String) {
         viewedArtworkIDs.insert(artworkID)
     }
     
@@ -24,7 +24,7 @@ final class JourneyViewModel {
         recommendationService.recommendNext(
             from: artwork,
             allArtworks: allArtworks,
-            viewedArtworkIDs: viewedArtworkIDs,
+            viewedArtworkIDs: viewedArtworkIDs as! Set<UUID>,
             preferredTags: preferredTags
         )
     }

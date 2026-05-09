@@ -7,19 +7,24 @@
 
 import SwiftUI
 
+
 struct HistoryArtworkCard: View {
     let artwork: Artwork
     
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            AppAssetImage(name: artwork.imageName, height: 108, cornerRadius: 0)
+            AppRemoteImage(
+                urlString: artwork.imageUrl,
+                height: 108,
+                cornerRadius: 0
+            )
             
             Text(artwork.title)
                 .font(AppFonts.semibold(13))
                 .foregroundStyle(.black.opacity(0.92))
                 .lineLimit(2)
             
-            Text(artwork.artist.name)
+            Text(artwork.artist!.name)
                 .font(AppFonts.body(11))
                 .foregroundStyle(AppColors.mutedText)
                 .lineLimit(1)
