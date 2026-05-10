@@ -5,7 +5,9 @@ WORKDIR /app
 RUN corepack enable
 
 COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --no-frozen-lockfile
+
+RUN pnpm config set ignore-scripts false
+RUN pnpm install --no-frozen-lockfile --ignore-scripts=false
 
 COPY . .
 
@@ -20,12 +22,15 @@ WORKDIR /app
 RUN corepack enable
 
 COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --prod --no-frozen-lockfile
+
+RUN pnpm config set ignore-scripts false
+RUN pnpm install --prod --no-frozen-lockfile --ignore-scripts=false
 
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/src/generated ./src/generated
 COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
+COPY --from=builder /app/nest-cli.json ./nest-cli.json
 
 EXPOSE 3000
 
