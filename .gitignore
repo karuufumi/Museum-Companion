@@ -8,7 +8,53 @@
 .history
 .env
 
+# dependencies
+node_modules/
+.pnp/
+.pnp.js
 
+# pnpm
+.pnpm-store/
+.pnpm-debug.log*
+pnpm-debug.log*
+.npmrc.local
+
+# build output
+dist/
+build/
+coverage/
+
+# env
+.env
+.env.*
+!.env.example
+
+# prisma generated client if generated inside src
+src/generated/
+
+# logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS/editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# test/cache
+.cache/
+.tmp/
+temp/
+
+# Railway/local
+.railway/
+
+# TypeScript
+*.tsbuildinfo
 
 # Flutter repo-specific
 /bin/cache/
