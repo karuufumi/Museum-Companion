@@ -14,24 +14,23 @@ import { FirebaseAuthGuard } from '../common/auth/firebase-auth.guard';
 import { CurrentFirebaseUser } from '../common/auth/current-firebase-user.decorator';
 
 import { AssistantService } from './assistant.service';
-import { ChatRequestDto } from './dto/chat-request.dto';
+import { SendAssistantMessageDto } from './dto/send-assistant-message.dto';
+import { JourneyPreferencesDto } from './dto/journey-preferences.dto';
 
 @UseGuards(FirebaseAuthGuard)
 @Controller('assistant')
 export class AssistantController {
-  constructor(
-    private readonly assistantService: AssistantService,
-  ) {}
+  constructor(private readonly assistantService: AssistantService) {}
 
-  @Post('chat')
+  @Post('messages')
   sendMessage(
     @CurrentFirebaseUser() firebaseUser: DecodedIdToken,
-    @Body() dto: ChatRequestDto,
+    @Body() dto: SendAssistantMessageDto,
   ) {
     return this.assistantService.sendMessage(
       firebaseUser,
-      dto.message,
-      dto.conversationId,
+      dto.text,
+      dto.conversationId ?? undefined,
     );
   }
 
@@ -39,9 +38,7 @@ export class AssistantController {
   getConversations(
     @CurrentFirebaseUser() firebaseUser: DecodedIdToken,
   ) {
-    return this.assistantService.getConversations(
-      firebaseUser,
-    );
+    return this.assistantService.getConversations(firebaseUser);
   }
 
   @Get('conversations/:id')
@@ -54,4 +51,11 @@ export class AssistantController {
       id,
     );
   }
+  @Post('journeys')
+generateJourney(
+  @CurrentFirebaseUser() firebaseUser: DecodedIdToken,
+  @Body() dto: JourneyPreferencesDto,
+) {
+  return this.assistantService.generateJourney(firebaseUser, dto);
+}
 }

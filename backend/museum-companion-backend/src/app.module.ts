@@ -1,15 +1,13 @@
-// app.module.ts
+// src/app.module.ts
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+
 import { PrismaModule } from './common/prisma/prisma.module';
+import { FirebaseModule } from './common/firebase/firebase.module';
 import { MuseumModule } from './museum/museum.module';
 import { UsersModule } from './users/users.module';
-import { UsersController } from './users/users.controller';
-import { UsersService } from './users/users.service';
-import { FirebaseModule } from './common/firebase/firebase.module';
 import { AssistantModule } from './assistant/assistant.module';
-import { AssistantController } from './assistant/assistant.controller';
-import { AssistantService } from './assistant/assistant.service';
+import { RecommenderModule } from './recommender/recommender.module';
 
 @Module({
   imports: [
@@ -17,12 +15,11 @@ import { AssistantService } from './assistant/assistant.service';
       isGlobal: true,
     }),
     PrismaModule,
-    MuseumModule,
     FirebaseModule,
+    MuseumModule,
     UsersModule,
     AssistantModule,
+    RecommenderModule,
   ],
-  controllers: [UsersController, AssistantController],
-  providers: [UsersService, AssistantService],
 })
 export class AppModule {}

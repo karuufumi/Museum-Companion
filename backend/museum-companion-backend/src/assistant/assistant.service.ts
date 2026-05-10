@@ -3,6 +3,7 @@ import { Injectable } from '@nestjs/common';
 import type { DecodedIdToken } from 'firebase-admin/auth';
 
 import { PrismaService } from '../common/prisma/prisma.service';
+import { JourneyPreferencesDto } from './dto/journey-preferences.dto';
 
 @Injectable()
 export class AssistantService {
@@ -73,6 +74,63 @@ export class AssistantService {
     };
   }
 
+  async generateJourney(
+  firebaseUser: DecodedIdToken,
+  preferences: JourneyPreferencesDto,
+) {
+    const availableMinutes = preferences.availableMinutes ?? 30;
+
+    const artworks = await this.prisma.artwork.findMany({
+      where: {
+        OR: [
+          {
+            medium: {
+              contains: preferences.preferredThemes?.[0] ?? '',
+              mode: 'insensitive',
+            },
+          },
+          {
+            description: {
+              contains: preferences.preferredThemes?.[0] ?? '',
+              mode: 'insensitive',
+            },
+          },
+        ],
+      },
+      take: availableMinutes <= 20 ? 3 : 5,
+      orderBy: {
+        title: 'asc',
+      },
+    });
+
+    const fallbackArtworks =
+      artworks.length > 0
+        ? artworks
+        : await this.prisma.artwork.findMany({
+            take: availableMinutes <= 20 ? 3 : 5,
+            orderBy: {
+              title: 'asc',
+            },
+          });
+
+    const roomIds = [
+      ...new Set(
+        fallbackArtworks
+          .map((artwork) => artwork.roomId)
+          .filter((id): id is string => Boolean(id)),
+      ),
+    ];
+
+    return {
+      id: crypto.randomUUID(),
+      title: 'Smart Museum Journey',
+      description:
+        'A simple personalized route based on your available time and preferred themes.',
+      estimatedDurationMinutes: availableMinutes,
+      roomIds,
+      artworkIds: fallbackArtworks.map((artwork) => artwork.id),
+    };
+  }
   async getConversations(firebaseUser: DecodedIdToken) {
     const user = await this.prisma.user.findUnique({
       where: {
