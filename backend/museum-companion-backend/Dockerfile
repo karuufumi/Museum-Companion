@@ -2,29 +2,23 @@ FROM node:22-alpine AS builder
 
 WORKDIR /app
 
-RUN corepack enable
+COPY package.json package-lock.json* ./
 
-COPY package.json pnpm-lock.yaml ./
-
-RUN pnpm config set ignore-scripts false
-RUN pnpm install --no-frozen-lockfile --ignore-scripts=false
+RUN npm install
 
 COPY . .
 
-RUN pnpm prisma generate
-RUN pnpm run build
+RUN npx prisma generate
+RUN npm run build
 
 
 FROM node:22-alpine AS runner
 
 WORKDIR /app
 
-RUN corepack enable
+COPY package.json package-lock.json* ./
 
-COPY package.json pnpm-lock.yaml ./
-
-RUN pnpm config set ignore-scripts false
-RUN pnpm install --prod --no-frozen-lockfile --ignore-scripts=false
+RUN npm install --omit=dev
 
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/prisma ./prisma
@@ -34,4 +28,4 @@ COPY --from=builder /app/nest-cli.json ./nest-cli.json
 
 EXPOSE 3000
 
-CMD ["sh", "-c", "pnpm prisma migrate deploy && pnpm run start:prod"]
+CMD ["sh", "-c", "npx prisma migrate deploy && npm run start:prod"]
