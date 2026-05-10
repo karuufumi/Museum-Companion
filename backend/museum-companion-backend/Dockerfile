@@ -3,12 +3,10 @@ FROM node:22-alpine AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json* ./
-
 RUN npm install
 
 COPY . .
 
-RUN npx prisma generate
 RUN npm run build
 
 
@@ -17,15 +15,14 @@ FROM node:22-alpine AS runner
 WORKDIR /app
 
 COPY package.json package-lock.json* ./
-
 RUN npm install --omit=dev
 
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/prisma ./prisma
-COPY --from=builder /app/src/generated ./src/generated
 COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
 COPY --from=builder /app/nest-cli.json ./nest-cli.json
+COPY --from=builder /app/src ./src
 
 EXPOSE 3000
 
-CMD ["sh", "-c", "npx prisma migrate deploy && npm run start:prod"]
+CMD ["sh", "-c", "npx prisma generate && npx prisma migrate deploy && npm run start:prod"]
