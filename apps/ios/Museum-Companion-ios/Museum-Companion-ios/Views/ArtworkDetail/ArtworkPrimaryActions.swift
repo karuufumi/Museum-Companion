@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ArtworkPrimaryActions: View {
     let isSpeaking: Bool
+    let isSaved: Bool
     let onPlayTap: () -> Void
     let onSaveTap: () -> Void
     let onTranscriptTap: () -> Void
@@ -12,8 +13,8 @@ struct ArtworkPrimaryActions: View {
             HStack(spacing: 12) {
                 Button(action: onPlayTap) {
                     Label(
-                        isSpeaking ? "Stop Audio" : "Play Description",
-                        systemImage: isSpeaking ? "stop.fill" : "speaker.wave.2.fill"
+                        isSpeaking ? "Replay" : "Play Description",
+                        systemImage: isSpeaking ? "arrow.counterclockwise" : "speaker.wave.2.fill"
                     )
                     .font(AppFonts.semibold(14))
                     .foregroundStyle(.white)
@@ -24,7 +25,10 @@ struct ArtworkPrimaryActions: View {
                 }
                 
                 Button(action: onSaveTap) {
-                    Label("Save", systemImage: "bookmark")
+                    Label(
+                        isSaved ? "Saved" : "Save",
+                        systemImage: isSaved ? "bookmark.fill" : "bookmark"
+                    )
                         .font(AppFonts.semibold(14))
                         .foregroundStyle(AppColors.title)
                         .frame(width: 108, height: 46)

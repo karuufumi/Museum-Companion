@@ -1,12 +1,12 @@
 import Foundation
 
 struct SearchCategory: Identifiable, Codable, Hashable {
-    let id: UUID
+    let id: String
     let title: String
     let imageName: String
     
     init(
-        id: UUID = UUID(),
+        id: String,
         title: String,
         imageName: String
     ) {

@@ -1,18 +1,24 @@
+import SwiftData
 import SwiftUI
 
 struct ArtworkDetailView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
     
     @State private var viewModel: ArtworkDetailViewModel
     @State private var journeyViewModel = JourneyViewModel()
-    @State private var isSpeaking = false
+    @State private var isSaved = false
+    @State private var speechService = SpeechService.shared
     
     @State private var showTranscript = false
     @State private var showImageViewer = false
     @State private var showQRSheet = false
     
-    private let speechService = SpeechService()
     private let allArtworks = MuseumMockData.artworks
+
+    private var isCurrentArtworkPlaying: Bool {
+        speechService.isPlaying && speechService.artworkId == viewModel.artwork.id
+    }
     
     init(artwork: Artwork) {
         _viewModel = State(initialValue: ArtworkDetailViewModel(artwork: artwork))
@@ -47,17 +53,21 @@ struct ArtworkDetailView: View {
                     }
                     
                     ArtworkPrimaryActions(
-                        isSpeaking: isSpeaking,
+                        isSpeaking: isCurrentArtworkPlaying,
+                        isSaved: isSaved,
                         onPlayTap: {
-                            if isSpeaking {
-                                speechService.stop()
-                                isSpeaking = false
+                            if speechService.artworkId == viewModel.artwork.id,
+                               speechService.hasActivePlayback {
+                                speechService.replay()
                             } else {
-                                speechService.speak(viewModel.summaryText)
-                                isSpeaking = true
+                                speechService.speakArtwork(
+                                    viewModel.artwork,
+                                    text: viewModel.summaryText
+                                )
                             }
                         },
                         onSaveTap: {
+                            toggleSavedArtwork()
                         },
                         onTranscriptTap: {
                             showTranscript = true
@@ -71,12 +81,12 @@ struct ArtworkDetailView: View {
                         recommendations: viewModel.recommendations
                     ) { selectedArtwork in
                         speechService.stop()
-                        isSpeaking = false
                         viewModel.updateArtwork(selectedArtwork)
                         viewModel.loadRecommendations(
                             journeyViewModel: journeyViewModel,
                             allArtworks: allArtworks
                         )
+                        refreshSavedState()
                     }
                     
                     Spacer(minLength: 120)
@@ -91,10 +101,7 @@ struct ArtworkDetailView: View {
                 journeyViewModel: journeyViewModel,
                 allArtworks: allArtworks
             )
-        }
-        .onDisappear {
-            speechService.stop()
-            isSpeaking = false
+            refreshSavedState()
         }
         .navigationDestination(isPresented: $showTranscript) {
             TranscriptView(artwork: viewModel.artwork)
@@ -107,6 +114,24 @@ struct ArtworkDetailView: View {
                 .presentationDetents([.fraction(0.55), .medium])
                 .presentationDragIndicator(.visible)
                 .presentationCornerRadius(24)
+        }
+    }
+
+    private func refreshSavedState() {
+        do {
+            let repository = SavedItemsRepository(modelContext: modelContext)
+            isSaved = try repository.isArtworkSaved(viewModel.artwork)
+        } catch {
+            isSaved = false
+        }
+    }
+
+    private func toggleSavedArtwork() {
+        do {
+            let repository = SavedItemsRepository(modelContext: modelContext)
+            isSaved = try repository.toggleArtwork(viewModel.artwork)
+        } catch {
+            isSaved = false
         }
     }
 }

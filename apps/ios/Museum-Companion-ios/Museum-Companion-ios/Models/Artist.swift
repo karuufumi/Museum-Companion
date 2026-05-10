@@ -3,7 +3,7 @@ import SwiftData
 
 @Model
 final class Artist {
-    @Attribute(.unique) var id: UUID
+    @Attribute(.unique) var id: String
     
     var name: String
     var birthYear: Int?
@@ -13,7 +13,7 @@ final class Artist {
     var imageUrl: String?
     
     init(
-        id: UUID = UUID(),
+        id: String,
         name: String,
         birthYear: Int? = nil,
         deathYear: Int? = nil,

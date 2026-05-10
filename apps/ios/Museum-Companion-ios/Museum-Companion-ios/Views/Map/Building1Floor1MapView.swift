@@ -2,7 +2,9 @@ import SwiftUI
 
 struct Building1Floor1MapView: View {
     let rooms: [MuseumRoom]
+    let selectedRoom: MuseumRoom?
     let onSelectRoom: (MuseumRoom) -> Void
+    @State private var pulseSelectedRoom = false
     
     var body: some View {
         GeometryReader { geometry in
@@ -17,16 +19,25 @@ struct Building1Floor1MapView: View {
                 Rectangle()
                     .fill(Color(red: 0.82, green: 0.78, blue: 0.66).opacity(0.22))
                     .frame(
-                        width: geometry.size.width * 0.24,
-                        height: geometry.size.height * 0.28
+                        width: geometry.size.width * 0.66,
+                        height: geometry.size.height * 0.08
                     )
                     .position(
                         x: geometry.size.width * 0.5,
-                        y: geometry.size.height * 0.285
+                        y: geometry.size.height * 0.48
                     )
                 
                 ForEach(rooms, id: \.id) { room in
                     roomView(room: room, geometry: geometry)
+                }
+
+                if let selectedRoom {
+                    selectionInfoCard(room: selectedRoom)
+                        .position(
+                            x: geometry.size.width * 0.5,
+                            y: 74
+                        )
+                        .transition(.scale(scale: 0.94).combined(with: .opacity))
                 }
                 
                 VStack(spacing: 4) {
@@ -48,7 +59,10 @@ struct Building1Floor1MapView: View {
                 )
             }
         }
-        .frame(height: 620)
+        .frame(height: 540)
+        .onAppear {
+            pulseSelectedRoom = true
+        }
     }
     
     @ViewBuilder
@@ -58,27 +72,54 @@ struct Building1Floor1MapView: View {
         let height = geometry.size.height * room.mapHeight
         let x = geometry.size.width * room.mapX
         let y = geometry.size.height * room.mapY
+        let isSelected = selectedRoom?.id == room.id
         
         Button {
             onSelectRoom(room)
         } label: {
             ZStack {
+                if isSelected {
+                    RoundedRectangle(cornerRadius: 14)
+                        .fill(color.opacity(pulseSelectedRoom ? 0.28 : 0.12))
+                        .frame(width: width + 20, height: height + 20)
+                        .blur(radius: 8)
+                        .animation(
+                            .easeInOut(duration: 0.95).repeatForever(autoreverses: true),
+                            value: pulseSelectedRoom
+                        )
+                }
+
                 RoundedRectangle(cornerRadius: 10)
-                    .fill(color.opacity(0.10))
+                    .fill(color.opacity(isSelected ? 0.34 : 0.10))
                     .overlay(
                         RoundedRectangle(cornerRadius: 10)
-                            .stroke(color.opacity(0.55), lineWidth: 1.6)
+                            .stroke(
+                                isSelected ? AppColors.accent : color.opacity(0.55),
+                                lineWidth: isSelected ? 3 : 1.6
+                            )
+                    )
+                    .shadow(
+                        color: isSelected ? color.opacity(0.45) : .clear,
+                        radius: isSelected ? 14 : 0,
+                        x: 0,
+                        y: 0
                     )
                 
                 VStack(spacing: 6) {
+                    if isSelected {
+                        Image(systemName: "mappin.circle.fill")
+                            .font(.system(size: 18, weight: .semibold))
+                            .foregroundStyle(AppColors.title)
+                    }
+
                     Text(room.roomNumber)
-                        .font(AppFonts.semibold(20))
-                        .foregroundStyle(color)
+                        .font(AppFonts.semibold(isSelected ? 24 : 20))
+                        .foregroundStyle(isSelected ? AppColors.title : color)
                     
                     if height >= 80 {
                         Text(shortLabel(for: room))
                             .font(AppFonts.body(11))
-                            .foregroundStyle(color.opacity(0.82))
+                            .foregroundStyle(isSelected ? AppColors.title.opacity(0.86) : color.opacity(0.82))
                             .multilineTextAlignment(.center)
                             .lineLimit(2)
                     }
@@ -88,6 +129,50 @@ struct Building1Floor1MapView: View {
             .position(x: x, y: y)
         }
         .buttonStyle(.plain)
+        .scaleEffect(isSelected ? 1.03 : 1.0)
+        .animation(.spring(response: 0.28, dampingFraction: 0.78), value: isSelected)
+    }
+
+    private func selectionInfoCard(room: MuseumRoom) -> some View {
+        HStack(spacing: 12) {
+            ZStack {
+                Circle()
+                    .fill(AppColors.title)
+                    .frame(width: 38, height: 38)
+
+                Text(room.roomNumber)
+                    .font(AppFonts.semibold(16))
+                    .foregroundStyle(.white)
+            }
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text(room.title)
+                    .font(AppFonts.semibold(14))
+                    .foregroundStyle(AppColors.title)
+                    .lineLimit(1)
+
+                Text("\(room.artworks.count) featured artwork\(room.artworks.count == 1 ? "" : "s")")
+                    .font(AppFonts.body(11))
+                    .foregroundStyle(AppColors.mutedText)
+                    .lineLimit(1)
+            }
+
+            Spacer(minLength: 0)
+
+            Image(systemName: "sparkles")
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(AppColors.accent)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .frame(width: 286)
+        .background(AppColors.navBackground.opacity(0.96))
+        .clipShape(RoundedRectangle(cornerRadius: 18))
+        .overlay {
+            RoundedRectangle(cornerRadius: 18)
+                .stroke(AppColors.accent.opacity(0.55), lineWidth: 1)
+        }
+        .shadow(color: .black.opacity(0.12), radius: 14, x: 0, y: 8)
     }
     
     private func shortLabel(for room: MuseumRoom) -> String {

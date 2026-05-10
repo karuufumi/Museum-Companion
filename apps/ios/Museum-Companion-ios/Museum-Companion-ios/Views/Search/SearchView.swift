@@ -35,6 +35,9 @@ struct SearchView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
         }
+        .task {
+            await viewModel.loadHistoryArtworks()
+        }
     }
     
     private var topBar: some View {
@@ -76,14 +79,24 @@ struct SearchView: View {
                 .font(AppFonts.semibold(18))
                 .foregroundStyle(.black.opacity(0.92))
             
-            LazyVGrid(columns: historyColumns, alignment: .leading, spacing: 18) {
-                ForEach(viewModel.filteredHistoryArtworks, id: \.id) { artwork in
-                    NavigationLink {
-                        ArtworkDetailView(artwork: artwork)
-                    } label: {
-                        HistoryArtworkCard(artwork: artwork)
+            if viewModel.isLoading {
+                ProgressView()
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 24)
+            } else if let errorMessage = viewModel.errorMessage {
+                Text(errorMessage)
+                    .font(AppFonts.body(13))
+                    .foregroundStyle(AppColors.mutedText)
+            } else {
+                LazyVGrid(columns: historyColumns, alignment: .leading, spacing: 18) {
+                    ForEach(viewModel.filteredHistoryArtworks, id: \.id) { artwork in
+                        NavigationLink {
+                            ArtworkDetailView(artwork: artwork)
+                        } label: {
+                            HistoryArtworkCard(artwork: artwork)
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }

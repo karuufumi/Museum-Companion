@@ -3,7 +3,7 @@ import SwiftData
 
 @Model
 final class Tour {
-    @Attribute(.unique) var id: UUID
+    @Attribute(.unique) var id: String
     
     var title: String
     var subtitle: String
@@ -16,7 +16,7 @@ final class Tour {
     var artworks: [Artwork]
     
     init(
-        id: UUID = UUID(),
+        id: String,
         title: String,
         subtitle: String,
         tourDescription: String,

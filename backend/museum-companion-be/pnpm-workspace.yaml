@@ -1,7 +1,0 @@
-onlyBuiltDependencies:
-  - '@google/genai'
-  - '@prisma/engines'
-  - onnxruntime-node
-  - prisma
-  - protobufjs
-  - sharp

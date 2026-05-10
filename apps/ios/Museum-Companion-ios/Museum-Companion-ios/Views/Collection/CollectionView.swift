@@ -35,6 +35,9 @@ struct CollectionView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
         }
+        .task {
+            await viewModel.loadCollections()
+        }
     }
     
     private var topBar: some View {
@@ -55,18 +58,30 @@ struct CollectionView: View {
     }
     
     private var collectionGrid: some View {
-        LazyVGrid(columns: columns, alignment: .leading, spacing: 28) {
-            ForEach(viewModel.filteredCollections) { collection in
-                NavigationLink {
-                    CollectionDetailView(collection: collection)
-                } label: {
-                    CollectionCard(
-                        collection: collection,
-                        accentColor: AppColors.accent,
-                        mutedText: AppColors.mutedText
-                    )
+        Group {
+            if viewModel.isLoading {
+                ProgressView()
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 24)
+            } else if let errorMessage = viewModel.errorMessage {
+                Text(errorMessage)
+                    .font(AppFonts.body(13))
+                    .foregroundStyle(AppColors.mutedText)
+            } else {
+                LazyVGrid(columns: columns, alignment: .leading, spacing: 28) {
+                    ForEach(viewModel.filteredCollections) { collection in
+                        NavigationLink {
+                            CollectionDetailView(collection: collection)
+                        } label: {
+                            CollectionCard(
+                                collection: collection,
+                                accentColor: AppColors.accent,
+                                mutedText: AppColors.mutedText
+                            )
+                        }
+                        .buttonStyle(.plain)
+                    }
                 }
-                .buttonStyle(.plain)
             }
         }
     }

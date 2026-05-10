@@ -24,7 +24,7 @@ struct HistoryArtworkCard: View {
                 .foregroundStyle(.black.opacity(0.92))
                 .lineLimit(2)
             
-            Text(artwork.artist!.name)
+            Text(artwork.artist?.name ?? "Unknown Artist")
                 .font(AppFonts.body(11))
                 .foregroundStyle(AppColors.mutedText)
                 .lineLimit(1)

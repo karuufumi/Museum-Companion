@@ -3,7 +3,7 @@ import SwiftData
 
 @Model
 final class MuseumRoom {
-    @Attribute(.unique) var id: UUID
+    @Attribute(.unique) var id: String
     
     var roomNumber: String
     var title: String
@@ -20,7 +20,7 @@ final class MuseumRoom {
     var artworks: [Artwork]
     
     init(
-        id: UUID = UUID(),
+        id: String,
         roomNumber: String,
         title: String,
         building: String,

@@ -12,12 +12,20 @@ import Observation
 final class TourViewModel {
     var searchText: String = ""
     private(set) var tours: [Tour] = []
+    private(set) var isLoading = false
+    private(set) var errorMessage: String?
     
-    private let museumService: IMuseumService
+    private let tourRepository: TourRepository
     
-    init(museumService: IMuseumService = MuseumServiceImpl()) {
-        self.museumService = museumService
-        loadTours()
+    init(
+        tourRepository: TourRepository = TourRepository(
+            museumAPI: AppDependencies.shared.museumAPI,
+            artworkRepository: ArtworkRepository(
+                museumAPI: AppDependencies.shared.museumAPI
+            )
+        )
+    ) {
+        self.tourRepository = tourRepository
     }
     
     var filteredTours: [Tour] {
@@ -34,8 +42,16 @@ final class TourViewModel {
         }
     }
     
-    func loadTours() {
-        tours = museumService.fetchTours()
+    func loadTours() async {
+        isLoading = true
+        errorMessage = nil
+        defer { isLoading = false }
+
+        do {
+            tours = try await tourRepository.fetchTours()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
     }
     
     func durationText(for tour: Tour) -> String {

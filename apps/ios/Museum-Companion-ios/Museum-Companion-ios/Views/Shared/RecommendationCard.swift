@@ -8,13 +8,13 @@
 import SwiftUI
 
 struct RecommendationCard: View {
-    let imageName: String
+    let imageUrl: String?
     let title: String
     let subtitle: String
     
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            AppAssetImage(name: imageName, height: 86, cornerRadius: 0)
+            AppRemoteImage(urlString: imageUrl, height: 86, cornerRadius: 0)
             
             Text(title)
                 .font(AppFonts.semibold(13))

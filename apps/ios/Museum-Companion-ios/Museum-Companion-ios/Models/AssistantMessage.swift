@@ -3,13 +3,13 @@ import SwiftUI
 import SwiftData
 @Model
 final class AssistantMessage {
-    @Attribute(.unique) var id: UUID
+    @Attribute(.unique) var id: String
     var role: String // "user" or "assistant"
     var content: String
     var createdAt: Date
     
     init(
-        id: UUID = UUID(),
+        id: String,
         role: String,
         content: String,
         createdAt: Date = Date()

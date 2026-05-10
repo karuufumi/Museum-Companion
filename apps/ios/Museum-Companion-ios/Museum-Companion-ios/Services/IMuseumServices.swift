@@ -6,6 +6,6 @@ protocol IMuseumService {
     func fetchTours() -> [Tour]
     
     func fetchArtwork(by id: String) -> Artwork?
-    func fetchCollection(by id: UUID) -> MuseumCollection?
-    func fetchTour(by id: UUID) -> Tour?
+    func fetchCollection(by id: String) -> MuseumCollection?
+    func fetchTour(by id: String) -> Tour?
 }

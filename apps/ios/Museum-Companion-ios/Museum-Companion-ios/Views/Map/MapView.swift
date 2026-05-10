@@ -31,9 +31,12 @@ struct MapView: View {
                         
                         if selectedBuilding == "Building 1" && selectedFloor == "Floor 1" {
                             Building1Floor1MapView(
-                                rooms: MuseumMapMockData.building1Floor1Rooms
+                                rooms: MuseumMapMockData.building1Floor1Rooms,
+                                selectedRoom: selectedRoom
                             ) { room in
-                                selectedRoom = room
+                                withAnimation(.spring(response: 0.32, dampingFraction: 0.82)) {
+                                    selectedRoom = room
+                                }
                             }
                         } else {
                             RoundedRectangle(cornerRadius: 24)

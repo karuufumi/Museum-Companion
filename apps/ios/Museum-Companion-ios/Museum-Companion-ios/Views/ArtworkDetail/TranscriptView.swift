@@ -2,16 +2,15 @@ import SwiftUI
 
 struct TranscriptView: View {
     @Environment(\.dismiss) private var dismiss
-    
+
     let artwork: Artwork
-    
-    @State private var timer: Timer?
-    @State private var hasStarted = false
+
+    @State private var speechService = SpeechService.shared
     @State private var viewModel: TranscriptPlaybackViewModel
-    
+
     init(artwork: Artwork) {
         self.artwork = artwork
-        
+
         let segments = [
             TranscriptSegment(
                 text: "Thiếu nữ bên hoa huệ is one of the most celebrated works in Vietnamese modern art.",
@@ -39,17 +38,17 @@ struct TranscriptView: View {
                 endTime: 19.2
             )
         ]
-        
+
         _viewModel = State(
             initialValue: TranscriptPlaybackViewModel(segments: segments)
         )
     }
-    
+
     var body: some View {
         ZStack {
             AppColors.background
                 .ignoresSafeArea()
-            
+
             VStack(spacing: 0) {
                 VStack(spacing: 0) {
                     HStack {
@@ -62,13 +61,13 @@ struct TranscriptView: View {
                     .padding(.trailing, 24)
                     .padding(.top, 22)
                     .padding(.bottom, 12)
-                    
+
                     VStack(alignment: .leading, spacing: 6) {
                         Text(artwork.title)
                             .font(AppFonts.heading(26))
                             .foregroundStyle(AppColors.title)
-                        
-                        Text(artwork.artist!.name)
+
+                        Text(artwork.artist?.name ?? "Unknown Artist")
                             .font(AppFonts.medium(15))
                             .foregroundStyle(AppColors.mutedText)
                     }
@@ -76,7 +75,7 @@ struct TranscriptView: View {
                     .padding(.horizontal, 24)
                     .padding(.bottom, 8)
                 }
-                
+
                 HighlightedTranscriptView(
                     segments: viewModel.segments,
                     activeIndex: viewModel.activeSegmentIndex
@@ -85,37 +84,15 @@ struct TranscriptView: View {
         }
         .toolbar(.hidden, for: .navigationBar)
         .onAppear {
-            guard !hasStarted else { return }
-            hasStarted = true
-            
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                startDemo()
+            if speechService.artworkId != artwork.id || !speechService.hasActivePlayback {
+                speechService.speakTranscript(
+                    artwork: artwork,
+                    segments: viewModel.segments
+                )
             }
         }
-        .onDisappear {
-            stopDemo()
+        .onChange(of: speechService.currentTime) { _, newValue in
+            viewModel.updateCurrentTime(newValue)
         }
-    }
-    
-    private func startDemo() {
-        stopDemo()
-        viewModel.currentTime = 0
-        viewModel.isPlaying = true
-        
-        let totalDuration = viewModel.segments.last?.endTime ?? 0
-        
-        timer = Timer.scheduledTimer(withTimeInterval: 0.12, repeats: true) { _ in
-            viewModel.currentTime += 0.12
-            
-            if viewModel.currentTime >= totalDuration {
-                stopDemo()
-            }
-        }
-    }
-    
-    private func stopDemo() {
-        timer?.invalidate()
-        timer = nil
-        viewModel.isPlaying = false
     }
 }

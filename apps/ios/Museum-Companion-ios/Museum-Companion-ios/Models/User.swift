@@ -13,6 +13,12 @@ final class User {
     
     var level: Int
     var score: Int
+
+    @Relationship
+    var savedArtworks: [Artwork]
+
+    @Relationship
+    var savedTours: [Tour]
     
     var createdAt: Date
     var updatedAt: Date
@@ -25,6 +31,8 @@ final class User {
         avatarUrl: String? = nil,
         level: Int = 1,
         score: Int = 0,
+        savedArtworks: [Artwork] = [],
+        savedTours: [Tour] = [],
         createdAt: Date = .now,
         updatedAt: Date = .now
     ) {
@@ -35,6 +43,8 @@ final class User {
         self.avatarUrl = avatarUrl
         self.level = level
         self.score = score
+        self.savedArtworks = savedArtworks
+        self.savedTours = savedTours
         self.createdAt = createdAt
         self.updatedAt = updatedAt
     }

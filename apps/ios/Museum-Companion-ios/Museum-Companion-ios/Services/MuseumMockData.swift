@@ -3,6 +3,7 @@ import Foundation
 enum MuseumMockData {
     
     static let artistNguyenGiaTri = Artist(
+        id: "artist_nguyen_gia_tri",
         name: "Nguyễn Gia Trí",
         birthYear: 1908,
         deathYear: 1993,
@@ -11,6 +12,7 @@ enum MuseumMockData {
     )
     
     static let artistToNgocVan = Artist(
+        id: "artist_to_ngoc_van",
         name: "Tô Ngọc Vân",
         birthYear: 1906,
         deathYear: 1954,
@@ -19,6 +21,7 @@ enum MuseumMockData {
     )
     
     static let artistTranVanCan = Artist(
+        id: "artist_tran_van_can",
         name: "Trần Văn Cẩn",
         birthYear: 1910,
         deathYear: 1994,
@@ -79,6 +82,7 @@ enum MuseumMockData {
     
     static let building1Floor1Rooms: [MuseumRoom] = [
         MuseumRoom(
+            id: "building_1_floor_1_room_1",
             roomNumber: "1",
             title: "Main Entrance Gallery",
             building: "Building 1",
@@ -91,6 +95,7 @@ enum MuseumMockData {
             artworks: [artworkThieuNu]
         ),
         MuseumRoom(
+            id: "building_1_floor_1_room_2",
             roomNumber: "2",
             title: "Reception Hall",
             building: "Building 1",
@@ -102,6 +107,7 @@ enum MuseumMockData {
             mapHeight: 0.10
         ),
         MuseumRoom(
+            id: "building_1_floor_1_room_3",
             roomNumber: "3",
             title: "Side Exhibition Room",
             building: "Building 1",
@@ -114,6 +120,7 @@ enum MuseumMockData {
             artworks: [artworkEmThuy]
         ),
         MuseumRoom(
+            id: "building_1_floor_1_room_4",
             roomNumber: "4",
             title: "Central Hall",
             building: "Building 1",
@@ -125,6 +132,7 @@ enum MuseumMockData {
             mapHeight: 0.15
         ),
         MuseumRoom(
+            id: "building_1_floor_1_room_5",
             roomNumber: "5",
             title: "Left Corridor Room",
             building: "Building 1",
@@ -136,6 +144,7 @@ enum MuseumMockData {
             mapHeight: 0.21
         ),
         MuseumRoom(
+            id: "building_1_floor_1_room_6",
             roomNumber: "6",
             title: "Upper Left Gallery",
             building: "Building 1",
@@ -147,6 +156,7 @@ enum MuseumMockData {
             mapHeight: 0.21
         ),
         MuseumRoom(
+            id: "building_1_floor_1_room_7",
             roomNumber: "7",
             title: "Upper Right Gallery",
             building: "Building 1",
@@ -159,6 +169,7 @@ enum MuseumMockData {
             artworks: [artworkVuonXuan]
         ),
         MuseumRoom(
+            id: "building_1_floor_1_room_8",
             roomNumber: "8",
             title: "Right Corridor Room",
             building: "Building 1",
@@ -173,18 +184,21 @@ enum MuseumMockData {
     
     static let collections: [MuseumCollection] = [
         MuseumCollection(
+            id: "collection_highlights",
             title: "Highlights",
             collectionDescription: "A curated set of iconic museum works for first-time visitors.",
             coverImageUrl: "collection_highlights",
             artworks: [artworkThieuNu, artworkEmThuy, artworkVuonXuan]
         ),
         MuseumCollection(
+            id: "collection_nguyen_gia_tri",
             title: "Nguyễn Gia Trí",
             collectionDescription: "Works related to Nguyễn Gia Trí and lacquer art.",
             coverImageUrl: "nguyen_gia_tri",
             artworks: [artworkVuonXuan]
         ),
         MuseumCollection(
+            id: "collection_modern_vietnamese_art",
             title: "Modern Vietnamese Art",
             collectionDescription: "Representative works from modern Vietnamese fine arts.",
             coverImageUrl: "modern_vietnamese_art",
@@ -194,6 +208,7 @@ enum MuseumMockData {
     
     static let tours: [Tour] = [
         Tour(
+            id: "tour_museum_highlights",
             title: "Museum Highlights",
             subtitle: "Best for first-time visitors",
             tourDescription: "A short guided route through some of the museum’s most iconic works, including portrait, lacquer, and modern Vietnamese painting.",
@@ -203,6 +218,7 @@ enum MuseumMockData {
             artworks: [artworkThieuNu, artworkEmThuy, artworkVuonXuan]
         ),
         Tour(
+            id: "tour_portraits_and_presence",
             title: "Portraits and Presence",
             subtitle: "Faces of modern Vietnamese art",
             tourDescription: "A focused tour exploring portraiture, expression, and emotional atmosphere in Vietnamese modern painting.",
@@ -212,6 +228,7 @@ enum MuseumMockData {
             artworks: [artworkThieuNu, artworkEmThuy]
         ),
         Tour(
+            id: "tour_lacquer_art_journey",
             title: "Lacquer Art Journey",
             subtitle: "Discover Vietnamese lacquer",
             tourDescription: "A themed route centered on lacquer as a defining medium in Vietnamese fine arts.",

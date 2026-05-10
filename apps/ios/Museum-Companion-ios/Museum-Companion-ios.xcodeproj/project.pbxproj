@@ -33,31 +33,17 @@
 		10D3D93C2F8EAFCB003FB7AB /* Exceptions for "Museum-Companion-ios" folder in "Museum-Companion-ios" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Models/DTOs/ArtworkDTO.swift,
-				Models/DTOs/AssistantConversationDTO.swift,
-				Models/DTOs/Untitled.swift,
 				Services/Info.plist,
 			);
 			target = 10D3D8612F8E4BBF003FB7AB /* Museum-Companion-ios */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
-/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
-		10356C352FAFCBC20080FEBD /* Exceptions for "Museum-Companion-ios" folder in "Copy Bundle Resources" phase from "Museum-Companion-ios" target */ = {
-			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
-			buildPhase = 10D3D8602F8E4BBF003FB7AB /* Resources */;
-			membershipExceptions = (
-				Models/DTOs/ArtworkDTO.swift,
-			);
-		};
-/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		10D3D8642F8E4BBF003FB7AB /* Museum-Companion-ios */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				10D3D93C2F8EAFCB003FB7AB /* Exceptions for "Museum-Companion-ios" folder in "Museum-Companion-ios" target */,
-				10356C352FAFCBC20080FEBD /* Exceptions for "Museum-Companion-ios" folder in "Copy Bundle Resources" phase from "Museum-Companion-ios" target */,
 			);
 			path = "Museum-Companion-ios";
 			sourceTree = "<group>";

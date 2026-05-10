@@ -6,6 +6,7 @@ struct ManualCodeEntryView: View {
     @State private var enteredCode: String = ""
     @State private var showError: Bool = false
     @State private var selectedArtwork: Artwork?
+    @State private var viewModel = QRCodeViewModel()
     
     private let maxDigits = 9
     private let columns = Array(repeating: GridItem(.fixed(78), spacing: 16), count: 3)
@@ -23,7 +24,7 @@ struct ManualCodeEntryView: View {
                     
                     VStack(spacing: 12) {
                         if showError {
-                            Text("Error!\nNo artwork available")
+                            Text("Error!\n\(viewModel.errorMessage ?? "No artwork available")")
                                 .font(AppFonts.semibold(22))
                                 .foregroundStyle(.red)
                                 .multilineTextAlignment(.center)
@@ -67,6 +68,7 @@ struct ManualCodeEntryView: View {
                         keypadActionButton(systemName: "magnifyingglass") {
                             submitCode()
                         }
+                        .disabled(viewModel.isLookingUpArtwork)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.top, 8)
@@ -100,15 +102,20 @@ struct ManualCodeEntryView: View {
         let trimmedCode = enteredCode.trimmingCharacters(in: .whitespacesAndNewlines)
         
         guard !trimmedCode.isEmpty else {
+            viewModel.handleError("Enter a code to continue.")
             showError = true
             return
         }
-        
-        if let artwork = MuseumMockData.artwork(forManualCode: trimmedCode) {
-            showError = false
-            selectedArtwork = artwork
-        } else {
-            showError = true
+
+        viewModel.handleSubmittedCode(trimmedCode)
+
+        Task {
+            if let artwork = await viewModel.lookupArtwork(code: trimmedCode) {
+                showError = false
+                selectedArtwork = artwork
+            } else {
+                showError = true
+            }
         }
     }
     

@@ -5,12 +5,20 @@ import Observation
 final class CollectionViewModel {
     var searchText: String = ""
     private(set) var collections: [MuseumCollection] = []
+    private(set) var isLoading = false
+    private(set) var errorMessage: String?
     
-    private let museumService: IMuseumService
+    private let collectionRepository: CollectionRepository
     
-    init(museumService: IMuseumService = MuseumServiceImpl()) {
-        self.museumService = museumService
-        loadCollections()
+    init(
+        collectionRepository: CollectionRepository = CollectionRepository(
+            museumAPI: AppDependencies.shared.museumAPI,
+            artworkRepository: ArtworkRepository(
+                museumAPI: AppDependencies.shared.museumAPI
+            )
+        )
+    ) {
+        self.collectionRepository = collectionRepository
     }
     
     var filteredCollections: [MuseumCollection] {
@@ -26,7 +34,15 @@ final class CollectionViewModel {
         }
     }
     
-    func loadCollections() {
-        collections = museumService.fetchCollections()
+    func loadCollections() async {
+        isLoading = true
+        errorMessage = nil
+        defer { isLoading = false }
+
+        do {
+            collections = try await collectionRepository.fetchCollections()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
     }
 }

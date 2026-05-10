@@ -4,7 +4,7 @@ import SwiftData
 
 @Model
 final class AssistantConversation {
-    @Attribute(.unique) var id: UUID
+    @Attribute(.unique) var id: String
     var title: String
     var createdAt: Date
     var updatedAt: Date
@@ -13,7 +13,7 @@ final class AssistantConversation {
     var messages: [AssistantMessage]
     
     init(
-        id: UUID = UUID(),
+        id: String,
         title: String = "Museum Assistant",
         createdAt: Date = Date(),
         updatedAt: Date = Date(),

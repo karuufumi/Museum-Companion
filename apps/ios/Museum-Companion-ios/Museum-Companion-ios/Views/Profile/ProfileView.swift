@@ -5,9 +5,13 @@
 //  Created by karlpum on 15/4/26.
 //
 
+import SwiftData
 import SwiftUI
 
 struct ProfileView: View {
+    @Environment(\.modelContext) private var modelContext
+    @State private var savedItemsViewModel = SavedItemsViewModel()
+
     var body: some View {
         NavigationStack {
             ZStack {
@@ -46,10 +50,28 @@ struct ProfileView: View {
                     }
                     
                     VStack(alignment: .leading, spacing: 18) {
-                        profileItem("Saved Items")
-                        profileItem("Visit History")
+                        NavigationLink {
+                            SavedArtworksView()
+                        } label: {
+                            profileItem(
+                                "Saved Items",
+                                count: savedItemsViewModel.savedArtworks.count
+                            )
+                        }
+                        .buttonStyle(.plain)
+
+                        profileItem("Visit History", count: nil)
                         profileItem("Rewards")
-                        profileItem("Saved Tours")
+
+                        NavigationLink {
+                            SavedToursView()
+                        } label: {
+                            profileItem(
+                                "Saved Tours",
+                                count: savedItemsViewModel.savedTours.count
+                            )
+                        }
+                        .buttonStyle(.plain)
                     }
                     .padding(.top, 8)
                     
@@ -71,12 +93,23 @@ struct ProfileView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
         }
+        .onAppear {
+            savedItemsViewModel.load(modelContext: modelContext)
+        }
     }
     
-    private func profileItem(_ title: String) -> some View {
-        Text(title)
-            .font(AppFonts.semibold(15))
-            .foregroundStyle(.black.opacity(0.92))
+    private func profileItem(_ title: String, count: Int? = nil) -> some View {
+        HStack {
+            Text(title)
+                .font(AppFonts.semibold(15))
+                .foregroundStyle(.black.opacity(0.92))
+
+            if let count {
+                Text("\(count)")
+                    .font(AppFonts.body(12))
+                    .foregroundStyle(AppColors.mutedText)
+            }
+        }
     }
 }
 

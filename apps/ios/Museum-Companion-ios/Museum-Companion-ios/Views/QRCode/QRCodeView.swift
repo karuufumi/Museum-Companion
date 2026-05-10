@@ -10,10 +10,7 @@ struct QRCodeView: View {
     @State private var showNotFoundAlert: Bool = false
     
     @State private var qrViewModel = QRCodeViewModel()
-    @State private var journeyViewModel = JourneyViewModel()
     @State private var selectedArtwork: Artwork?
-    
-    private let artworks = MuseumMockData.artworks
     
     var body: some View {
         NavigationStack {
@@ -47,22 +44,11 @@ struct QRCodeView: View {
                         }
                     }
                     .frame(maxWidth: .infinity)
+                    .contentShape(RoundedRectangle(cornerRadius: 18))
                     .onTapGesture {
                         openScanner()
                     }
-                    
-                    Button(action: {
-                        openScanner()
-                    }) {
-                        Label("Open Camera Scanner", systemImage: "qrcode.viewfinder")
-                            .font(AppFonts.semibold(14))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 42)
-                            .background(AppColors.title)
-                            .clipShape(RoundedRectangle(cornerRadius: 8))
-                    }
-                    
+
                     Button(action: {}) {
                         Label("Upload from Photos", systemImage: "photo.on.rectangle")
                             .font(AppFonts.semibold(14))
@@ -102,15 +88,6 @@ struct QRCodeView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
                     
-                    Button(action: {
-                        showError.toggle()
-                    }) {
-                        Text("Toggle Error State")
-                            .font(AppFonts.body(13))
-                            .foregroundStyle(.gray)
-                    }
-                    .frame(maxWidth: .infinity)
-                    
                     Spacer()
                 }
                 .padding(.horizontal, 24)
@@ -129,16 +106,17 @@ struct QRCodeView: View {
                 QRScannerView(
                     onCodeScanned: { code in
                         qrViewModel.handleScannedCode(code)
-                        
-                        if let artwork = MuseumMockData.artwork(forQRCode: code) {
-                            selectedArtwork = artwork
-                            showError = false
-                        } else {
-                            qrViewModel.handleError("No artwork available")
-                            showError = true
-                            showNotFoundAlert = true
+
+                        Task {
+                            if let artwork = await qrViewModel.lookupArtwork(code: code) {
+                                selectedArtwork = artwork
+                                showError = false
+                            } else {
+                                showError = true
+                                showNotFoundAlert = true
+                            }
                         }
-                        
+
                         showScanner = false
                     },
                     onScannerError: { message in

@@ -1,8 +1,11 @@
+import SwiftData
 import SwiftUI
 
 struct TourDetailView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
     let tour: Tour
+    @State private var isSaved = false
     
     private var artworks: [Artwork] {
         tour.artworks
@@ -48,14 +51,30 @@ struct TourDetailView: View {
                         .foregroundStyle(AppColors.mutedText)
                         .lineSpacing(4)
                     
-                    Button(action: {}) {
-                        Text("Start")
-                            .font(AppFonts.semibold(15))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 46)
-                            .background(AppColors.title)
+                    HStack(spacing: 12) {
+                        Button(action: {}) {
+                            Text("Start")
+                                .font(AppFonts.semibold(15))
+                                .foregroundStyle(.white)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 46)
+                                .background(AppColors.title)
+                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                        }
+
+                        Button(action: {
+                            toggleSavedTour()
+                        }) {
+                            Label(
+                                isSaved ? "Saved" : "Save",
+                                systemImage: isSaved ? "bookmark.fill" : "bookmark"
+                            )
+                            .font(AppFonts.semibold(14))
+                            .foregroundStyle(AppColors.title)
+                            .frame(width: 112, height: 46)
+                            .background(Color.white.opacity(0.75))
                             .clipShape(RoundedRectangle(cornerRadius: 10))
+                        }
                     }
                     .padding(.top, 4)
                     
@@ -109,5 +128,26 @@ struct TourDetailView: View {
             }
         }
         .toolbar(.hidden, for: .navigationBar)
+        .onAppear {
+            refreshSavedState()
+        }
+    }
+
+    private func refreshSavedState() {
+        do {
+            let repository = SavedItemsRepository(modelContext: modelContext)
+            isSaved = try repository.isTourSaved(tour)
+        } catch {
+            isSaved = false
+        }
+    }
+
+    private func toggleSavedTour() {
+        do {
+            let repository = SavedItemsRepository(modelContext: modelContext)
+            isSaved = try repository.toggleTour(tour)
+        } catch {
+            isSaved = false
+        }
     }
 }

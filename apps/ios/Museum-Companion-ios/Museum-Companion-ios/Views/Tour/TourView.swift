@@ -27,18 +27,7 @@ struct TourView: View {
                         
                         SearchBar(text: $viewModel.searchText, placeholder: "Search")
                         
-                        LazyVGrid(columns: columns, alignment: .leading, spacing: 22) {
-                            ForEach(viewModel.filteredTours) { tour in
-                                NavigationLink(destination: TourDetailView(tour: tour)) {
-                                    TourCard(
-                                        imageName: tour.coverImageUrl!,
-                                        title: tour.title,
-                                        durationText: viewModel.durationText(for: tour)
-                                    )
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
+                        tourGrid
                         
                         Spacer(minLength: 120)
                     }
@@ -47,6 +36,35 @@ struct TourView: View {
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
+        }
+        .task {
+            await viewModel.loadTours()
+        }
+    }
+
+    @ViewBuilder
+    private var tourGrid: some View {
+        if viewModel.isLoading {
+            ProgressView()
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 24)
+        } else if let errorMessage = viewModel.errorMessage {
+            Text(errorMessage)
+                .font(AppFonts.body(13))
+                .foregroundStyle(AppColors.mutedText)
+        } else {
+            LazyVGrid(columns: columns, alignment: .leading, spacing: 22) {
+                ForEach(viewModel.filteredTours) { tour in
+                    NavigationLink(destination: TourDetailView(tour: tour)) {
+                        TourCard(
+                            imageName: tour.coverImageUrl ?? "",
+                            title: tour.title,
+                            durationText: viewModel.durationText(for: tour)
+                        )
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
         }
     }
 }

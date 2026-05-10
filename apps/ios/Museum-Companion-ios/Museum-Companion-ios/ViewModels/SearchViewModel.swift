@@ -12,24 +12,37 @@ import Observation
 final class SearchViewModel {
     var searchText: String = ""
     
-    private let museumService: IMuseumService
+    private let artworkRepository: ArtworkRepository
     
     let categories: [SearchCategory] = [
-        SearchCategory(title: "Artist", imageName: "category_artist"),
-        SearchCategory(title: "Artwork", imageName: "category_artwork"),
-        SearchCategory(title: "Collection", imageName: "category_collection"),
-        SearchCategory(title: "Tours", imageName: "category_tours")
+        SearchCategory(id: "artist", title: "Artist", imageName: "category_artist"),
+        SearchCategory(id: "artwork", title: "Artwork", imageName: "category_artwork"),
+        SearchCategory(id: "collection", title: "Collection", imageName: "category_collection"),
+        SearchCategory(id: "tours", title: "Tours", imageName: "category_tours")
     ]
     
     private(set) var historyArtworks: [Artwork] = []
+    private(set) var isLoading = false
+    private(set) var errorMessage: String?
     
-    init(museumService: IMuseumService = MuseumServiceImpl()) {
-        self.museumService = museumService
-        loadHistoryArtworks()
+    init(
+        artworkRepository: ArtworkRepository = ArtworkRepository(
+            museumAPI: AppDependencies.shared.museumAPI
+        )
+    ) {
+        self.artworkRepository = artworkRepository
     }
     
-    func loadHistoryArtworks() {
-        historyArtworks = Array(museumService.fetchArtworks().prefix(2))
+    func loadHistoryArtworks() async {
+        isLoading = true
+        errorMessage = nil
+        defer { isLoading = false }
+
+        do {
+            historyArtworks = Array(try await artworkRepository.fetchArtworks().prefix(2))
+        } catch {
+            errorMessage = error.localizedDescription
+        }
     }
     
     var filteredHistoryArtworks: [Artwork] {
@@ -41,7 +54,7 @@ final class SearchViewModel {
         
         return historyArtworks.filter {
             $0.title.localizedCaseInsensitiveContains(trimmed) ||
-            $0.artist!.name.localizedCaseInsensitiveContains(trimmed)
+            ($0.artist?.name.localizedCaseInsensitiveContains(trimmed) ?? false)
         }
     }
 }

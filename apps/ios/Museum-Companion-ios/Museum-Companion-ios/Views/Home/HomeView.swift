@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct HomeView: View {
-    @State private var searchText: String = ""
+    @State private var viewModel = HomeViewModel()
     
     var body: some View {
         NavigationStack {
@@ -19,7 +19,7 @@ struct HomeView: View {
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 22) {
                         topBar
-                        SearchBar(text: $searchText)
+                        SearchBar(text: $viewModel.searchText)
                         heroSection
                         recommendationsSection
                         
@@ -30,6 +30,9 @@ struct HomeView: View {
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
+        }
+        .task {
+            await viewModel.loadRecommendations()
         }
     }
     
@@ -74,19 +77,30 @@ struct HomeView: View {
                 .font(AppFonts.heading(20))
                 .foregroundStyle(.black.opacity(0.9))
             
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 18) {
-                    RecommendationCard(
-                        imageName: "rec_art_1",
-                        title: "La perfection du femme",
-                        subtitle: "Nguyen Gia Tri"
-                    )
-                    
-                    RecommendationCard(
-                        imageName: "rec_art_2",
-                        title: "La perfection du femme",
-                        subtitle: "Nguyen Gia Tri"
-                    )
+            if viewModel.isLoading {
+                ProgressView()
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 24)
+            } else if let errorMessage = viewModel.errorMessage {
+                Text(errorMessage)
+                    .font(AppFonts.body(13))
+                    .foregroundStyle(AppColors.mutedText)
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 18) {
+                        ForEach(viewModel.recommendedArtworks, id: \.id) { artwork in
+                            NavigationLink {
+                                ArtworkDetailView(artwork: artwork)
+                            } label: {
+                                RecommendationCard(
+                                    imageUrl: artwork.imageUrl,
+                                    title: artwork.title,
+                                    subtitle: artwork.artist?.name ?? "Unknown Artist"
+                                )
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
                 }
             }
         }
