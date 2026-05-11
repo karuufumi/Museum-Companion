@@ -30,11 +30,13 @@ enum AppTab: CaseIterable {
 
 struct AppTabBar: View {
     @Binding var selectedTab: AppTab
+    var onTabTap: (AppTab) -> Void = { _ in }
     
     var body: some View {
         HStack {
             ForEach(AppTab.allCases, id: \.self) { tab in
                 Button {
+                    onTabTap(tab)
                     selectedTab = tab
                 } label: {
                     VStack(spacing: 6) {
