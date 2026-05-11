@@ -6,6 +6,7 @@ struct TourDetailView: View {
     @Environment(\.modelContext) private var modelContext
     let tour: Tour
     @State private var isSaved = false
+    @State private var showTourSession = false
     
     private var artworks: [Artwork] {
         tour.artworks
@@ -52,7 +53,9 @@ struct TourDetailView: View {
                         .lineSpacing(4)
                     
                     HStack(spacing: 12) {
-                        Button(action: {}) {
+                        Button {
+                            showTourSession = true
+                        } label: {
                             Text("Start")
                                 .font(AppFonts.semibold(15))
                                 .foregroundStyle(.white)
@@ -130,6 +133,9 @@ struct TourDetailView: View {
         .toolbar(.hidden, for: .navigationBar)
         .onAppear {
             refreshSavedState()
+        }
+        .navigationDestination(isPresented: $showTourSession) {
+            TourSessionView(tour: tour)
         }
     }
 

@@ -12,22 +12,22 @@ struct AssistantFloatingChatView: View {
                 chatPanel
                     .offset(y: 64)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
-            }
-
-            Button {
-                withAnimation(.spring(response: 0.32, dampingFraction: 0.88)) {
-                    isExpanded.toggle()
+            } else {
+                Button {
+                    withAnimation(.spring(response: 0.32, dampingFraction: 0.88)) {
+                        isExpanded = true
+                    }
+                } label: {
+                    Image(systemName: "sparkles")
+                        .font(.system(size: 20, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 56, height: 56)
+                        .background(AppColors.title)
+                        .clipShape(Circle())
+                        .shadow(color: .black.opacity(0.18), radius: 12, x: 0, y: 6)
                 }
-            } label: {
-                Image(systemName: isExpanded ? "xmark" : "sparkles")
-                    .font(.system(size: 20, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 56, height: 56)
-                    .background(AppColors.title)
-                    .clipShape(Circle())
-                    .shadow(color: .black.opacity(0.18), radius: 12, x: 0, y: 6)
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
         }
         .padding(.trailing, 18)
         .padding(.bottom, bottomPadding)
@@ -93,6 +93,20 @@ struct AssistantFloatingChatView: View {
             }
 
             Spacer()
+
+            Button {
+                withAnimation(.spring(response: 0.32, dampingFraction: 0.88)) {
+                    isExpanded = false
+                }
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundStyle(AppColors.title)
+                    .frame(width: 30, height: 30)
+                    .background(Color.white.opacity(0.75))
+                    .clipShape(Circle())
+            }
+            .buttonStyle(.plain)
         }
         .padding(14)
         .background(AppColors.cardBackground)
