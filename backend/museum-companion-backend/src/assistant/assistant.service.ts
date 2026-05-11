@@ -107,6 +107,7 @@ export class AssistantService {
 
   private async createAssistantReply(message: string) {
     const normalizedMessage = this.normalizeSearchText(message);
+    const intent = this.detectIntent(normalizedMessage);
 
     const queryWords = normalizedMessage
       .split(/\s+/)
@@ -135,33 +136,33 @@ export class AssistantService {
       },
     });
 
-    const matchedArtwork = artworks.find((artwork) => {
-      const searchable = this.normalizeSearchText(
-        [
-          artwork.title,
-          artwork.artist?.name,
-          artwork.medium,
-          artwork.description,
-        ]
-          .filter(Boolean)
-          .join(' '),
-      );
+    const scoredArtworks = artworks
+      .map((artwork) => {
+        const originalScore = this.calculateOriginalKeywordScore(
+          normalizedMessage,
+          queryWords,
+          artwork,
+        );
 
-      return queryWords.some((word) => searchable.includes(word));
-    });
+        const extendedScore = this.calculateExtendedArtworkScore(
+          normalizedMessage,
+          queryWords,
+          artwork,
+        );
 
-    if (matchedArtwork) {
-      const artist = matchedArtwork.artist?.name;
-      const room = matchedArtwork.room;
+        return {
+          artwork,
+          score: Math.max(originalScore, extendedScore),
+        };
+      })
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score);
 
-      const location = room
-        ? `${room.title}, ${room.building}, Floor ${room.floor}`
-        : 'the collection galleries';
+    const matchedArtwork = scoredArtworks[0]?.artwork;
+    const bestScore = scoredArtworks[0]?.score ?? 0;
 
-      return [
-        `${matchedArtwork.title}${artist ? ` by ${artist}` : ''} is located in ${location}.`,
-        'I can also help you plan a route there from your current room.',
-      ].join(' ');
+    if (matchedArtwork && bestScore >= 0.1) {
+      return this.createArtworkAnswer(matchedArtwork, intent, scoredArtworks);
     }
 
     const room = await this.prisma.museumRoom.findFirst({
@@ -179,15 +180,179 @@ export class AssistantService {
               mode: 'insensitive',
             },
           },
+          {
+            description: {
+              contains: message,
+              mode: 'insensitive',
+            },
+          },
         ],
       },
     });
 
     if (room) {
-      return `${room.title} is Room ${room.roomNumber} in ${room.building}, Floor ${room.floor}.`;
+      return `${room.title} is Room ${room.roomNumber} in ${room.building}, Floor ${room.floor}. ${
+        room.description ?? ''
+      }`.trim();
+    }
+
+    if (intent === 'recommendation') {
+      return this.createNoRecommendationReply(message);
     }
 
     return this.createNotFoundReply(message);
+  }
+
+  private calculateOriginalKeywordScore(
+    normalizedMessage: string,
+    queryWords: string[],
+    artwork: any,
+  ) {
+    const searchable = this.normalizeSearchText(
+      [
+        artwork.title,
+        artwork.artist?.name,
+        artwork.medium,
+        artwork.description,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    );
+
+    const matched = queryWords.some((word) => searchable.includes(word));
+
+    return matched ? 0.2 : 0;
+  }
+
+  private calculateExtendedArtworkScore(
+    normalizedMessage: string,
+    queryWords: string[],
+    artwork: any,
+  ) {
+    const title = this.normalizeSearchText(artwork.title ?? '');
+    const artist = this.normalizeSearchText(artwork.artist?.name ?? '');
+    const medium = this.normalizeSearchText(artwork.medium ?? '');
+    const period = this.normalizeSearchText(artwork.period ?? '');
+    const description = this.normalizeSearchText(artwork.description ?? '');
+    const roomTitle = this.normalizeSearchText(artwork.room?.title ?? '');
+
+    let score = 0;
+
+    if (title && normalizedMessage.includes(title)) score += 1.0;
+    if (artist && normalizedMessage.includes(artist)) score += 0.8;
+    if (medium && normalizedMessage.includes(medium)) score += 0.5;
+    if (period && normalizedMessage.includes(period)) score += 0.4;
+    if (roomTitle && normalizedMessage.includes(roomTitle)) score += 0.3;
+
+    for (const word of queryWords) {
+      if (title.includes(word)) score += 0.35;
+      else if (artist.includes(word)) score += 0.3;
+      else if (medium.includes(word)) score += 0.2;
+      else if (period.includes(word)) score += 0.2;
+      else if (roomTitle.includes(word)) score += 0.15;
+      else if (description.includes(word)) score += 0.1;
+    }
+
+    return Math.min(score, 1);
+  }
+
+  private detectIntent(normalizedMessage: string) {
+    if (
+      normalizedMessage.includes('recommend') ||
+      normalizedMessage.includes('suggest') ||
+      normalizedMessage.includes('similar') ||
+      normalizedMessage.includes('what should i see') ||
+      normalizedMessage.includes('next')
+    ) {
+      return 'recommendation';
+    }
+
+    if (
+      normalizedMessage.includes('where') ||
+      normalizedMessage.includes('located') ||
+      normalizedMessage.includes('find') ||
+      normalizedMessage.includes('room') ||
+      normalizedMessage.includes('route')
+    ) {
+      return 'location';
+    }
+
+    if (
+      normalizedMessage.includes('who') ||
+      normalizedMessage.includes('artist') ||
+      normalizedMessage.includes('painted') ||
+      normalizedMessage.includes('created')
+    ) {
+      return 'artist';
+    }
+
+    if (
+      normalizedMessage.includes('tell me') ||
+      normalizedMessage.includes('explain') ||
+      normalizedMessage.includes('about') ||
+      normalizedMessage.includes('meaning')
+    ) {
+      return 'description';
+    }
+
+    return 'general';
+  }
+
+  private createArtworkAnswer(
+    artwork: any,
+    intent: string,
+    scoredArtworks: { artwork: any; score: number }[],
+  ) {
+    const artist = artwork.artist?.name;
+    const room = artwork.room;
+
+    const location = room
+      ? `${room.title}, ${room.building}, Floor ${room.floor}`
+      : 'the collection galleries';
+
+    const similarArtworks = scoredArtworks
+      .filter((item) => item.artwork.id !== artwork.id)
+      .slice(0, 2)
+      .map((item) => item.artwork.title);
+
+    if (intent === 'location') {
+      return [
+        `${artwork.title}${artist ? ` by ${artist}` : ''} is located in ${location}.`,
+        'I can also help you plan a route there from your current room.',
+      ].join(' ');
+    }
+
+    if (intent === 'artist') {
+      return artist
+        ? `${artwork.title} was created by ${artist}. ${
+            artwork.description ?? ''
+          }`.trim()
+        : `${artwork.title} does not currently have artist information in our database.`;
+    }
+
+    if (intent === 'recommendation') {
+      if (similarArtworks.length === 0) {
+        return this.createNoRecommendationReply(artwork.title);
+      }
+
+      return [
+        `Based on ${artwork.title}, I recommend looking at ${similarArtworks.join(
+          ' and ',
+        )}.`,
+        'These works appear relevant based on shared artist, medium, period, room, or description keywords.',
+      ].join(' ');
+    }
+
+    return [
+      `${artwork.title}${artist ? ` by ${artist}` : ''} is part of our museum collection.`,
+      artwork.description ?? '',
+      `You can find it in ${location}.`,
+      similarArtworks.length > 0
+        ? `You may also like ${similarArtworks.join(' and ')}.`
+        : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
   }
 
   private createNotFoundReply(message: string) {
@@ -195,6 +360,14 @@ export class AssistantService {
       `I'm afraid I couldn't find "${message}" in our museum database.`,
       'It may not be available in our museum collection yet.',
       'You can try asking about another artwork, artist, room, tour, or route.',
+    ].join(' ');
+  }
+
+  private createNoRecommendationReply(message: string) {
+    return [
+      `I'm afraid I couldn't generate a confident recommendation for "${message}" from the current museum data.`,
+      'This may be because the artwork, artist, or theme is not available in our collection yet.',
+      'Try asking about a specific artwork, artist, material, period, or room.',
     ].join(' ');
   }
 
@@ -330,19 +503,20 @@ export class AssistantService {
   ) {
     const user = await this.getOrCreateUser(firebaseUser);
 
-    const conversation = await this.prisma.assistantConversation.findFirst({
-      where: {
-        id: conversationId,
-        userId: user.id,
-      },
-      include: {
-        messages: {
-          orderBy: {
-            createdAt: 'asc',
+    const conversation =
+      await this.prisma.assistantConversation.findFirst({
+        where: {
+          id: conversationId,
+          userId: user.id,
+        },
+        include: {
+          messages: {
+            orderBy: {
+              createdAt: 'asc',
+            },
           },
         },
-      },
-    });
+      });
 
     if (!conversation) {
       throw new NotFoundException('Conversation not found.');

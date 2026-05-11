@@ -10,7 +10,7 @@ struct AssistantFloatingChatView: View {
         VStack(alignment: .trailing, spacing: 12) {
             if isExpanded {
                 chatPanel
-                    .offset(y: 34)
+                    .offset(y: 64)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
 
@@ -59,7 +59,7 @@ struct AssistantFloatingChatView: View {
                     }
                     .padding(14)
                 }
-                .frame(height: 260)
+                .frame(height: 220)
                 .onChange(of: viewModel.messages.count) { _, _ in
                     scrollToLatestMessage(proxy)
                 }

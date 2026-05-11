@@ -31,7 +31,7 @@ struct ArtworkDetailView: View {
             
             GeometryReader { proxy in
                 ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 22) {
+                    VStack(alignment: .leading, spacing: 16) {
                         BackButtonView {
                             dismiss()
                         }
@@ -43,14 +43,14 @@ struct ArtworkDetailView: View {
 
                         VStack(alignment: .leading, spacing: 10) {
                             Text("Overview")
-                                .font(AppFonts.semibold(18))
+                                .font(AppFonts.semibold(16))
                                 .foregroundStyle(.black.opacity(0.9))
 
                             Text(viewModel.summaryText)
-                                .font(AppFonts.body(15))
+                                .font(AppFonts.body(13))
                                 .foregroundStyle(AppColors.mutedText)
-                                .lineSpacing(4)
-                                .lineLimit(5)
+                                .lineSpacing(3)
+                                .lineLimit(4)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -96,7 +96,7 @@ struct ArtworkDetailView: View {
                     }
                     .frame(width: max(proxy.size.width - 48, 0), alignment: .leading)
                     .padding(.horizontal, 24)
-                    .padding(.top, 22)
+                    .padding(.top, 16)
                 }
             }
         }
