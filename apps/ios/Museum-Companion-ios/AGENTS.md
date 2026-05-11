@@ -22,16 +22,16 @@ Remote API toggle:
 
 ```swift
 // Services/AppDependencies.swift
-private static let useRemoteAPI = false
+private static let useRemoteMuseumAPI = true
 ```
 
-When backend is ready, set this to `true` and replace:
+The iOS app points at the deployed Railway backend:
 
 ```swift
-baseURL: URL(string: "https://example.com/api")!
+baseURL: URL(string: "https://museum-companion-production.up.railway.app")!
 ```
 
-with the real backend base URL.
+Authenticated user/assistant APIs switch to remote when Firebase is configured in the iOS target.
 
 ## JSON Conventions
 

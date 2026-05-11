@@ -3,8 +3,7 @@ import Foundation
 final class MockAssistantAPIService: AssistantAPIService {
     func sendMessage(
         _ text: String,
-        conversationId: String?,
-        authToken: String?
+        conversationId: String?
     ) async throws -> AssistantResponseDTO {
         let resolvedConversationId = conversationId ?? "conversation-001"
         
@@ -26,8 +25,7 @@ final class MockAssistantAPIService: AssistantAPIService {
     }
     
     func generateJourney(
-        preferences: JourneyPreferencesDTO,
-        authToken: String?
+        preferences: JourneyPreferencesDTO
     ) async throws -> SmartJourneyPlanDTO {
         SmartJourneyPlanDTO(
             id: "journey-001",
@@ -38,10 +36,15 @@ final class MockAssistantAPIService: AssistantAPIService {
             artworkIds: ["artwork-001", "artwork-002", "artwork-003"]
         )
     }
+
+    func fetchConversations() async throws -> [AssistantConversationDTO] {
+        [
+            try await fetchConversation(id: "conversation-001")
+        ]
+    }
     
     func fetchConversation(
-        id: String,
-        authToken: String?
+        id: String
     ) async throws -> AssistantConversationDTO {
         AssistantConversationDTO(
             id: id,

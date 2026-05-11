@@ -5,6 +5,16 @@ struct MapView: View {
     @State private var selectedFloor = "Floor 1"
     @State private var selectedRoom: MuseumRoom?
     @State private var exploredRoom: MuseumRoom?
+    @State private var rooms: [MuseumRoom] = MuseumMapMockData.building1Floor1Rooms
+    @State private var isLoadingRooms = false
+    @State private var roomLoadError: String?
+
+    private let roomRepository = MuseumRoomRepository(
+        museumAPI: AppDependencies.shared.museumAPI,
+        artworkRepository: ArtworkRepository(
+            museumAPI: AppDependencies.shared.museumAPI
+        )
+    )
     
     private let buildings = ["Building 1", "Building 2", "Building 3", "Yard"]
     private let floors = ["Floor 1"]
@@ -31,7 +41,7 @@ struct MapView: View {
                         
                         if selectedBuilding == "Building 1" && selectedFloor == "Floor 1" {
                             Building1Floor1MapView(
-                                rooms: MuseumMapMockData.building1Floor1Rooms,
+                                rooms: building1Floor1Rooms,
                                 selectedRoom: selectedRoom
                             ) { room in
                                 withAnimation(.spring(response: 0.32, dampingFraction: 0.82)) {
@@ -53,6 +63,15 @@ struct MapView: View {
                                             .foregroundStyle(AppColors.mutedText)
                                     }
                                 }
+                        }
+
+                        if isLoadingRooms {
+                            ProgressView()
+                                .frame(maxWidth: .infinity)
+                        } else if let roomLoadError {
+                            Text(roomLoadError)
+                                .font(AppFonts.body(14))
+                                .foregroundStyle(AppColors.mutedText)
                         }
                         
                         Spacer(minLength: 120)
@@ -80,6 +99,29 @@ struct MapView: View {
             .navigationDestination(item: $exploredRoom) { room in
                 RoomDetailView(room: room)
             }
+            .task {
+                await loadRooms()
+            }
+        }
+    }
+
+    private var building1Floor1Rooms: [MuseumRoom] {
+        let remoteRooms = rooms.filter { room in
+            room.building == selectedBuilding && room.floor == 1
+        }
+
+        return remoteRooms.isEmpty ? MuseumMapMockData.building1Floor1Rooms : remoteRooms
+    }
+
+    private func loadRooms() async {
+        isLoadingRooms = true
+        roomLoadError = nil
+        defer { isLoadingRooms = false }
+
+        do {
+            rooms = try await roomRepository.fetchRooms()
+        } catch {
+            roomLoadError = error.localizedDescription
         }
     }
     

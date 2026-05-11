@@ -39,10 +39,15 @@ struct LoginView: View {
                     .padding(.leading, 42)
                     .padding(.top, 14)
 
-                Button("Create Account") { }
+                Button("Create Account") {
+                    Task {
+                        await viewModel.createAccount()
+                    }
+                }
                     .font(AppFonts.semibold(14))
                     .foregroundStyle(.black)
                     .buttonStyle(.plain)
+                    .disabled(viewModel.isLoading)
                     .padding(.leading, 42)
                     .padding(.top, 14)
 

@@ -8,27 +8,30 @@ struct Building1Floor1MapView: View {
     
     var body: some View {
         GeometryReader { geometry in
+            let planRect = floorPlanRect(in: geometry.size)
+
             ZStack {
                 RoundedRectangle(cornerRadius: 26)
                     .fill(Color.white.opacity(0.75))
                 
                 RoundedRectangle(cornerRadius: 18)
                     .stroke(AppColors.title.opacity(0.20), lineWidth: 2)
-                    .padding(24)
+                    .frame(width: planRect.width, height: planRect.height)
+                    .position(x: planRect.midX, y: planRect.midY)
                 
                 Rectangle()
                     .fill(Color(red: 0.82, green: 0.78, blue: 0.66).opacity(0.22))
                     .frame(
-                        width: geometry.size.width * 0.66,
-                        height: geometry.size.height * 0.08
+                        width: planRect.width * 0.68,
+                        height: planRect.height * 0.10
                     )
                     .position(
-                        x: geometry.size.width * 0.5,
-                        y: geometry.size.height * 0.48
+                        x: planRect.midX,
+                        y: planRect.minY + planRect.height * 0.54
                     )
                 
                 ForEach(rooms, id: \.id) { room in
-                    roomView(room: room, geometry: geometry)
+                    roomView(room: room, planRect: planRect)
                 }
 
                 if let selectedRoom {
@@ -55,23 +58,31 @@ struct Building1Floor1MapView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 14))
                 .position(
                     x: geometry.size.width * 0.5,
-                    y: geometry.size.height - 28
+                    y: geometry.size.height - 34
                 )
             }
         }
-        .frame(height: 540)
+        .frame(height: 460)
         .onAppear {
             pulseSelectedRoom = true
         }
     }
     
     @ViewBuilder
-    private func roomView(room: MuseumRoom, geometry: GeometryProxy) -> some View {
+    private func roomView(room: MuseumRoom, planRect: CGRect) -> some View {
         let color = color(for: room.roomNumber)
-        let width = geometry.size.width * room.mapWidth
-        let height = geometry.size.height * room.mapHeight
-        let x = geometry.size.width * room.mapX
-        let y = geometry.size.height * room.mapY
+        let width = planRect.width * room.mapWidth
+        let height = planRect.height * room.mapHeight
+        let x = clamped(
+            planRect.minX + planRect.width * room.mapX + width / 2,
+            min: planRect.minX + width / 2,
+            max: planRect.maxX - width / 2
+        )
+        let y = clamped(
+            planRect.minY + planRect.height * room.mapY,
+            min: planRect.minY + height / 2,
+            max: planRect.maxY - height / 2
+        )
         let isSelected = selectedRoom?.id == room.id
         
         Button {
@@ -116,7 +127,7 @@ struct Building1Floor1MapView: View {
                         .font(AppFonts.semibold(isSelected ? 24 : 20))
                         .foregroundStyle(isSelected ? AppColors.title : color)
                     
-                    if height >= 80 {
+                    if height >= 58 {
                         Text(shortLabel(for: room))
                             .font(AppFonts.body(11))
                             .foregroundStyle(isSelected ? AppColors.title.opacity(0.86) : color.opacity(0.82))
@@ -131,6 +142,19 @@ struct Building1Floor1MapView: View {
         .buttonStyle(.plain)
         .scaleEffect(isSelected ? 1.03 : 1.0)
         .animation(.spring(response: 0.28, dampingFraction: 0.78), value: isSelected)
+    }
+
+    private func floorPlanRect(in size: CGSize) -> CGRect {
+        CGRect(
+            x: 24,
+            y: 30,
+            width: size.width - 48,
+            height: size.height - 78
+        )
+    }
+
+    private func clamped(_ value: CGFloat, min minimum: CGFloat, max maximum: CGFloat) -> CGFloat {
+        Swift.min(Swift.max(value, minimum), maximum)
     }
 
     private func selectionInfoCard(room: MuseumRoom) -> some View {

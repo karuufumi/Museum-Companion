@@ -55,4 +55,15 @@ export class ArtworksService {
       },
     });
   }
+
+  async findRecommended(limit = 5) {
+    const take = Number.isFinite(limit) ? Math.max(1, Math.min(limit, 20)) : 5;
+
+    return this.prisma.artwork.findMany({
+      take,
+      orderBy: {
+        title: 'asc',
+      },
+    });
+  }
 }

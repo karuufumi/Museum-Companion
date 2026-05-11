@@ -22,6 +22,13 @@ export class ArtworksController {
     return this.artworksService.search(query, category);
   }
 
+  @Get('recommendations')
+  findRecommended(@Query('limit') limit?: string) {
+    return this.artworksService.findRecommended(
+      limit ? Number(limit) : undefined,
+    );
+  }
+
   @Get('code/:code')
   async findByCode(@Param('code') code: string) {
     const artwork = await this.artworksService.findByCode(code);

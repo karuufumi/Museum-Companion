@@ -10,6 +10,7 @@ enum OnboardingStep {
 }
 
 @Observable
+@MainActor
 final class OnboardingViewModel {
     var step: OnboardingStep = .login
     var identifier = ""
@@ -43,6 +44,16 @@ final class OnboardingViewModel {
     func loginAsGuest() async {
         await run {
             self.user = try await self.authRepository.loginAsGuest()
+            self.step = .arrivalChoice
+        }
+    }
+
+    func createAccount() async {
+        await run {
+            self.user = try await self.authRepository.createAccount(
+                identifier: self.identifier,
+                password: self.password
+            )
             self.step = .arrivalChoice
         }
     }

@@ -35,9 +35,7 @@ export class AssistantController {
   }
 
   @Get('conversations')
-  getConversations(
-    @CurrentFirebaseUser() firebaseUser: DecodedIdToken,
-  ) {
+  getConversations(@CurrentFirebaseUser() firebaseUser: DecodedIdToken) {
     return this.assistantService.getConversations(firebaseUser);
   }
 
@@ -51,11 +49,40 @@ export class AssistantController {
       id,
     );
   }
+
   @Post('journeys')
-generateJourney(
-  @CurrentFirebaseUser() firebaseUser: DecodedIdToken,
-  @Body() dto: JourneyPreferencesDto,
-) {
-  return this.assistantService.generateJourney(firebaseUser, dto);
+  generateJourney(
+    @CurrentFirebaseUser() firebaseUser: DecodedIdToken,
+    @Body() dto: JourneyPreferencesDto,
+  ) {
+    return this.assistantService.generateJourney(firebaseUser, dto);
+  }
 }
+
+@Controller('assistant/public')
+export class PublicAssistantController {
+  constructor(private readonly assistantService: AssistantService) {}
+
+  @Post('messages')
+  sendMessage(@Body() dto: SendAssistantMessageDto) {
+    return this.assistantService.sendPublicMessage(
+      dto.text,
+      dto.conversationId ?? undefined,
+    );
+  }
+
+  @Get('conversations')
+  getConversations() {
+    return this.assistantService.getPublicConversations();
+  }
+
+  @Get('conversations/:id')
+  getConversation(@Param('id') id: string) {
+    return this.assistantService.getPublicConversationMessages(id);
+  }
+
+  @Post('journeys')
+  generateJourney(@Body() dto: JourneyPreferencesDto) {
+    return this.assistantService.generatePublicJourney(dto);
+  }
 }

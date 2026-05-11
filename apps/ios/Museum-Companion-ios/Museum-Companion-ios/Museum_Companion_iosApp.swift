@@ -3,6 +3,10 @@ import SwiftData
 
 @main
 struct Museum_Companion_iosApp: App {
+    init() {
+        FirebaseConfigurator.configureIfPossible()
+    }
+
     var body: some Scene {
         WindowGroup {
             AppLaunchView()

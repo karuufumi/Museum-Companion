@@ -4,19 +4,18 @@ protocol AssistantAPIService {
     
     func sendMessage(
         _ text: String,
-        conversationId: String?,
-        authToken: String?
+        conversationId: String?
     ) async throws -> AssistantResponseDTO
     
     
     func generateJourney(
-        preferences: JourneyPreferencesDTO,
-        authToken: String?
+        preferences: JourneyPreferencesDTO
     ) async throws -> SmartJourneyPlanDTO
+
+    func fetchConversations() async throws -> [AssistantConversationDTO]
     
     
     func fetchConversation(
-        id: String,
-        authToken: String?
+        id: String
     ) async throws -> AssistantConversationDTO
 }

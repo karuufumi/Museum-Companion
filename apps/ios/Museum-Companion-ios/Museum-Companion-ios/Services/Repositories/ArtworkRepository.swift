@@ -39,17 +39,22 @@ final class ArtworkRepository {
     }
 
     func fetchRecommendedArtworks(limit: Int = 5) async throws -> [Artwork] {
-        async let artworkDTOs = museumAPI.fetchRecommendedArtworks(limit: limit)
-        async let artistDTOs = museumAPI.fetchArtists()
+        let artworkDTOs: [ArtworkDTO]
 
-        let (artworks, artists) = try await (artworkDTOs, artistDTOs)
+        do {
+            artworkDTOs = try await museumAPI.fetchRecommendedArtworks(limit: limit)
+        } catch {
+            artworkDTOs = Array(try await museumAPI.fetchArtworks().prefix(limit))
+        }
+
+        let artists = try await museumAPI.fetchArtists()
         let artistsById = Dictionary(
             uniqueKeysWithValues: artists.map { artist in
                 (artist.id, artist.toModel())
             }
         )
 
-        return artworks.map { artwork in
+        return artworkDTOs.map { artwork in
             artwork.toModel(
                 artist: artwork.artistId.flatMap { artistsById[$0] }
             )

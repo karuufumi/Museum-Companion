@@ -61,6 +61,7 @@ struct OnboardingPrimaryButton: View {
                 .frame(height: 44)
                 .background(AppColors.title)
                 .clipShape(RoundedRectangle(cornerRadius: 7))
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
@@ -90,6 +91,7 @@ struct OnboardingOutlineButton: View {
                 RoundedRectangle(cornerRadius: 7)
                     .stroke(AppColors.title, lineWidth: 1)
             }
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }

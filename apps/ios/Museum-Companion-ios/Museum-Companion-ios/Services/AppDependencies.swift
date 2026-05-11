@@ -1,8 +1,12 @@
+import FirebaseCore
 import Foundation
 
 final class AppDependencies {
     static let shared = AppDependencies()
-    private static let useRemoteAPI = false
+    private static let useRemoteMuseumAPI = true
+    private static var useRemoteAuthenticatedAPI: Bool {
+        FirebaseApp.app() != nil
+    }
 
     let apiClient: BackendAPIClient
     let tokenStore: AuthTokenStore
@@ -14,25 +18,38 @@ final class AppDependencies {
     let userAPI: UserAPIService
 
     private init() {
+        if Self.useRemoteAuthenticatedAPI {
+            authTokenProvider = FirebaseAuthTokenProvider()
+        } else {
+            authTokenProvider = MissingFirebaseAuthTokenProvider()
+        }
+
         let configuration = BackendAPIConfiguration(
-            baseURL: URL(string: "https://example.com/api")!
+            baseURL: URL(string: "https://museum-companion-production.up.railway.app")!
         )
 
-        apiClient = BackendAPIClient(configuration: configuration)
+        apiClient = BackendAPIClient(
+            configuration: configuration,
+            authTokenProvider: authTokenProvider
+        )
         tokenStore = KeychainAuthTokenStore()
-        authTokenProvider = MissingFirebaseAuthTokenProvider()
         qrCodeScanStore = UserDefaultsQRCodeScanStore()
 
-        if Self.useRemoteAPI {
+        if Self.useRemoteMuseumAPI {
             museumAPI = RemoteMuseumAPIService(client: apiClient)
-            assistantAPI = RemoteAssistantAPIService(client: apiClient)
-            userAPI = RemoteUserAPIService(
-                client: apiClient,
-                authTokenProvider: authTokenProvider
-            )
         } else {
             museumAPI = MockMuseumAPIService()
-            assistantAPI = MockAssistantAPIService()
+        }
+
+        if Self.useRemoteAuthenticatedAPI {
+            assistantAPI = RemoteAssistantAPIService(client: apiClient)
+            userAPI = RemoteUserAPIService(client: apiClient)
+        } else {
+            assistantAPI = RemoteAssistantAPIService(
+                client: apiClient,
+                routePrefix: "assistant/public",
+                authMode: .none
+            )
             userAPI = MockUserAPIService()
         }
     }

@@ -25,15 +25,18 @@ struct BackendAPIConfiguration {
 final class BackendAPIClient {
     private let configuration: BackendAPIConfiguration
     private let session: URLSession
+    private let authTokenProvider: AuthTokenProvider?
     private let decoder: JSONDecoder
     private let encoder: JSONEncoder
 
     init(
         configuration: BackendAPIConfiguration,
-        session: URLSession = .shared
+        session: URLSession = .shared,
+        authTokenProvider: AuthTokenProvider? = nil
     ) {
         self.configuration = configuration
         self.session = session
+        self.authTokenProvider = authTokenProvider
 
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
@@ -47,13 +50,13 @@ final class BackendAPIClient {
     func get<Response: Decodable>(
         _ path: String,
         queryItems: [URLQueryItem] = [],
-        authToken: String? = nil
+        authMode: RequestAuthMode = .none
     ) async throws -> Response {
         try await send(
             path,
             method: "GET",
             queryItems: queryItems,
-            authToken: authToken,
+            authMode: authMode,
             body: Optional<EmptyRequestBody>.none
         )
     }
@@ -61,12 +64,12 @@ final class BackendAPIClient {
     func post<Request: Encodable, Response: Decodable>(
         _ path: String,
         body: Request,
-        authToken: String? = nil
+        authMode: RequestAuthMode = .none
     ) async throws -> Response {
         try await send(
             path,
             method: "POST",
-            authToken: authToken,
+            authMode: authMode,
             body: body
         )
     }
@@ -74,12 +77,12 @@ final class BackendAPIClient {
     func patch<Request: Encodable, Response: Decodable>(
         _ path: String,
         body: Request,
-        authToken: String? = nil
+        authMode: RequestAuthMode = .none
     ) async throws -> Response {
         try await send(
             path,
             method: "PATCH",
-            authToken: authToken,
+            authMode: authMode,
             body: body
         )
     }
@@ -87,24 +90,24 @@ final class BackendAPIClient {
     func post<Request: Encodable>(
         _ path: String,
         body: Request,
-        authToken: String? = nil
+        authMode: RequestAuthMode = .none
     ) async throws {
         try await sendNoContent(
             path,
             method: "POST",
-            authToken: authToken,
+            authMode: authMode,
             body: body
         )
     }
 
     func delete(
         _ path: String,
-        authToken: String? = nil
+        authMode: RequestAuthMode = .none
     ) async throws {
         try await sendNoContent(
             path,
             method: "DELETE",
-            authToken: authToken,
+            authMode: authMode,
             body: Optional<EmptyRequestBody>.none
         )
     }
@@ -113,9 +116,10 @@ final class BackendAPIClient {
         _ path: String,
         method: String,
         queryItems: [URLQueryItem] = [],
-        authToken: String?,
+        authMode: RequestAuthMode,
         body: Request?
     ) async throws -> Response {
+        let authToken = try await token(for: authMode)
         let request = try makeRequest(
             path,
             method: method,
@@ -141,9 +145,10 @@ final class BackendAPIClient {
         _ path: String,
         method: String,
         queryItems: [URLQueryItem] = [],
-        authToken: String?,
+        authMode: RequestAuthMode,
         body: Request?
     ) async throws {
+        let authToken = try await token(for: authMode)
         let request = try makeRequest(
             path,
             method: method,
@@ -203,6 +208,19 @@ final class BackendAPIClient {
         }
 
         return request
+    }
+
+    private func token(for authMode: RequestAuthMode) async throws -> String? {
+        switch authMode {
+        case .none:
+            return nil
+        case .firebase:
+            guard let authTokenProvider else {
+                throw AuthTokenProviderError.missingFirebaseAuth
+            }
+
+            return try await authTokenProvider.getAuthToken()
+        }
     }
 }
 

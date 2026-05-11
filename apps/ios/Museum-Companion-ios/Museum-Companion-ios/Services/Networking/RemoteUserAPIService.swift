@@ -2,26 +2,19 @@ import Foundation
 
 final class RemoteUserAPIService: UserAPIService {
     private let client: BackendAPIClient
-    private let authTokenProvider: AuthTokenProvider
 
-    init(
-        client: BackendAPIClient,
-        authTokenProvider: AuthTokenProvider
-    ) {
+    init(client: BackendAPIClient) {
         self.client = client
-        self.authTokenProvider = authTokenProvider
     }
 
     func getCurrentUser() async throws -> UserDTO {
-        let authToken = try await authTokenProvider.getAuthToken()
-        return try await client.get("users/me", authToken: authToken)
+        try await client.get("users/me", authMode: .firebase)
     }
 
     func updateCurrentUser(
         displayName: String?,
         avatarUrl: String?
     ) async throws -> UserDTO {
-        let authToken = try await authTokenProvider.getAuthToken()
         let request = UpdateCurrentUserRequest(
             displayName: displayName,
             avatarUrl: avatarUrl
@@ -30,62 +23,55 @@ final class RemoteUserAPIService: UserAPIService {
         return try await client.patch(
             "users/me",
             body: request,
-            authToken: authToken
+            authMode: .firebase
         )
     }
 
     func addScore(
         amount: Int
     ) async throws -> UserDTO {
-        let authToken = try await authTokenProvider.getAuthToken()
         return try await client.post(
             "users/me/score",
             body: AddScoreRequest(amount: amount),
-            authToken: authToken
+            authMode: .firebase
         )
     }
 
     func fetchSavedArtworks() async throws -> [ArtworkDTO] {
-        let authToken = try await authTokenProvider.getAuthToken()
-        return try await client.get("users/me/saved-artworks", authToken: authToken)
+        try await client.get("users/me/saved-artworks", authMode: .firebase)
     }
 
     func saveArtwork(artworkId: String) async throws {
-        let authToken = try await authTokenProvider.getAuthToken()
         try await client.post(
             "users/me/saved-artworks/\(artworkId.urlPathEncoded)",
             body: EmptyUserRequest(),
-            authToken: authToken
+            authMode: .firebase
         )
     }
 
     func deleteSavedArtwork(artworkId: String) async throws {
-        let authToken = try await authTokenProvider.getAuthToken()
         try await client.delete(
             "users/me/saved-artworks/\(artworkId.urlPathEncoded)",
-            authToken: authToken
+            authMode: .firebase
         )
     }
 
     func fetchSavedTours() async throws -> [TourDTO] {
-        let authToken = try await authTokenProvider.getAuthToken()
-        return try await client.get("users/me/saved-tours", authToken: authToken)
+        try await client.get("users/me/saved-tours", authMode: .firebase)
     }
 
     func saveTour(tourId: String) async throws {
-        let authToken = try await authTokenProvider.getAuthToken()
         try await client.post(
             "users/me/saved-tours/\(tourId.urlPathEncoded)",
             body: EmptyUserRequest(),
-            authToken: authToken
+            authMode: .firebase
         )
     }
 
     func deleteSavedTour(tourId: String) async throws {
-        let authToken = try await authTokenProvider.getAuthToken()
         try await client.delete(
             "users/me/saved-tours/\(tourId.urlPathEncoded)",
-            authToken: authToken
+            authMode: .firebase
         )
     }
 }

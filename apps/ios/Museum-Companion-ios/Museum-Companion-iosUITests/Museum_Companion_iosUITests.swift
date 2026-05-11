@@ -34,10 +34,53 @@ final class Museum_Companion_iosUITests: XCTestCase {
     }
 
     @MainActor
+    func testGuestCanReachBackendBackedTabs() throws {
+        let app = XCUIApplication()
+        app.launch()
+
+        tap("Login as guest", in: app)
+        tap("I’m at the museum", in: app)
+        tap("Skip", in: app)
+
+        XCTAssertTrue(app.staticTexts["Recommendations"].waitForExistence(timeout: 8))
+
+        let backendArtworkLoaded =
+            app.staticTexts.containing(NSPredicate(format: "label CONTAINS[c] %@", "Portrait")).firstMatch
+                .waitForExistence(timeout: 10) ||
+            app.staticTexts.containing(NSPredicate(format: "label CONTAINS[c] %@", "Party Admission")).firstMatch
+                .waitForExistence(timeout: 10) ||
+            app.staticTexts.containing(NSPredicate(format: "label CONTAINS[c] %@", "Young Woman")).firstMatch
+                .waitForExistence(timeout: 10)
+
+        XCTAssertTrue(backendArtworkLoaded)
+
+        tap("Search", in: app)
+        XCTAssertTrue(
+            app.staticTexts.containing(NSPredicate(format: "label CONTAINS[c] %@", "History"))
+                .firstMatch
+                .waitForExistence(timeout: 8)
+        )
+
+        tap("Map", in: app)
+        XCTAssertTrue(app.staticTexts["Museum Map"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["FIRST FLOOR PLAN"].waitForExistence(timeout: 8))
+    }
+
+    @MainActor
     func testLaunchPerformance() throws {
         // This measures how long it takes to launch your application.
         measure(metrics: [XCTApplicationLaunchMetric()]) {
             XCUIApplication().launch()
         }
+    }
+
+    @MainActor
+    private func tap(_ label: String, in app: XCUIApplication) {
+        let element = app.buttons[label].firstMatch
+        XCTAssertTrue(element.waitForExistence(timeout: 8), "Expected to find button: \(label)")
+        let isHittable = NSPredicate(format: "isHittable == true")
+        expectation(for: isHittable, evaluatedWith: element)
+        waitForExpectations(timeout: 4)
+        element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
     }
 }

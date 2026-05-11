@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		7A01F0012FB0000100FBA001 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 7A01F0002FB0000100FBA001 /* FirebaseAuth */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		10D3D8702F8E4BC0003FB7AB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -65,6 +69,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7A01F0012FB0000100FBA001 /* FirebaseAuth in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -124,6 +129,9 @@
 				10D3D8642F8E4BBF003FB7AB /* Museum-Companion-ios */,
 			);
 			name = "Museum-Companion-ios";
+			packageProductDependencies = (
+				7A01F0002FB0000100FBA001 /* FirebaseAuth */,
+			);
 			productName = "Museum-Companion-ios";
 			productReference = 10D3D8622F8E4BBF003FB7AB /* Museum-Companion-ios.app */;
 			productType = "com.apple.product-type.application";
@@ -202,6 +210,9 @@
 			);
 			mainGroup = 10D3D8592F8E4BBF003FB7AB;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7A01EFFF2FB0000100FBA001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 10D3D8632F8E4BBF003FB7AB /* Products */;
 			projectDirPath = "";
@@ -583,6 +594,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7A01EFFF2FB0000100FBA001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = exactVersion;
+				version = 10.29.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7A01F0002FB0000100FBA001 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7A01EFFF2FB0000100FBA001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 10D3D85A2F8E4BBF003FB7AB /* Project object */;
 }

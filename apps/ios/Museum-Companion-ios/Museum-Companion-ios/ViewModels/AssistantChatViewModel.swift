@@ -21,8 +21,7 @@ final class AssistantChatViewModel {
 
     init(
         assistantRepository: AssistantRepository = AssistantRepository(
-            assistantAPI: AppDependencies.shared.assistantAPI,
-            tokenStore: AppDependencies.shared.tokenStore
+            assistantAPI: AppDependencies.shared.assistantAPI
         )
     ) {
         self.assistantRepository = assistantRepository

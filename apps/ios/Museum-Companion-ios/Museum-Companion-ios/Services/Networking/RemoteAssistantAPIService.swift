@@ -2,15 +2,22 @@ import Foundation
 
 final class RemoteAssistantAPIService: AssistantAPIService {
     private let client: BackendAPIClient
+    private let routePrefix: String
+    private let authMode: RequestAuthMode
 
-    init(client: BackendAPIClient) {
+    init(
+        client: BackendAPIClient,
+        routePrefix: String = "assistant",
+        authMode: RequestAuthMode = .firebase
+    ) {
         self.client = client
+        self.routePrefix = routePrefix
+        self.authMode = authMode
     }
 
     func sendMessage(
         _ text: String,
-        conversationId: String?,
-        authToken: String?
+        conversationId: String?
     ) async throws -> AssistantResponseDTO {
         let request = SendAssistantMessageRequest(
             text: text,
@@ -18,30 +25,35 @@ final class RemoteAssistantAPIService: AssistantAPIService {
         )
 
         return try await client.post(
-            "assistant/messages",
+            "\(routePrefix)/messages",
             body: request,
-            authToken: authToken
+            authMode: authMode
         )
     }
 
     func generateJourney(
-        preferences: JourneyPreferencesDTO,
-        authToken: String?
+        preferences: JourneyPreferencesDTO
     ) async throws -> SmartJourneyPlanDTO {
         try await client.post(
-            "assistant/journeys",
+            "\(routePrefix)/journeys",
             body: preferences,
-            authToken: authToken
+            authMode: authMode
+        )
+    }
+
+    func fetchConversations() async throws -> [AssistantConversationDTO] {
+        try await client.get(
+            "\(routePrefix)/conversations",
+            authMode: authMode
         )
     }
 
     func fetchConversation(
-        id: String,
-        authToken: String?
+        id: String
     ) async throws -> AssistantConversationDTO {
         try await client.get(
-            "assistant/conversations/\(id.urlPathEncoded)",
-            authToken: authToken
+            "\(routePrefix)/conversations/\(id.urlPathEncoded)",
+            authMode: authMode
         )
     }
 }
