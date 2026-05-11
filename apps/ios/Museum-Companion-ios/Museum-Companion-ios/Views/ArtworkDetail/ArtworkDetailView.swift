@@ -29,70 +29,75 @@ struct ArtworkDetailView: View {
             AppColors.background
                 .ignoresSafeArea()
             
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 22) {
-                    BackButtonView {
-                        dismiss()
-                    }
-                    
-                    ArtworkHeroHeader(artwork: viewModel.artwork)
-                        .onTapGesture {
-                            showImageViewer = true
+            GeometryReader { proxy in
+                ScrollView(showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 22) {
+                        BackButtonView {
+                            dismiss()
                         }
-                    
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("Overview")
-                            .font(AppFonts.semibold(18))
-                            .foregroundStyle(.black.opacity(0.9))
-                        
-                        Text(viewModel.summaryText)
-                            .font(AppFonts.body(15))
-                            .foregroundStyle(AppColors.mutedText)
-                            .lineSpacing(4)
-                            .lineLimit(5)
-                    }
-                    
-                    ArtworkPrimaryActions(
-                        isSpeaking: isCurrentArtworkPlaying,
-                        isSaved: isSaved,
-                        onPlayTap: {
-                            if speechService.artworkId == viewModel.artwork.id,
-                               speechService.hasActivePlayback {
-                                speechService.replay()
-                            } else {
-                                speechService.speakArtwork(
-                                    viewModel.artwork,
-                                    text: viewModel.summaryText
-                                )
+
+                        ArtworkHeroHeader(artwork: viewModel.artwork)
+                            .onTapGesture {
+                                showImageViewer = true
                             }
-                        },
-                        onSaveTap: {
-                            toggleSavedArtwork()
-                        },
-                        onTranscriptTap: {
-                            showTranscript = true
-                        },
-                        onQRTap: {
-                            showQRSheet = true
+
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text("Overview")
+                                .font(AppFonts.semibold(18))
+                                .foregroundStyle(.black.opacity(0.9))
+
+                            Text(viewModel.summaryText)
+                                .font(AppFonts.body(15))
+                                .foregroundStyle(AppColors.mutedText)
+                                .lineSpacing(4)
+                                .lineLimit(5)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
-                    )
-                    
-                    RecommendedArtworkSection(
-                        recommendations: viewModel.recommendations
-                    ) { selectedArtwork in
-                        speechService.stop()
-                        viewModel.updateArtwork(selectedArtwork)
-                        viewModel.loadRecommendations(
-                            journeyViewModel: journeyViewModel,
-                            allArtworks: allArtworks
+                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                        ArtworkPrimaryActions(
+                            isSpeaking: isCurrentArtworkPlaying,
+                            isSaved: isSaved,
+                            onPlayTap: {
+                                if speechService.artworkId == viewModel.artwork.id,
+                                   speechService.hasActivePlayback {
+                                    speechService.replay()
+                                } else {
+                                    speechService.speakArtwork(
+                                        viewModel.artwork,
+                                        text: viewModel.summaryText
+                                    )
+                                }
+                            },
+                            onSaveTap: {
+                                toggleSavedArtwork()
+                            },
+                            onTranscriptTap: {
+                                showTranscript = true
+                            },
+                            onQRTap: {
+                                showQRSheet = true
+                            }
                         )
-                        refreshSavedState()
+
+                        RecommendedArtworkSection(
+                            recommendations: viewModel.recommendations
+                        ) { selectedArtwork in
+                            speechService.stop()
+                            viewModel.updateArtwork(selectedArtwork)
+                            viewModel.loadRecommendations(
+                                journeyViewModel: journeyViewModel,
+                                allArtworks: allArtworks
+                            )
+                            refreshSavedState()
+                        }
+
+                        Spacer(minLength: speechService.hasActivePlayback ? 190 : 120)
                     }
-                    
-                    Spacer(minLength: 120)
+                    .frame(width: max(proxy.size.width - 48, 0), alignment: .leading)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 22)
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 22)
             }
         }
         .toolbar(.hidden, for: .navigationBar)

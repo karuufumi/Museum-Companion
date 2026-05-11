@@ -19,12 +19,14 @@ struct AudioMiniPlayerView: View {
                         .font(AppFonts.semibold(13))
                         .foregroundStyle(AppColors.title)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.82)
 
                     Text(speechService.subtitle ?? "Playing")
                         .font(AppFonts.body(11))
                         .foregroundStyle(AppColors.mutedText)
                         .lineLimit(1)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
 
                 Spacer()
 
@@ -51,6 +53,7 @@ struct AudioMiniPlayerView: View {
                 .buttonStyle(.plain)
             }
             .contentShape(RoundedRectangle(cornerRadius: 16))
+            .frame(maxWidth: .infinity)
             .onTapGesture {
                 showPlayer = true
             }

@@ -18,17 +18,24 @@ struct ArtworkHeroHeader: View {
                     .foregroundStyle(AppColors.mutedText)
                 
                 Text(artwork.title)
-                    .font(AppFonts.heading(30))
+                    .font(AppFonts.heading(28))
                     .foregroundStyle(AppColors.title)
+                    .lineLimit(3)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
                 
-                Text(artwork.artist!.name)
+                Text(artwork.artist?.name ?? "Unknown Artist")
                     .font(AppFonts.medium(16))
                     .foregroundStyle(.black.opacity(0.82))
+                    .lineLimit(2)
                 
                 Text(artwork.location)
                     .font(AppFonts.body(14))
                     .foregroundStyle(AppColors.mutedText)
+                    .lineLimit(2)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

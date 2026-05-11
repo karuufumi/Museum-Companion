@@ -24,11 +24,14 @@ struct RecommendedArtworkSection: View {
                                 Text(item.artwork.title)
                                     .font(AppFonts.semibold(14))
                                     .foregroundStyle(AppColors.title)
+                                    .lineLimit(2)
                                 
                                 Text(item.reasons.joined(separator: " • "))
                                     .font(AppFonts.body(12))
                                     .foregroundStyle(AppColors.mutedText)
+                                    .lineLimit(2)
                             }
+                            .frame(maxWidth: .infinity, alignment: .leading)
                             
                             Spacer()
                             

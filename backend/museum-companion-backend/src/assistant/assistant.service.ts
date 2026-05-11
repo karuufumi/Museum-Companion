@@ -70,14 +70,13 @@ export class AssistantService {
     }
 
     if (!conversation) {
-      conversation =
-        await this.prisma.assistantConversation.create({
-          data: {
-            id: crypto.randomUUID(),
-            userId: user.id,
-            title: message.slice(0, 40),
-          },
-        });
+      conversation = await this.prisma.assistantConversation.create({
+        data: {
+          id: crypto.randomUUID(),
+          userId: user.id,
+          title: message.slice(0, 40),
+        },
+      });
     }
 
     await this.prisma.assistantMessage.create({
@@ -91,15 +90,14 @@ export class AssistantService {
 
     const assistantReply = await this.createAssistantReply(message);
 
-    const assistantMessage =
-      await this.prisma.assistantMessage.create({
-        data: {
-          id: crypto.randomUUID(),
-          conversationId: conversation.id,
-          role: 'assistant',
-          content: assistantReply,
-        },
-      });
+    const assistantMessage = await this.prisma.assistantMessage.create({
+      data: {
+        id: crypto.randomUUID(),
+        conversationId: conversation.id,
+        role: 'assistant',
+        content: assistantReply,
+      },
+    });
 
     return {
       conversationId: conversation.id,
@@ -109,6 +107,7 @@ export class AssistantService {
 
   private async createAssistantReply(message: string) {
     const normalizedMessage = this.normalizeSearchText(message);
+
     const queryWords = normalizedMessage
       .split(/\s+/)
       .filter((word) => word.length >= 4)
@@ -154,6 +153,7 @@ export class AssistantService {
     if (matchedArtwork) {
       const artist = matchedArtwork.artist?.name;
       const room = matchedArtwork.room;
+
       const location = room
         ? `${room.title}, ${room.building}, Floor ${room.floor}`
         : 'the collection galleries';
@@ -187,10 +187,15 @@ export class AssistantService {
       return `${room.title} is Room ${room.roomNumber} in ${room.building}, Floor ${room.floor}.`;
     }
 
-    return (
-      'I can help you find artworks, rooms, tours, and routes. ' +
-      'Try asking where an artwork is, who made it, or what room to visit next.'
-    );
+    return this.createNotFoundReply(message);
+  }
+
+  private createNotFoundReply(message: string) {
+    return [
+      `I'm afraid I couldn't find "${message}" in our museum database.`,
+      'It may not be available in our museum collection yet.',
+      'You can try asking about another artwork, artist, room, tour, or route.',
+    ].join(' ');
   }
 
   private normalizeSearchText(value: string) {
@@ -325,20 +330,19 @@ export class AssistantService {
   ) {
     const user = await this.getOrCreateUser(firebaseUser);
 
-    const conversation =
-      await this.prisma.assistantConversation.findFirst({
-        where: {
-          id: conversationId,
-          userId: user.id,
-        },
-        include: {
-          messages: {
-            orderBy: {
-              createdAt: 'asc',
-            },
+    const conversation = await this.prisma.assistantConversation.findFirst({
+      where: {
+        id: conversationId,
+        userId: user.id,
+      },
+      include: {
+        messages: {
+          orderBy: {
+            createdAt: 'asc',
           },
         },
-      });
+      },
+    });
 
     if (!conversation) {
       throw new NotFoundException('Conversation not found.');

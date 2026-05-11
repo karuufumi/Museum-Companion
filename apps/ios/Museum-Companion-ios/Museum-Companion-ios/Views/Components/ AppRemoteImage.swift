@@ -13,6 +13,7 @@ struct AppRemoteImage: View {
                 Image(assetName)
                     .resizable()
                     .scaledToFill()
+                    .frame(maxWidth: .infinity)
                     .frame(height: height)
                     .clipped()
             } else {
@@ -25,6 +26,7 @@ struct AppRemoteImage: View {
                         image
                             .resizable()
                             .scaledToFill()
+                            .frame(maxWidth: .infinity)
                             .frame(height: height)
                             .clipped()
                     
@@ -33,6 +35,7 @@ struct AppRemoteImage: View {
                             Image(fallbackAssetName)
                                 .resizable()
                                 .scaledToFill()
+                                .frame(maxWidth: .infinity)
                                 .frame(height: height)
                                 .clipped()
                         } else {
@@ -77,6 +80,7 @@ struct AppRemoteImage: View {
                 Image(systemName: "photo")
                     .foregroundStyle(.gray)
             }
+            .frame(maxWidth: .infinity)
             .frame(height: height)
     }
 }
