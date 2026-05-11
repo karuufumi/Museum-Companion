@@ -26,6 +26,14 @@ final class AuthRepository {
     func loginWithGoogle() async throws -> User {
         try await firebaseAuth.signInWithGoogle()
 
+        Task {
+            _ = try? await userAPI.getCurrentUser()
+        }
+
+        if let firebaseUser = firebaseAuth.currentUserModel() {
+            return firebaseUser
+        }
+
         return try await userAPI.getCurrentUser().toModel()
     }
 

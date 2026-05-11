@@ -53,7 +53,7 @@ struct HomeView: View {
         ZStack(alignment: .leading) {
             HomeHeroCard(
                 imageName: "home_hero_art",
-                title: "Nông Dân Làm\nViệc",
+                title: "Hai Thiếu Nữ",
                 subtitle: "-Bùi Xuân Quý, 1919"
             )
             

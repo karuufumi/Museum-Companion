@@ -10,6 +10,7 @@ struct AssistantFloatingChatView: View {
         VStack(alignment: .trailing, spacing: 12) {
             if isExpanded {
                 chatPanel
+                    .offset(y: 34)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
 

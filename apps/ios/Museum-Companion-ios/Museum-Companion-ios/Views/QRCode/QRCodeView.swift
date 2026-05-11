@@ -105,24 +105,16 @@ struct QRCodeView: View {
             .sheet(isPresented: $showScanner) {
                 QRScannerView(
                     onCodeScanned: { code in
-                        qrViewModel.handleScannedCode(code)
-
                         Task {
-                            if let artwork = await qrViewModel.lookupArtwork(code: code) {
-                                selectedArtwork = artwork
-                                showError = false
-                            } else {
-                                showError = true
-                                showNotFoundAlert = true
-                            }
+                            await handleScannedCode(code)
                         }
-
-                        showScanner = false
                     },
                     onScannerError: { message in
-                        qrViewModel.handleError(message)
-                        showError = true
-                        showScanner = false
+                        Task { @MainActor in
+                            qrViewModel.handleError(message)
+                            showError = true
+                            showScanner = false
+                        }
                     }
                 )
                 .ignoresSafeArea()
@@ -148,6 +140,21 @@ struct QRCodeView: View {
             } else {
                 showPermissionAlert = true
             }
+        }
+    }
+
+    @MainActor
+    private func handleScannedCode(_ code: String) async {
+        qrViewModel.handleScannedCode(code)
+        showScanner = false
+
+        if let artwork = await qrViewModel.lookupArtwork(code: code) {
+            showError = false
+            try? await Task.sleep(nanoseconds: 250_000_000)
+            selectedArtwork = artwork
+        } else {
+            showError = true
+            showNotFoundAlert = true
         }
     }
 }

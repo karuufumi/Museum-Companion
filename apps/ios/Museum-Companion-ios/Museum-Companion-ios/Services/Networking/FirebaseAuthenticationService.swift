@@ -84,6 +84,27 @@ final class FirebaseAuthenticationService {
         GIDSignIn.sharedInstance.handle(url)
     }
 
+    @MainActor
+    func currentUserModel() -> User? {
+        let firebaseUser = Auth.auth().currentUser
+
+        guard let firebaseUser else {
+            return nil
+        }
+
+        return User(
+            id: "user-\(firebaseUser.uid)",
+            authProviderId: firebaseUser.uid,
+            displayName: firebaseUser.displayName
+                ?? firebaseUser.email
+                ?? "Museum Explorer",
+            email: firebaseUser.email,
+            avatarUrl: firebaseUser.photoURL?.absoluteString,
+            level: 1,
+            score: 0
+        )
+    }
+
     func createAccount(
         email: String,
         password: String

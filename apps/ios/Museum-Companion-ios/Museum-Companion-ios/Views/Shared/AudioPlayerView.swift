@@ -10,71 +10,85 @@ struct AudioPlayerView: View {
                 AppColors.background
                     .ignoresSafeArea()
 
-                VStack(alignment: .leading, spacing: 20) {
-                    HStack {
-                        Button {
-                            dismiss()
-                        } label: {
-                            Image(systemName: "chevron.down")
-                                .font(.system(size: 20, weight: .semibold))
-                                .foregroundStyle(.black.opacity(0.82))
-                                .frame(width: 42, height: 42)
-                        }
-                        .buttonStyle(.plain)
+                GeometryReader { proxy in
+                    let contentWidth = max(proxy.size.width - 48, 0)
 
-                        Spacer()
-                    }
+                    ScrollView(showsIndicators: false) {
+                        VStack(alignment: .leading, spacing: 20) {
+                            HStack {
+                                Button {
+                                    dismiss()
+                                } label: {
+                                    Image(systemName: "chevron.down")
+                                        .font(.system(size: 20, weight: .semibold))
+                                        .foregroundStyle(.black.opacity(0.82))
+                                        .frame(width: 42, height: 42)
+                                }
+                                .buttonStyle(.plain)
 
-                    playerImage
-
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Artwork")
-                            .font(AppFonts.body(12))
-                            .foregroundStyle(AppColors.mutedText)
-
-                        Text(speechService.title ?? "Audio guide")
-                            .font(AppFonts.heading(26))
-                            .foregroundStyle(.black.opacity(0.92))
-                            .lineLimit(2)
-
-                        Text(speechService.subtitle ?? "Museum Companion")
-                            .font(AppFonts.body(14))
-                            .foregroundStyle(AppColors.mutedText)
-                    }
-
-                    progressSection
-                    controls
-
-                    HStack(spacing: 30) {
-                        playerAction(icon: "photo", title: "Pictures")
-
-                        if let artwork = speechService.artwork {
-                            NavigationLink {
-                                TranscriptView(artwork: artwork)
-                            } label: {
-                                playerAction(icon: "doc.text", title: "Transcript")
+                                Spacer()
                             }
-                            .buttonStyle(.plain)
-                        } else {
-                            playerAction(icon: "doc.text", title: "Transcript")
-                                .opacity(0.45)
+
+                            playerImage(width: contentWidth)
+
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text("Artwork")
+                                    .font(AppFonts.body(12))
+                                    .foregroundStyle(AppColors.mutedText)
+
+                                Text(speechService.title ?? "Audio guide")
+                                    .font(AppFonts.heading(24))
+                                    .foregroundStyle(.black.opacity(0.92))
+                                    .lineLimit(3)
+                                    .fixedSize(horizontal: false, vertical: true)
+
+                                Text(speechService.subtitle ?? "Museum Companion")
+                                    .font(AppFonts.body(14))
+                                    .foregroundStyle(AppColors.mutedText)
+                                    .lineLimit(2)
+                            }
+                            .frame(width: contentWidth, alignment: .leading)
+
+                            progressSection
+                                .frame(width: contentWidth)
+
+                            controls
+                                .frame(width: contentWidth)
+
+                            HStack(spacing: 24) {
+                                playerAction(icon: "photo", title: "Pictures")
+
+                                if let artwork = speechService.artwork {
+                                    NavigationLink {
+                                        TranscriptView(artwork: artwork)
+                                    } label: {
+                                        playerAction(icon: "doc.text", title: "Transcript")
+                                    }
+                                    .buttonStyle(.plain)
+                                } else {
+                                    playerAction(icon: "doc.text", title: "Transcript")
+                                        .opacity(0.45)
+                                }
+
+                                playerAction(icon: "qrcode", title: "QR")
+                            }
+                            .frame(width: contentWidth)
+                            .padding(.top, 8)
+
+                            Spacer(minLength: 40)
                         }
-
-                        playerAction(icon: "qrcode", title: "QR")
+                        .frame(width: contentWidth, alignment: .leading)
+                        .padding(.horizontal, 24)
+                        .padding(.top, 34)
+                        .padding(.bottom, 28)
                     }
-                    .padding(.top, 8)
-
-                    Spacer()
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 18)
-                .padding(.bottom, 28)
             }
             .toolbar(.hidden, for: .navigationBar)
         }
     }
 
-    private var playerImage: some View {
+    private func playerImage(width: CGFloat) -> some View {
         AsyncImage(url: speechService.imageUrl.flatMap(URL.init(string:))) { phase in
             switch phase {
             case .success(let image):
@@ -92,8 +106,7 @@ struct AudioPlayerView: View {
                 }
             }
         }
-        .frame(height: 250)
-        .frame(maxWidth: .infinity)
+        .frame(width: width, height: 250)
         .clipped()
         .clipShape(RoundedRectangle(cornerRadius: 0))
     }
@@ -165,7 +178,6 @@ struct AudioPlayerView: View {
             }
         }
         .foregroundStyle(.black.opacity(0.86))
-        .frame(maxWidth: .infinity)
     }
 
     private func playerAction(icon: String, title: String) -> some View {
@@ -178,6 +190,8 @@ struct AudioPlayerView: View {
         }
         .foregroundStyle(.black.opacity(0.82))
         .frame(maxWidth: .infinity)
+        .lineLimit(1)
+        .minimumScaleFactor(0.82)
     }
 
     private var progressRatio: Double {

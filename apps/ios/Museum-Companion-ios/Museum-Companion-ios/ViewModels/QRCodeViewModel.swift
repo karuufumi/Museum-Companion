@@ -3,6 +3,7 @@ import Observation
 import AVFoundation
 
 @Observable
+@MainActor
 final class QRCodeViewModel {
     var scannedCode: String?
     var errorMessage: String?
