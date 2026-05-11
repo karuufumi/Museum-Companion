@@ -5,10 +5,11 @@ struct ArtworkHeroHeader: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            AppAssetImage(
-                name: artwork.title,
+            AppRemoteImage(
+                urlString: artwork.displayImageUrl,
                 height: 280,
-                cornerRadius: 18
+                cornerRadius: 18,
+                fallbackAssetName: artwork.fallbackImageAssetName
             )
             
             VStack(alignment: .leading, spacing: 6) {

@@ -14,9 +14,10 @@ struct HistoryArtworkCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             AppRemoteImage(
-                urlString: artwork.imageUrl,
+                urlString: artwork.displayImageUrl,
                 height: 108,
-                cornerRadius: 0
+                cornerRadius: 0,
+                fallbackAssetName: artwork.fallbackImageAssetName
             )
             
             Text(artwork.title)

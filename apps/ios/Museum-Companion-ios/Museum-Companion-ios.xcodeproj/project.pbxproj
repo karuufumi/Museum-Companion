@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		7A01F0012FB0000100FBA001 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 7A01F0002FB0000100FBA001 /* FirebaseAuth */; };
+		7A01F0112FB0000200FBA001 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 7A01F0102FB0000200FBA001 /* GoogleSignIn */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -37,6 +38,7 @@
 		10D3D93C2F8EAFCB003FB7AB /* Exceptions for "Museum-Companion-ios" folder in "Museum-Companion-ios" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				Info.plist,
 				Services/Info.plist,
 			);
 			target = 10D3D8612F8E4BBF003FB7AB /* Museum-Companion-ios */;
@@ -70,6 +72,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7A01F0012FB0000100FBA001 /* FirebaseAuth in Frameworks */,
+				7A01F0112FB0000200FBA001 /* GoogleSignIn in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -131,6 +134,7 @@
 			name = "Museum-Companion-ios";
 			packageProductDependencies = (
 				7A01F0002FB0000100FBA001 /* FirebaseAuth */,
+				7A01F0102FB0000200FBA001 /* GoogleSignIn */,
 			);
 			productName = "Museum-Companion-ios";
 			productReference = 10D3D8622F8E4BBF003FB7AB /* Museum-Companion-ios.app */;
@@ -212,6 +216,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				7A01EFFF2FB0000100FBA001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				7A01F00F2FB0000200FBA001 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 10D3D8632F8E4BBF003FB7AB /* Products */;
@@ -416,6 +421,7 @@
 				DEVELOPMENT_TEAM = YPVBUSYZTA;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Museum-Companion-ios/Info.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_NSCameraUsageDescription = "This app needs camera access to scan QR codes for iods";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -450,6 +456,7 @@
 				DEVELOPMENT_TEAM = YPVBUSYZTA;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Museum-Companion-ios/Info.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_NSCameraUsageDescription = "This app needs camera access to scan QR codes for iods";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -604,6 +611,14 @@
 				version = 10.29.0;
 			};
 		};
+		7A01F00F2FB0000200FBA001 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.1.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -611,6 +626,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7A01EFFF2FB0000100FBA001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseAuth;
+		};
+		7A01F0102FB0000200FBA001 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7A01F00F2FB0000200FBA001 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

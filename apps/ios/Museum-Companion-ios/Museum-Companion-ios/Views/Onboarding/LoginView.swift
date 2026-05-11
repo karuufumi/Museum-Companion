@@ -19,14 +19,17 @@ struct LoginView: View {
 
                 VStack(spacing: 22) {
                     UnderlinedTextField(
-                        placeholder: "Email/Phone Number",
-                        text: $viewModel.identifier
+                        placeholder: "Email",
+                        text: $viewModel.identifier,
+                        keyboardType: .emailAddress,
+                        textContentType: .emailAddress
                     )
 
                     UnderlinedTextField(
                         placeholder: "Password",
                         text: $viewModel.password,
-                        isSecure: true
+                        isSecure: true,
+                        textContentType: .password
                     )
                 }
                 .padding(.horizontal, 42)
@@ -52,9 +55,16 @@ struct LoginView: View {
                     .padding(.top, 14)
 
                 HStack(spacing: 34) {
-                    socialButton(imageName: "Google")
-                    socialButton(imageName: "Facebook")
-                    socialButton(imageName: "zalo")
+                    socialButton(
+                        imageName: "Google",
+                        accessibilityLabel: "Continue with Google"
+                    ) {
+                        Task {
+                            await viewModel.loginWithGoogle()
+                        }
+                    }
+                    socialButton(imageName: "Facebook", accessibilityLabel: "Facebook login") { }
+                    socialButton(imageName: "zalo", accessibilityLabel: "Zalo login") { }
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.top, 32)
@@ -90,8 +100,12 @@ struct LoginView: View {
         }
     }
 
-    private func socialButton(imageName: String) -> some View {
-        Button(action: {}) {
+    private func socialButton(
+        imageName: String,
+        accessibilityLabel: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
             Image(imageName)
                 .resizable()
                 .scaledToFit()
@@ -101,7 +115,8 @@ struct LoginView: View {
         .background(Color.white.opacity(0.75))
         .clipShape(Circle())
         .buttonStyle(.plain)
-        .accessibilityLabel(Text("\(imageName) login"))
+        .disabled(viewModel.isLoading)
+        .accessibilityLabel(Text(accessibilityLabel))
     }
 }
 

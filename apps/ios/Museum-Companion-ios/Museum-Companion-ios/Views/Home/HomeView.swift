@@ -93,9 +93,10 @@ struct HomeView: View {
                                 ArtworkDetailView(artwork: artwork)
                             } label: {
                                 RecommendationCard(
-                                    imageUrl: artwork.imageUrl,
+                                    imageUrl: artwork.displayImageUrl,
                                     title: artwork.title,
-                                    subtitle: artwork.artist?.name ?? "Unknown Artist"
+                                    subtitle: artwork.artist?.name ?? "Unknown Artist",
+                                    fallbackAssetName: artwork.fallbackImageAssetName
                                 )
                             }
                             .buttonStyle(.plain)

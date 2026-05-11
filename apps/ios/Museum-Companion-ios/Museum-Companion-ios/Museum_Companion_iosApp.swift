@@ -10,6 +10,9 @@ struct Museum_Companion_iosApp: App {
     var body: some Scene {
         WindowGroup {
             AppLaunchView()
+                .onOpenURL { url in
+                    _ = FirebaseAuthenticationService.handleOpenURL(url)
+                }
         }
         .modelContainer(for: [
             Artwork.self,

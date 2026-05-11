@@ -26,6 +26,8 @@ struct UnderlinedTextField: View {
     let placeholder: String
     @Binding var text: String
     var isSecure = false
+    var keyboardType: UIKeyboardType = .default
+    var textContentType: UITextContentType?
 
     var body: some View {
         VStack(spacing: 4) {
@@ -40,6 +42,8 @@ struct UnderlinedTextField: View {
             .multilineTextAlignment(.center)
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
+            .keyboardType(keyboardType)
+            .textContentType(textContentType)
 
             Rectangle()
                 .fill(Color.black.opacity(0.65))

@@ -189,7 +189,7 @@ async function main() {
       {
         id: 'artwork-em-thuy',
         title: 'Portrait of Thúy',
-        imageUrl: 'https://images.unsplash.com/photo-1579783902673-4ca50973e2bf',
+        imageUrl: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262',
         artistId: 'artist-tran-van-can',
         roomId: 'room-4',
         collectionId: 'collection-modern-vietnam',

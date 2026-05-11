@@ -32,9 +32,13 @@ final class OnboardingViewModel {
     }
 
     func login() async {
+        guard validateCredentials() else {
+            return
+        }
+
         await run {
             self.user = try await self.authRepository.login(
-                identifier: self.identifier,
+                identifier: self.normalizedIdentifier,
                 password: self.password
             )
             self.step = .arrivalChoice
@@ -48,10 +52,21 @@ final class OnboardingViewModel {
         }
     }
 
+    func loginWithGoogle() async {
+        await run {
+            self.user = try await self.authRepository.loginWithGoogle()
+            self.step = .arrivalChoice
+        }
+    }
+
     func createAccount() async {
+        guard validateCredentials() else {
+            return
+        }
+
         await run {
             self.user = try await self.authRepository.createAccount(
-                identifier: self.identifier,
+                identifier: self.normalizedIdentifier,
                 password: self.password
             )
             self.step = .arrivalChoice
@@ -101,4 +116,36 @@ final class OnboardingViewModel {
             errorMessage = error.localizedDescription
         }
     }
+
+    private var normalizedIdentifier: String {
+        identifier.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private func validateCredentials() -> Bool {
+        let email = normalizedIdentifier
+        let password = password.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        if email.isEmpty {
+            errorMessage = "Please enter your email."
+            return false
+        }
+
+        if !Self.emailPredicate.evaluate(with: email) {
+            errorMessage = "Please enter a valid email address."
+            return false
+        }
+
+        if password.isEmpty {
+            errorMessage = "Please enter your password."
+            return false
+        }
+
+        errorMessage = nil
+        return true
+    }
+
+    private static let emailPredicate = NSPredicate(
+        format: "SELF MATCHES %@",
+        "[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+    )
 }

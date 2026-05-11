@@ -5,35 +5,78 @@ struct AppRemoteImage: View {
     let urlString: String?
     let height: CGFloat
     let cornerRadius: CGFloat
+    var fallbackAssetName: String? = nil
     
     var body: some View {
-        AsyncImage(url: URL(string: urlString ?? "")) { phase in
-            switch phase {
-            case .empty:
-                Rectangle()
-                    .fill(.gray.opacity(0.15))
-                    .frame(height: height)
-                
-            case .success(let image):
-                image
+        Group {
+            if let assetName = assetName, UIImage(named: assetName) != nil {
+                Image(assetName)
                     .resizable()
                     .scaledToFill()
                     .frame(height: height)
                     .clipped()
-                
-            case .failure:
-                Rectangle()
-                    .fill(.gray.opacity(0.15))
-                    .overlay {
-                        Image(systemName: "photo")
-                            .foregroundStyle(.gray)
+            } else {
+                AsyncImage(url: remoteURL) { phase in
+                    switch phase {
+                    case .empty:
+                        placeholder
+                    
+                    case .success(let image):
+                        image
+                            .resizable()
+                            .scaledToFill()
+                            .frame(height: height)
+                            .clipped()
+                    
+                    case .failure:
+                        if let fallbackAssetName, UIImage(named: fallbackAssetName) != nil {
+                            Image(fallbackAssetName)
+                                .resizable()
+                                .scaledToFill()
+                                .frame(height: height)
+                                .clipped()
+                        } else {
+                            placeholder
+                        }
+                    
+                    @unknown default:
+                        placeholder
                     }
-                    .frame(height: height)
-                
-            @unknown default:
-                EmptyView()
+                }
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+    }
+
+    private var remoteURL: URL? {
+        guard
+            let urlString,
+            urlString.hasPrefix("http")
+        else {
+            return nil
+        }
+
+        return URL(string: urlString)
+    }
+
+    private var assetName: String? {
+        guard
+            let urlString,
+            !urlString.hasPrefix("http")
+        else {
+            return nil
+        }
+
+        return urlString
+    }
+
+    private var placeholder: some View {
+        Rectangle()
+            .fill(.gray.opacity(0.15))
+            .overlay {
+                Image(systemName: "photo")
+                    .foregroundStyle(.gray)
+            }
+            .frame(height: height)
     }
 }
