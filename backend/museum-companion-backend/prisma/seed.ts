@@ -62,6 +62,17 @@ async function main() {
         portraitImageUrl:
           'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d',
       },
+      {
+        id: 'artist-bui-xuan-phai',
+        name: 'Bùi Xuân Phái',
+        birthYear: 1920,
+        deathYear: 1988,
+        nationality: 'Vietnamese',
+        biography:
+          'A major Vietnamese modern painter best known for expressive paintings of Hanoi old streets.',
+        portraitImageUrl:
+          'https://images.unsplash.com/photo-1527980965255-d3b416303d12',
+      },
     ],
   });
 
@@ -220,6 +231,21 @@ async function main() {
         audioUrl: null,
         qrCode: 'ART-THIEU-NU-AO-DAI',
       },
+      {
+        id: 'artwork-hanoi-old-quarter',
+        title: 'Hanoi Old Quarter',
+        imageUrl: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee',
+        artistId: 'artist-bui-xuan-phai',
+        roomId: 'room-1',
+        collectionId: 'collection-modern-vietnam',
+        year: '1972',
+        medium: 'Oil on canvas',
+        dimensions: 'Approx. 70 x 90 cm',
+        description:
+          'An expressive street scene associated with Bùi Xuân Phái and his paintings of old Hanoi.',
+        audioUrl: null,
+        qrCode: 'ART-HANOI-OLD-QUARTER',
+      },
     ],
   });
 
@@ -269,6 +295,11 @@ async function main() {
         tourId: 'tour-modern-vietnam',
         artworkId: 'artwork-ket-nap-dang-o-dien-bien-phu',
         order: 4,
+      },
+      {
+        tourId: 'tour-modern-vietnam',
+        artworkId: 'artwork-hanoi-old-quarter',
+        order: 5,
       },
       {
         tourId: 'tour-lacquer-focus',
