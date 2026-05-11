@@ -1,24 +1,12 @@
 import Foundation
-import FirebaseCore
-
-enum AuthRepositoryError: LocalizedError {
-    case firebaseNotConfigured
-
-    var errorDescription: String? {
-        switch self {
-        case .firebaseNotConfigured:
-            "Firebase Auth is not configured. Add GoogleService-Info.plist to the iOS target before using email login."
-        }
-    }
-}
 
 final class AuthRepository {
     private let userAPI: UserAPIService
-    private let firebaseAuth: FirebaseAuthenticationService?
+    private let firebaseAuth: FirebaseAuthenticationService
 
     init(
         userAPI: UserAPIService,
-        firebaseAuth: FirebaseAuthenticationService? = FirebaseApp.app() == nil ? nil : FirebaseAuthenticationService()
+        firebaseAuth: FirebaseAuthenticationService = FirebaseAuthenticationService()
     ) {
         self.userAPI = userAPI
         self.firebaseAuth = firebaseAuth
@@ -28,10 +16,6 @@ final class AuthRepository {
         identifier: String,
         password: String
     ) async throws -> User {
-        guard let firebaseAuth else {
-            throw AuthRepositoryError.firebaseNotConfigured
-        }
-
         let email = identifier.trimmingCharacters(in: .whitespacesAndNewlines)
         try await firebaseAuth.signIn(email: email, password: password)
 
@@ -42,10 +26,6 @@ final class AuthRepository {
         identifier: String,
         password: String
     ) async throws -> User {
-        guard let firebaseAuth else {
-            throw AuthRepositoryError.firebaseNotConfigured
-        }
-
         let email = identifier.trimmingCharacters(in: .whitespacesAndNewlines)
         try await firebaseAuth.createAccount(email: email, password: password)
 
@@ -53,8 +33,10 @@ final class AuthRepository {
     }
 
     func loginAsGuest() async throws -> User {
-        if let firebaseAuth {
+        do {
             try await firebaseAuth.signInAnonymously()
+        } catch {
+            return try await MockUserAPIService().getCurrentUser().toModel()
         }
 
         return try await userAPI.getCurrentUser().toModel()

@@ -24,6 +24,9 @@ struct SearchView: View {
                     VStack(alignment: .leading, spacing: 22) {
                         topBar
                         SearchBar(text: $viewModel.searchText, placeholder: "Search")
+                            .onChange(of: viewModel.searchText) { _, _ in
+                                viewModel.searchTextDidChange()
+                            }
                         categoriesSection
                         historySection
                         
@@ -75,11 +78,11 @@ struct SearchView: View {
     
     private var historySection: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Based on your past History")
+            Text(viewModel.sectionTitle)
                 .font(AppFonts.semibold(18))
                 .foregroundStyle(.black.opacity(0.92))
             
-            if viewModel.isLoading {
+            if viewModel.isLoading || viewModel.isSearching {
                 ProgressView()
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 24)
@@ -87,9 +90,19 @@ struct SearchView: View {
                 Text(errorMessage)
                     .font(AppFonts.body(13))
                     .foregroundStyle(AppColors.mutedText)
+            } else if let searchErrorMessage = viewModel.searchErrorMessage {
+                Text(searchErrorMessage)
+                    .font(AppFonts.body(13))
+                    .foregroundStyle(AppColors.mutedText)
+            } else if viewModel.displayedArtworks.isEmpty {
+                Text("No artworks found")
+                    .font(AppFonts.body(13))
+                    .foregroundStyle(AppColors.mutedText)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.vertical, 12)
             } else {
                 LazyVGrid(columns: historyColumns, alignment: .leading, spacing: 18) {
-                    ForEach(viewModel.filteredHistoryArtworks, id: \.id) { artwork in
+                    ForEach(viewModel.displayedArtworks, id: \.id) { artwork in
                         NavigationLink {
                             ArtworkDetailView(artwork: artwork)
                         } label: {

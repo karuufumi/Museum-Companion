@@ -1,12 +1,8 @@
-import FirebaseCore
 import Foundation
 
 final class AppDependencies {
     static let shared = AppDependencies()
     private static let useRemoteMuseumAPI = true
-    private static var useRemoteAuthenticatedAPI: Bool {
-        FirebaseApp.app() != nil
-    }
 
     let apiClient: BackendAPIClient
     let tokenStore: AuthTokenStore
@@ -18,10 +14,10 @@ final class AppDependencies {
     let userAPI: UserAPIService
 
     private init() {
-        if Self.useRemoteAuthenticatedAPI {
+        if FirebaseConfigurator.isConfigured {
             authTokenProvider = FirebaseAuthTokenProvider()
         } else {
-            authTokenProvider = MissingFirebaseAuthTokenProvider()
+            authTokenProvider = FirebaseRESTAuthTokenProvider()
         }
 
         let configuration = BackendAPIConfiguration(
@@ -41,16 +37,10 @@ final class AppDependencies {
             museumAPI = MockMuseumAPIService()
         }
 
-        if Self.useRemoteAuthenticatedAPI {
-            assistantAPI = RemoteAssistantAPIService(client: apiClient)
-            userAPI = RemoteUserAPIService(client: apiClient)
-        } else {
-            assistantAPI = RemoteAssistantAPIService(
-                client: apiClient,
-                routePrefix: "assistant/public",
-                authMode: .none
-            )
-            userAPI = MockUserAPIService()
-        }
+        assistantAPI = RemoteAssistantAPIService(
+            client: apiClient,
+            fallbackRoutePrefix: "assistant/public"
+        )
+        userAPI = RemoteUserAPIService(client: apiClient)
     }
 }

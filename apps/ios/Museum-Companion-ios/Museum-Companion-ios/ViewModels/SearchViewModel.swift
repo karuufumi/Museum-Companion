@@ -8,6 +8,7 @@
 import Foundation
 import Observation
 
+@MainActor
 @Observable
 final class SearchViewModel {
     var searchText: String = ""
@@ -22,8 +23,13 @@ final class SearchViewModel {
     ]
     
     private(set) var historyArtworks: [Artwork] = []
+    private(set) var searchResults: [Artwork] = []
     private(set) var isLoading = false
+    private(set) var isSearching = false
     private(set) var errorMessage: String?
+    private(set) var searchErrorMessage: String?
+
+    private var searchTask: Task<Void, Never>?
     
     init(
         artworkRepository: ArtworkRepository = ArtworkRepository(
@@ -44,17 +50,49 @@ final class SearchViewModel {
             errorMessage = error.localizedDescription
         }
     }
-    
-    var filteredHistoryArtworks: [Artwork] {
+
+    func searchTextDidChange() {
+        searchTask?.cancel()
+
         let trimmed = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-        
-        guard !trimmed.isEmpty else {
-            return historyArtworks
+
+        guard !trimmed.isEmpty else { 
+            searchResults = []
+            searchErrorMessage = nil
+            isSearching = false
+            return
         }
-        
-        return historyArtworks.filter {
-            $0.title.localizedCaseInsensitiveContains(trimmed) ||
-            ($0.artist?.name.localizedCaseInsensitiveContains(trimmed) ?? false)
+
+        searchTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 300_000_000)
+
+            guard !Task.isCancelled else {
+                return
+            }
+
+            await self?.performSearch(query: trimmed)
+        }
+    }
+
+    var displayedArtworks: [Artwork] {
+        let trimmed = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? historyArtworks : searchResults
+    }
+
+    var sectionTitle: String {
+        let trimmed = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? "Based on your past History" : "Search Results"
+    }
+
+    private func performSearch(query: String) async {
+        isSearching = true
+        searchErrorMessage = nil
+        defer { isSearching = false }
+
+        do {
+            searchResults = try await artworkRepository.searchArtworks(query: query)
+        } catch {
+            searchErrorMessage = error.localizedDescription
         }
     }
 }

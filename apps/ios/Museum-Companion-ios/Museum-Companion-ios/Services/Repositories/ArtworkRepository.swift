@@ -38,6 +38,30 @@ final class ArtworkRepository {
         return artwork.toModel(artist: artist)
     }
 
+    func searchArtworks(
+        query: String,
+        category: SearchCategory? = nil
+    ) async throws -> [Artwork] {
+        async let artworkDTOs = museumAPI.searchArtworks(
+            query: query,
+            category: category
+        )
+        async let artistDTOs = museumAPI.fetchArtists()
+
+        let (artworks, artists) = try await (artworkDTOs, artistDTOs)
+        let artistsById = Dictionary(
+            uniqueKeysWithValues: artists.map { artist in
+                (artist.id, artist.toModel())
+            }
+        )
+
+        return artworks.map { artwork in
+            artwork.toModel(
+                artist: artwork.artistId.flatMap { artistsById[$0] }
+            )
+        }
+    }
+
     func fetchRecommendedArtworks(limit: Int = 5) async throws -> [Artwork] {
         let artworkDTOs: [ArtworkDTO]
 

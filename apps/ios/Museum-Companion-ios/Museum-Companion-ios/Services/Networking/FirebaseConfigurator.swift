@@ -2,8 +2,10 @@ import FirebaseCore
 import Foundation
 
 enum FirebaseConfigurator {
+    private(set) static var isConfigured = false
+
     static func configureIfPossible() {
-        guard FirebaseApp.app() == nil else {
+        guard !isConfigured else {
             return
         }
 
@@ -15,5 +17,6 @@ enum FirebaseConfigurator {
         }
 
         FirebaseApp.configure(options: options)
+        isConfigured = true
     }
 }

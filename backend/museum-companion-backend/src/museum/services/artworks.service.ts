@@ -27,7 +27,7 @@ export class ArtworksService {
   }
 
   async search(query?: string, category?: string) {
-    return this.prisma.artwork.findMany({
+    const dbResults = await this.prisma.artwork.findMany({
       where: {
         AND: [
           query
@@ -37,6 +37,11 @@ export class ArtworksService {
                   { description: { contains: query, mode: 'insensitive' } },
                   { medium: { contains: query, mode: 'insensitive' } },
                   { year: { contains: query, mode: 'insensitive' } },
+                  {
+                    artist: {
+                      name: { contains: query, mode: 'insensitive' },
+                    },
+                  },
                 ],
               }
             : {},
@@ -54,6 +59,42 @@ export class ArtworksService {
         title: 'asc',
       },
     });
+
+    if (!query || dbResults.length > 0) {
+      return dbResults;
+    }
+
+    const normalizedQuery = this.normalizeSearchText(query);
+    const queryWords = normalizedQuery
+      .split(/\s+/)
+      .filter((word) => word.length >= 2);
+
+    const artworks = await this.prisma.artwork.findMany({
+      include: {
+        artist: true,
+      },
+      orderBy: {
+        title: 'asc',
+      },
+    });
+
+    return artworks
+      .filter((artwork) => {
+        const searchable = this.normalizeSearchText(
+          [
+            artwork.title,
+            artwork.artist?.name,
+            artwork.description,
+            artwork.medium,
+            artwork.year,
+          ]
+            .filter(Boolean)
+            .join(' '),
+        );
+
+        return queryWords.every((word) => searchable.includes(word));
+      })
+      .map(({ artist, ...artwork }) => artwork);
   }
 
   async findRecommended(limit = 5) {
@@ -65,5 +106,12 @@ export class ArtworksService {
         title: 'asc',
       },
     });
+  }
+
+  private normalizeSearchText(value: string) {
+    return value
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
   }
 }

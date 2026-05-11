@@ -18,8 +18,12 @@ export class ArtworksController {
   }
 
   @Get('search')
-  search(@Query('query') query?: string, @Query('category') category?: string) {
-    return this.artworksService.search(query, category);
+  search(
+    @Query('query') query?: string,
+    @Query('q') q?: string,
+    @Query('category') category?: string,
+  ) {
+    return this.artworksService.search(query ?? q, category);
   }
 
   @Get('recommendations')
