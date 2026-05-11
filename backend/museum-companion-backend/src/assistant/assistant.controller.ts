@@ -1,5 +1,6 @@
 // src/assistant/assistant.controller.ts
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -27,9 +28,11 @@ export class AssistantController {
     @CurrentFirebaseUser() firebaseUser: DecodedIdToken,
     @Body() dto: SendAssistantMessageDto,
   ) {
+    const messageText = getAssistantMessageText(dto);
+
     return this.assistantService.sendMessage(
       firebaseUser,
-      dto.text,
+      messageText,
       dto.conversationId ?? undefined,
     );
   }
@@ -65,8 +68,10 @@ export class PublicAssistantController {
 
   @Post('messages')
   sendMessage(@Body() dto: SendAssistantMessageDto) {
+    const messageText = getAssistantMessageText(dto);
+
     return this.assistantService.sendPublicMessage(
-      dto.text,
+      messageText,
       dto.conversationId ?? undefined,
     );
   }
@@ -85,4 +90,16 @@ export class PublicAssistantController {
   generateJourney(@Body() dto: JourneyPreferencesDto) {
     return this.assistantService.generatePublicJourney(dto);
   }
+}
+
+function getAssistantMessageText(dto: SendAssistantMessageDto) {
+  const messageText = (dto.text ?? dto.message)?.trim();
+
+  if (!messageText) {
+    throw new BadRequestException(
+      'Assistant message text is required.',
+    );
+  }
+
+  return messageText;
 }
