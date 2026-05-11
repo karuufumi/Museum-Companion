@@ -4,10 +4,11 @@ import Observation
 
 @MainActor
 @Observable
-final class SpeechService: NSObject, AVSpeechSynthesizerDelegate {
+final class SpeechService: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelegate {
     static let shared = SpeechService()
 
     private let synthesizer = AVSpeechSynthesizer()
+    private var audioPlayer: AVAudioPlayer?
     private var progressTimer: Timer?
     private var fullText = ""
     private var suppressNextCancel = false
@@ -33,6 +34,22 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate {
     }
 
     func speakArtwork(_ artwork: Artwork, text: String) {
+        guard let defaultAudioURL = Bundle.main.url(forResource: "AIZO", withExtension: "mp3") else {
+            speakGeneratedArtworkGuide(artwork, text: text)
+            return
+        }
+
+        playAudioGuide(
+            url: defaultAudioURL,
+            artwork: artwork,
+            artworkId: artwork.id,
+            title: artwork.title,
+            subtitle: artwork.artist?.name ?? "Audio guide",
+            imageUrl: artwork.imageUrl
+        )
+    }
+
+    private func speakGeneratedArtworkGuide(_ artwork: Artwork, text: String) {
         speak(
             text,
             artwork: artwork,
@@ -91,6 +108,9 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate {
         progressTimer?.invalidate()
         progressTimer = nil
 
+        audioPlayer?.stop()
+        audioPlayer = nil
+
         if synthesizer.isSpeaking || synthesizer.isPaused {
             synthesizer.stopSpeaking(at: .immediate)
         }
@@ -105,6 +125,15 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate {
         subtitle = nil
         imageUrl = nil
         fullText = ""
+    }
+
+    nonisolated func audioPlayerDidFinishPlaying(
+        _ player: AVAudioPlayer,
+        successfully flag: Bool
+    ) {
+        Task { @MainActor in
+            finishPlayback()
+        }
     }
 
     nonisolated func speechSynthesizer(
@@ -163,9 +192,59 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate {
         startProgressTimer()
     }
 
+    private func playAudioGuide(
+        url: URL,
+        artwork: Artwork,
+        artworkId: String,
+        title: String,
+        subtitle: String,
+        imageUrl: String?
+    ) {
+        stop()
+        configureAudioSession()
+
+        do {
+            let player = try AVAudioPlayer(contentsOf: url)
+            player.delegate = self
+            player.prepareToPlay()
+            audioPlayer = player
+
+            self.artworkId = artworkId
+            self.artwork = artwork
+            self.title = title
+            self.subtitle = subtitle
+            self.imageUrl = imageUrl
+            self.fullText = ""
+            self.totalDuration = max(player.duration, 1)
+            currentTime = 0
+            isPlaying = true
+            isPaused = false
+
+            player.play()
+            startProgressTimer()
+        } catch {
+            speakGeneratedArtworkGuide(artwork, text: artwork.artworkDescription)
+        }
+    }
+
     private func seek(to time: Double) {
         let targetTime = min(max(time, 0), totalDuration)
         currentTime = targetTime
+
+        if let audioPlayer {
+            audioPlayer.currentTime = targetTime
+
+            if targetTime >= totalDuration {
+                finishPlayback()
+            } else {
+                audioPlayer.play()
+                isPlaying = true
+                isPaused = false
+                startProgressTimer()
+            }
+
+            return
+        }
 
         guard !fullText.isEmpty, targetTime < totalDuration else {
             finishPlayback()
@@ -193,6 +272,15 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate {
     }
 
     private func pause() {
+        if let audioPlayer, audioPlayer.isPlaying {
+            audioPlayer.pause()
+            isPlaying = false
+            isPaused = true
+            progressTimer?.invalidate()
+            progressTimer = nil
+            return
+        }
+
         guard synthesizer.isSpeaking else { return }
         synthesizer.pauseSpeaking(at: .word)
         isPlaying = false
@@ -202,6 +290,14 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate {
     }
 
     private func resume() {
+        if let audioPlayer {
+            audioPlayer.play()
+            isPlaying = true
+            isPaused = false
+            startProgressTimer()
+            return
+        }
+
         guard synthesizer.isPaused else { return }
         synthesizer.continueSpeaking()
         isPlaying = true
@@ -227,7 +323,11 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate {
     }
 
     private func advanceProgress() {
-        currentTime = min(currentTime + 0.2, totalDuration)
+        if let audioPlayer {
+            currentTime = min(audioPlayer.currentTime, totalDuration)
+        } else {
+            currentTime = min(currentTime + 0.2, totalDuration)
+        }
     }
 
     private func configureAudioSession() {

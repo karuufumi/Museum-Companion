@@ -14,6 +14,7 @@ final class Artwork {
     
     var imageUrl: String?
     var audioUrl: String?
+    var qrCode: String?
     
     var location: String
     var tags: [String]
@@ -32,6 +33,7 @@ final class Artwork {
         location: String,
         imageUrl: String? = nil,
         audioUrl: String? = nil,
+        qrCode: String? = nil,
         tags: [String] = []
     ) {
         self.id = id
@@ -45,6 +47,7 @@ final class Artwork {
         self.location = location
         self.imageUrl = imageUrl
         self.audioUrl = audioUrl
+        self.qrCode = qrCode
         self.tags = tags
     }
 }

@@ -46,7 +46,7 @@ final class QRCodeViewModel {
     }
     
     func handleScannedCode(_ code: String) {
-        let trimmedCode = code.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedCode = Self.extractLookupCode(from: code)
 
         guard !trimmedCode.isEmpty else {
             return
@@ -62,7 +62,7 @@ final class QRCodeViewModel {
     }
 
     func lookupArtwork(code: String) async -> Artwork? {
-        let trimmedCode = code.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedCode = Self.extractLookupCode(from: code)
 
         guard !trimmedCode.isEmpty else {
             errorMessage = "Enter a code to continue."
@@ -79,6 +79,37 @@ final class QRCodeViewModel {
             errorMessage = "No artwork available"
             return nil
         }
+    }
+
+    static func extractLookupCode(from payload: String) -> String {
+        let trimmedPayload = payload.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        guard !trimmedPayload.isEmpty else {
+            return ""
+        }
+
+        if let url = URL(string: trimmedPayload),
+           let components = URLComponents(url: url, resolvingAgainstBaseURL: false) {
+            if let queryCode = components.queryItems?.first(where: { item in
+                ["code", "qr", "qrCode", "artworkId", "id"].contains(item.name)
+            })?.value?.trimmingCharacters(in: .whitespacesAndNewlines),
+               !queryCode.isEmpty {
+                return queryCode
+            }
+
+            if let pathComponent = components.path
+                .split(separator: "/")
+                .last
+                .map(String.init),
+               let lastPathComponent = pathComponent
+                   .removingPercentEncoding?
+                   .trimmingCharacters(in: .whitespacesAndNewlines),
+               !lastPathComponent.isEmpty {
+                return lastPathComponent
+            }
+        }
+
+        return trimmedPayload
     }
     
     func handleError(_ message: String) {

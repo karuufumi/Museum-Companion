@@ -109,6 +109,7 @@ final class SavedItemsRepository {
             location: artwork.location,
             imageUrl: artwork.imageUrl,
             audioUrl: artwork.audioUrl,
+            qrCode: artwork.qrCode,
             tags: artwork.tags
         )
         modelContext.insert(persistedArtwork)

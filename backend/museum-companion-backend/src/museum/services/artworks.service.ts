@@ -21,8 +21,17 @@ export class ArtworksService {
   }
 
   async findByCode(code: string) {
-    return this.prisma.artwork.findUnique({
-      where: { qrCode: code },
+    const normalizedCode = this.normalizeLookupCode(code);
+
+    return this.prisma.artwork.findFirst({
+      where: {
+        OR: [
+          { qrCode: code },
+          { qrCode: normalizedCode },
+          { id: code },
+          { id: normalizedCode },
+        ],
+      },
     });
   }
 
@@ -113,5 +122,16 @@ export class ArtworksService {
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase();
+  }
+
+  private normalizeLookupCode(code: string) {
+    const trimmedCode = code.trim();
+    const legacyCodeMap: Record<string, string> = {
+      '1919': 'ART-EM-THUY',
+      '1943': 'ART-THIEU-NU-BEN-HOA-HUE',
+      '1970': 'ART-VUON-XUAN',
+    };
+
+    return legacyCodeMap[trimmedCode] ?? trimmedCode;
   }
 }

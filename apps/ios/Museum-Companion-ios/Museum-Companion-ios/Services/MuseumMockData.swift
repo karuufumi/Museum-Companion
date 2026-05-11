@@ -41,6 +41,7 @@ enum MuseumMockData {
         location: "Gallery A · Floor 1",
         imageUrl: "thieu_nu_ben_hoa_hue",
         audioUrl: nil,
+        qrCode: "1943",
         tags: ["portrait", "modern", "oil"]
     )
     
@@ -56,6 +57,7 @@ enum MuseumMockData {
         location: "Gallery B · Floor 1",
         imageUrl: "em_thuy",
         audioUrl: nil,
+        qrCode: "1919",
         tags: ["portrait", "realism", "oil"]
     )
     
@@ -71,6 +73,7 @@ enum MuseumMockData {
         location: "Gallery C · Floor 2",
         imageUrl: "vuon_xuan_trung_nam_bac",
         audioUrl: nil,
+        qrCode: "1970",
         tags: ["lacquer", "decorative", "masterpiece"]
     )
     
@@ -255,7 +258,7 @@ enum MuseumMockData {
     
     static func artwork(forQRCode code: String) -> Artwork? {
         artworks.first { artwork in
-            artwork.id == code
+            artwork.qrCode == code || artwork.id == code
         }
     }
 }

@@ -15,6 +15,7 @@ extension ArtworkDTO {
             location: roomId.map { "Room \($0)" } ?? "Unknown location",
             imageUrl: imageUrl,
             audioUrl: audioUrl,
+            qrCode: qrCode,
             tags: []
         )
     }

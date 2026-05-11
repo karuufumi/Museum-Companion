@@ -29,7 +29,7 @@ struct ArtworkQRSheetView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             
-            if let qrImage = generateQRCode(from: artwork.id) {
+            if let qrImage = generateQRCode(from: artworkLookupCode) {
                 Image(uiImage: qrImage)
                     .interpolation(.none)
                     .resizable()
@@ -41,7 +41,7 @@ struct ArtworkQRSheetView: View {
             }
             
             VStack(spacing: 4) {
-                Text(artwork.id)
+                Text(artworkLookupCode)
                     .font(AppFonts.body(12))
                     .foregroundStyle(AppColors.mutedText)
                     .multilineTextAlignment(.center)
@@ -61,6 +61,15 @@ struct ArtworkQRSheetView: View {
         .padding(.bottom, 24)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(AppColors.background)
+    }
+
+    private var artworkLookupCode: String {
+        let qrCode = artwork.qrCode?.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let qrCode, !qrCode.isEmpty {
+            return qrCode
+        }
+
+        return artwork.id
     }
     
     private func generateQRCode(from string: String) -> UIImage? {
